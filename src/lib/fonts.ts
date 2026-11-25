@@ -1,4 +1,4 @@
-import { Alexandria, IBM_Plex_Sans_Arabic, Outfit } from "next/font/google";
+import { Alexandria, IBM_Plex_Sans_Arabic, Outfit, Syne } from "next/font/google";
 
 export const alexandria = Alexandria({
   subsets: ["arabic", "latin"],
@@ -17,4 +17,12 @@ export const outfit = Outfit({
   subsets: ["latin"],
   variable: "--font-outfit",
   display: "swap",
+});
+
+/** Latin display face (DESIGN.md): wide, art-school geometry for oversized headlines */
+export const syne = Syne({
+  subsets: ["latin"],
+  variable: "--font-syne",
+  display: "swap",
+  weight: ["600", "700", "800"],
 });

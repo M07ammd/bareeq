@@ -1,5 +1,5 @@
 import { buildMetadata } from "@/lib/metadata";
-import { Hero } from "@/components/sections/Hero";
+import { HeroSection } from "@/components/sections/hero/HeroSection";
 import { MarqueeBand } from "@/components/sections/MarqueeBand";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { CreativeShowcase } from "@/components/sections/CreativeShowcase";
@@ -8,16 +8,16 @@ import { ProcessSection } from "@/components/sections/ProcessSection";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 
 export const metadata = buildMetadata({
-  title: "BAREEQ | حلول ذكية وأتمتة وإبداع بالذكاء الاصطناعي للبيزنس",
+  title: "BAREEQ | We make ideas feel real",
   description:
-    "BAREEQ وكالة نمو بالذكاء الاصطناعي: أتمتة وحلول ذكية، أنظمة للمطاعم والكافيهات، وإعلانات وموشن جرافيك بالذكاء الاصطناعي.",
+    "BAREEQ is a creative technology studio: AI and automation, AI video, motion and 3D, and smart digital experiences for restaurants and cafés.",
   path: "/",
 });
 
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <HeroSection locale="en" />
       <MarqueeBand />
       <ServicesSection />
       <CreativeShowcase />

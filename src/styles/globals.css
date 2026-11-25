@@ -10,7 +10,44 @@
   --color-ink: #1a1d33;
   --color-ink-soft: #4a4f6b;
 
-  --font-display: var(--font-alexandria), var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  /* DESIGN.md tokens: surfaces, text, the one UI accent, status, room lights */
+  --color-void: #05060f;
+  --color-midnight: #0b0d1f;
+  --color-deep: #14163a;
+  --color-line: rgb(220 224 233 / 0.12);
+  --color-text: #f4f5fa;
+  --color-text-muted: #a3a8c3;
+  --color-text-faint: #7a7fa3;
+  --color-success: #3ddc97;
+  --color-warning: #ffb547;
+  --color-error: #ff5a7a;
+  --color-room-entrance: #a66aff;
+  --color-room-intelligence: #4de3ff;
+  --color-room-creative: #f18ddb;
+  --color-room-smart: #a66aff;
+  --color-room-showcase: #dce0e9;
+
+  /* type scale (DESIGN.md §2) */
+  --text-display-xl: clamp(3.5rem, 9vw, 9rem);
+  --text-display-xl--line-height: 0.92;
+  --text-display-xl--letter-spacing: -0.02em;
+  --text-display-l: clamp(2.5rem, 5.5vw, 5rem);
+  --text-display-l--line-height: 1;
+  --text-h2: 2.25rem;
+  --text-h2--line-height: 1.15;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.3;
+  --text-body-l: 1.25rem;
+  --text-body-l--line-height: 1.6;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.4;
+
+  --radius-chip: 6px;
+  --radius-panel: 22px;
+  --shadow-lift: 0 30px 70px -30px rgb(0 0 0 / 0.8);
+
+  /* Syne carries Latin glyphs, Alexandria takes over for Arabic ones */
+  --font-display: var(--font-syne), var(--font-alexandria), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-plex), var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-latin: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 
@@ -489,4 +526,33 @@ p {
     visibility: hidden;
     pointer-events: none;
   }
+}
+
+/* secondary button on dark rooms (DESIGN.md §5): hairline pill, border turns chrome on hover */
+.on-dark .btn-outline {
+  color: var(--color-text);
+  border: 1px solid rgb(220 224 233 / 0.28);
+  background: transparent;
+}
+.on-dark .btn-outline:hover {
+  background: transparent;
+  color: #fff;
+  border-color: var(--color-chrome);
+}
+.room-tab:focus-visible {
+  outline: 2px solid var(--color-electric);
+  outline-offset: 3px;
+}
+
+/* hero entrance (CSS so it plays before hydration) */
+@keyframes hero-rise {
+  from { transform: translateY(105%); }
+}
+@keyframes hero-fade {
+  from { opacity: 0; transform: translateY(14px); }
+}
+.hero-rise { animation: hero-rise 1.1s var(--ease-out-expo) both; }
+.hero-fade { animation: hero-fade 0.9s var(--ease-out-expo) both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise, .hero-fade { animation: none; }
 }

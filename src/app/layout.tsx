@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "@/styles/globals.css";
-import { alexandria, outfit, plex } from "@/lib/fonts";
+import { alexandria, outfit, plex, syne } from "@/lib/fonts";
 import { siteConfig } from "@/data/site-config";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -31,7 +31,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className={`${alexandria.variable} ${plex.variable} ${outfit.variable}`}>
+    <html lang="ar" dir="rtl" className={`${alexandria.variable} ${plex.variable} ${outfit.variable} ${syne.variable}`}>
       <body>
         <Providers>
           <a href="#main" className="skip-link">
