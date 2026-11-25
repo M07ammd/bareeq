@@ -1,6 +1,6 @@
 # BAREEQ design system
 
-**Concept:** *A Digital Playground of Intelligence.* The site is BAREEQ's own universe: one dark space,
+**Concept:** *A Digital Playground of Intelligence* (عالم بريق). The site is BAREEQ's own universe: one dark space,
 lit differently in each "room". Chrome is the material, light is the brand, and every room proves a
 capability by letting the visitor use it.
 
@@ -46,27 +46,28 @@ headings. Glass (blurred panels) only on the nav and the hero's service window.
 
 ## 2. Typography
 
-| Role | Latin | Arabic |
+Arabic first, right to left. BAREEQ stays in Latin; every other word on the page is Arabic.
+
+| Role | Family | Why |
 |---|---|---|
-| Display (headlines, room titles) | **Syne** 700–800 | **Alexandria** 700 |
-| Body, UI, data | **IBM Plex Sans Arabic** 400/500 (covers Latin) | IBM Plex Sans Arabic 400/500 |
+| Hero headline | **Kufam** 800 | Architectural Kufi forms and distinctive joins (نحـ، تجـ) that echo the blade strokes of the chrome "B". Chosen after comparing Alexandria, Readex Pro, Reem Kufi, Noto Kufi, El Messiri, Lalezar and Blaka at headline size. |
+| Section headings | **Alexandria** 700 | Clean geometric Arabic for everything below the hero. |
+| Body, UI | **IBM Plex Sans Arabic** 400/500 | Calm, very readable, covers Latin too. |
 
-Outfit is retired once pages move over (one body family for both scripts).
-
-Scale (Latin; Arabic uses the same sizes with line-height ≥ 1.25 and no negative tracking):
+Scale (Arabic needs line-height ≥ 1.18 for dots and tall letters; never negative tracking):
 
 | Token | Size | Line height | Use |
 |---|---|---|---|
-| `display-xl` | `clamp(3.5rem, 9vw, 9rem)` | 0.92, tracking −0.02em | Hero headline, closing headline |
-| `display-l` | `clamp(2.5rem, 5.5vw, 5rem)` | 1.0 | Room titles |
-| `h2` | `2.25rem` | 1.15 | Sub-headings, project names |
-| `h3` | `1.5rem` | 1.3 | Panel titles |
-| `body-l` | `1.25rem` | 1.6 | Lead paragraphs |
-| `body` | `1.0625rem` | 1.7 (Arabic 1.85) | Running text, 60–70ch max |
-| `small` | `0.875rem` | 1.5 | Captions, chips |
-| `micro` | `0.75rem` | 1.4, tracking 0.04em | Demo logs, timestamps (sentence case, never all caps) |
+| hero | `clamp(2.7rem, 7.2vw, 7.8rem)` | 1.18 | Opening headline only |
+| `display-l` | `clamp(2.5rem, 5.5vw, 5rem)` | 1.2 | Room titles |
+| `h2` | `2.25rem` | 1.3 | Sub-headings |
+| `h3` | `1.5rem` | 1.4 | Panel titles |
+| `body-l` | `1.15–1.25rem` | 1.9 | Lead paragraphs |
+| `body` | `1.0625rem` | 1.85 | Running text, 60–70 characters max |
+| `small` | `0.875rem` | 1.6 | Captions, labels |
 
-Metallic type is real 3D (chrome text in the closing scene), never CSS gradient text.
+Headlines break by meaning, not by width: two lines on wide screens, three on phones
+("نحوّل الأفكار / إلى تجارب / استثنائية.").
 
 ## 3. Spacing and layout
 
@@ -90,7 +91,7 @@ Metallic type is real 3D (chrome text in the closing scene), never CSS gradient 
 - **Button, secondary:** hairline pill (`line` border, `text`); hover: border to `chrome`.
 - **Quiet link:** text with underline at 6px offset, `line` colour; hover: underline takes the room light.
 - **Input:** `midnight` field, `line` border, radius 6; focus `electric` ring; error text in `error` below.
-- **Window (Y2K device, one per room at most):** title bar with an English label and three dots, glass
+- **Window (Y2K device, one per room at most):** title bar with a short label (Latin allowed for product names) and three dots, glass
   body. Used for the hero service window and the demo outputs.
 - **Project plate:** full-bleed image or live concept render, title in `h2`, a one-line role and year;
   hover tilts the plate and sweeps a chrome reflection. Real work and concepts carry different labels.
@@ -110,3 +111,13 @@ Metallic type is real 3D (chrome text in the closing scene), never CSS gradient 
 - Easing `cubic-bezier(0.16, 1, 0.3, 1)`; UI 200–450ms; scene moves 1–1.6s.
 - One orchestrated entrance per room; everything else answers the visitor (pointer, click, scroll).
 - Scroll drives the camera, never hijacks it. `prefers-reduced-motion`: still poses, instant switches.
+
+## 8. Opening scene: الفكرة السائلة (the liquid idea)
+
+- One focal object: a ray-marched mass of liquid chrome that leans toward the cursor. Press and hold
+  (or scroll) and it crystallises into the BAREEQ four-point star; a glint (بريق) sweeps across it when it locks.
+  The object performs the headline: ideas → experiences.
+- Built in a single fragment shader on plain WebGL (no three.js on the hero): signed-distance shapes, a
+  procedural studio with a horizon line for the chrome read, thin-film iridescence in the brand colours.
+- Layering: backdrop light → headline → metal (it may graze the end of the headline) → copy and buttons.
+- Fallbacks: no WebGL shows a still chrome form; reduced motion freezes the flow (holding still works).

@@ -1,4 +1,4 @@
-import { Alexandria, IBM_Plex_Sans_Arabic, Outfit, Syne } from "next/font/google";
+import { Alexandria, IBM_Plex_Sans_Arabic, Kufam, Outfit } from "next/font/google";
 
 export const alexandria = Alexandria({
   subsets: ["arabic", "latin"],
@@ -19,10 +19,10 @@ export const outfit = Outfit({
   display: "swap",
 });
 
-/** Latin display face (DESIGN.md): wide, art-school geometry for oversized headlines */
-export const syne = Syne({
-  subsets: ["latin"],
-  variable: "--font-syne",
+/** hero display face (DESIGN.md): architectural Kufi forms that echo the logo's blade strokes */
+export const kufam = Kufam({
+  subsets: ["arabic", "latin"],
+  variable: "--font-kufam",
   display: "swap",
-  weight: ["600", "700", "800"],
+  weight: ["700", "800"],
 });

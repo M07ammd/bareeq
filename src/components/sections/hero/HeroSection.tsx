@@ -1,122 +1,150 @@
 "use client";
 
-import Link from "next/link";
-import { useCallback, useMemo, useRef, useState } from "react";
-import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
-import { hero, rooms, type Locale } from "@/data/universe";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { heroCopy } from "@/data/hero";
 import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/animations/Magnetic";
-import { HeroStage } from "./HeroStage";
-import { RoomSelector } from "./RoomSelector";
+import { LiquidIdea, type LiquidDrive } from "@/components/three/liquid/LiquidIdea";
+import { HoldToForm } from "./HoldToForm";
 
 /**
- * Experience 01, the Entrance. A chrome hand reaches for BAREEQ's chrome star; the universe's rooms orbit it.
- * Selection state lives here; the 3D layer only reflects it. Text sits on the reading-start side, the hand on
- * the other.
+ * Opening scene: "the liquid idea". A mass of liquid metal leans toward the cursor; press and hold (or scroll)
+ * and it crystallises into the BAREEQ star, with a glint as it locks. The headline says what the object does.
+ *
+ * Layers, back to front: backdrop light, headline, the metal (so it can cross the headline), then the
+ * interactive copy. The canvas never takes pointer events; the section feeds it pointer and hold state.
  */
-export function HeroSection({ locale = "en" }: { locale?: Locale }) {
+export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const scrollRef = useRef(0);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const rtl = locale === "ar";
+  const holdRef = useRef<HTMLDivElement>(null);
+  const drive = useRef<LiquidDrive>({ hold: false, scroll: 0, pointer: null });
+  const reduced = !!useReducedMotion();
+  const [failed, setFailed] = useState(false);
+  const onFail = useCallback(() => setFailed(true), []);
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
-  useMotionValueEvent(scrollYProgress, "change", (v) => void (scrollRef.current = v));
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, -70]);
+  useMotionValueEvent(scrollYProgress, "change", (v) => void (drive.current.scroll = v));
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.45], [1, 0]);
+  const headlineY = useTransform(scrollYProgress, [0, 1], [0, -90]);
+  const metalY = useTransform(scrollYProgress, [0, 1], [0, 120]);
 
-  const portals = useMemo(() => rooms.map(({ id, icon, light }) => ({ id, icon, light })), []);
-  const onSelect = useCallback((i: number) => setActiveIndex(i), []);
-  const onHover = useCallback((i: number | null) => setHoveredIndex(i), []);
+  // release the hold wherever the pointer goes up
+  useEffect(() => {
+    const release = () => void (drive.current.hold = false);
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+    window.addEventListener("blur", release);
+    return () => {
+      window.removeEventListener("pointerup", release);
+      window.removeEventListener("pointercancel", release);
+      window.removeEventListener("blur", release);
+    };
+  }, []);
 
-  const lines = hero.headline[locale];
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (e.pointerType === "touch") return;
+    drive.current.pointer = { x: e.clientX, y: e.clientY };
+  };
+  const onPointerLeave = () => void (drive.current.pointer = null);
+  // press anywhere on the scene (not on links or buttons) to form the idea
+  const onPointerDown = (e: React.PointerEvent) => {
+    if ((e.target as HTMLElement).closest("a, button:not([data-hold])")) return;
+    drive.current.hold = true;
+    if (e.pointerType === "touch") drive.current.pointer = { x: e.clientX, y: e.clientY };
+  };
+
+  const [l1, l2, l3] = heroCopy.headline;
 
   return (
     <section
       ref={sectionRef}
       aria-labelledby="hero-title"
-      lang={locale}
-      dir={rtl ? "rtl" : "ltr"}
-      className="on-dark grain relative isolate overflow-hidden bg-void"
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
+      onPointerDown={onPointerDown}
+      className="hero-scene on-dark grain relative isolate min-h-[100svh] overflow-hidden bg-void"
     >
-      <HeroStage
-        portals={portals}
-        activeIndex={activeIndex}
-        hoveredIndex={hoveredIndex}
-        onSelect={onSelect}
-        onHover={onHover}
-        side={rtl ? "left" : "right"}
-        scrollRef={scrollRef}
-        eventSource={sectionRef}
-        light={rooms[activeIndex].light}
-      />
+      {/* backdrop: a single studio light falling on the metal, and the violet floor it sits over */}
+      <div aria-hidden className="hero-backdrop pointer-events-none absolute inset-0 -z-10" />
 
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-40 bg-gradient-to-t from-[#101224] to-transparent" />
-
+      {/* the metal: crosses the headline on wide screens, sits above it on phones */}
       <motion.div
-        style={{ opacity: contentOpacity, y: contentY }}
-        className="pointer-events-none relative z-[3] mx-auto flex min-h-[100svh] max-w-7xl flex-col px-4 pt-28 sm:px-8 md:justify-center md:pb-20"
+        aria-hidden
+        style={{ y: reduced ? 0 : metalY }}
+        className="hero-metal pointer-events-none absolute z-[2]"
       >
-        <div className="pointer-events-auto">
-          <h1
-            id="hero-title"
-            className={`font-display text-text ${
-              rtl
-                ? "text-[clamp(2.6rem,7vw,6.5rem)] font-bold leading-[1.2]"
-                : "text-[clamp(2.3rem,5.3vw,5.9rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.03em] md:max-w-[62vw]"
-            }`}
-          >
-            {lines.map((line, i) => (
-              <span key={line} className="block overflow-hidden pb-[0.06em]">
-                {/* CSS entrance: runs before hydration, so the headline is never hidden waiting for JS */}
-                <span className="hero-rise block" style={{ animationDelay: `${0.2 + i * 0.12}s` }}>
-                  {line}
-                </span>
-              </span>
-            ))}
-          </h1>
-
-          <p
-            style={{ animationDelay: "0.65s" }}
-            className="hero-fade mt-5 max-w-[38ch] text-base leading-relaxed text-text-muted md:mt-6 md:max-w-[34rem] md:text-body-l"
-          >
-            {hero.support[locale]}
-          </p>
-
-          <div style={{ animationDelay: "0.8s" }} className="hero-fade mt-6 flex flex-wrap items-center gap-3 md:mt-8"
-          >
-            <Magnetic>
-              <Button href="#services" size="lg" variant="chrome">
-                {hero.primary[locale]}
-              </Button>
-            </Magnetic>
-            <Button href="/contact" size="lg" variant="outline">
-              {hero.secondary[locale]}
-            </Button>
-          </div>
-        </div>
-
-        {/* phones: room picker sits under the hand, which fills the lower half of the first screen */}
-        <div className="pointer-events-auto mt-[34svh] pb-14 md:mt-12 md:max-w-[56%] md:pb-0">
-          <RoomSelector
-            rooms={rooms}
-            locale={locale}
-            label={hero.roomsLabel[locale]}
-            activeIndex={activeIndex}
-            hoveredIndex={hoveredIndex}
-            onSelect={onSelect}
-            onHover={onHover}
-          />
-          <Link
-            href={rtl ? "/" : "/ar"}
-            lang={rtl ? "en" : "ar"}
-            className="mt-4 inline-flex min-h-11 items-center text-sm text-text-faint underline decoration-[var(--color-line)] underline-offset-[6px] transition-colors hover:text-text"
-          >
-            {rtl ? "Read in English" : "اقرأ بالعربي"}
-          </Link>
-        </div>
+        {failed ? (
+          <div className="liquid-fallback h-full w-full" />
+        ) : (
+          <LiquidIdea drive={drive} formTarget={holdRef} still={reduced} onFail={onFail} className="h-full w-full" />
+        )}
       </motion.div>
+
+      <div className="relative mx-auto flex min-h-[100svh] max-w-[1400px] flex-col px-5 pb-10 pt-28 sm:px-8 md:px-12 md:pb-12 md:pt-32">
+        <motion.p
+          style={{ opacity: copyOpacity }}
+          className="hero-fade relative z-[3] flex items-center gap-3 text-sm text-text-muted md:text-base"
+        >
+          <span aria-hidden className="h-px w-10 bg-[linear-gradient(90deg,transparent,var(--color-chrome))]" />
+          {heroCopy.label}
+        </motion.p>
+
+        {/* phones: room for the metal between the label and the headline */}
+        <div aria-hidden className="hero-spacer shrink-0 md:hidden" />
+
+        <motion.h1
+          id="hero-title"
+          style={{ y: reduced ? 0 : headlineY }}
+          className="relative z-[1] mt-4 font-hero text-[clamp(2.7rem,7.2vw,7.8rem)] font-extrabold leading-[1.18] text-text md:mt-auto"
+        >
+          <span className="block overflow-hidden pb-[0.08em]">
+            <span className="hero-rise block" style={{ animationDelay: "0.15s" }}>
+              {l1}
+            </span>
+          </span>
+          <span className="block overflow-hidden pb-[0.08em] md:whitespace-nowrap">
+            <span className="hero-rise block" style={{ animationDelay: "0.3s" }}>
+              {l2}
+              <span className="md:hidden">
+                <br />
+              </span>
+              <span className="hidden md:inline"> </span>
+              {l3}
+            </span>
+          </span>
+        </motion.h1>
+
+        <motion.div
+          style={{ opacity: copyOpacity }}
+          className="relative z-[3] mt-8 flex flex-col gap-8 md:mt-10 md:flex-row md:items-end md:justify-between"
+        >
+          <div className="hero-fade max-w-[30rem]" style={{ animationDelay: "0.55s" }}>
+            <p className="text-base leading-[1.9] text-text-muted md:text-[1.15rem]">{heroCopy.description}</p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Magnetic>
+                <Button href={heroCopy.primary.href} size="lg" variant="chrome">
+                  {heroCopy.primary.label}
+                </Button>
+              </Magnetic>
+              <Button href={heroCopy.secondary.href} size="lg" variant="outline">
+                {heroCopy.secondary.label}
+              </Button>
+            </div>
+          </div>
+
+          <div className="hero-fade" style={{ animationDelay: "0.9s" }}>
+            <HoldToForm
+              ref={holdRef}
+              drive={drive}
+              idle={heroCopy.hold.idle}
+              done={heroCopy.hold.done}
+              label={heroCopy.hold.a11y}
+              disabled={failed}
+            />
+          </div>
+        </motion.div>
+      </div>
     </section>
   );
 }

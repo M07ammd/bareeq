@@ -46,8 +46,9 @@
   --radius-panel: 22px;
   --shadow-lift: 0 30px 70px -30px rgb(0 0 0 / 0.8);
 
-  /* Syne carries Latin glyphs, Alexandria takes over for Arabic ones */
-  --font-display: var(--font-syne), var(--font-alexandria), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-alexandria), var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  /* hero headline only (DESIGN.md §2) */
+  --font-hero: var(--font-kufam), var(--font-alexandria), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-plex), var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-latin: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 
@@ -539,10 +540,6 @@ p {
   color: #fff;
   border-color: var(--color-chrome);
 }
-.room-tab:focus-visible {
-  outline: 2px solid var(--color-electric);
-  outline-offset: 3px;
-}
 
 /* hero entrance (CSS so it plays before hydration) */
 @keyframes hero-rise {
@@ -555,4 +552,91 @@ p {
 .hero-fade { animation: hero-fade 0.9s var(--ease-out-expo) both; }
 @media (prefers-reduced-motion: reduce) {
   .hero-rise, .hero-fade { animation: none; }
+}
+
+/* ---------- opening scene: the liquid idea ---------- */
+.hero-scene {
+  -webkit-touch-callout: none;
+}
+/* one studio light falling on the metal, a violet haze behind it, an electric floor under it */
+.hero-backdrop {
+  background:
+    linear-gradient(104deg, transparent 8%, rgb(220 224 233 / 0.05) 19%, transparent 30%),
+    radial-gradient(40% 52% at 22% 40%, rgb(166 106 255 / 0.17), transparent 70%),
+    radial-gradient(34% 26% at 22% 86%, rgb(83 108 255 / 0.14), transparent 72%),
+    radial-gradient(60% 50% at 90% 10%, rgb(77 227 255 / 0.05), transparent 70%),
+    var(--color-void);
+}
+.hero-metal {
+  --m: min(94vw, 46svh);
+  width: var(--m);
+  height: var(--m);
+  left: calc(50% - var(--m) / 2);
+  top: calc(5.5rem + 2svh);
+}
+/* phones: room between the label and the headline for the metal */
+.hero-spacer {
+  height: min(72vw, 40svh);
+}
+.hero-metal canvas,
+.hero-metal .liquid-fallback {
+  animation: hero-metal-in 1.8s var(--ease-out-expo) 0.15s both;
+}
+@keyframes hero-metal-in {
+  from { opacity: 0; transform: scale(0.92); }
+}
+@media (max-width: 767px) {
+  .hero-backdrop {
+    background:
+      radial-gradient(70% 34% at 50% 30%, rgb(166 106 255 / 0.2), transparent 70%),
+      radial-gradient(60% 18% at 50% 52%, rgb(83 108 255 / 0.14), transparent 72%),
+      var(--color-void);
+  }
+}
+@media (min-width: 768px) {
+  .hero-metal {
+    --m: min(84svh, 52vw);
+    left: max(-2vw, calc(22% - var(--m) / 2));
+    top: calc(40% - var(--m) / 2);
+  }
+}
+/* temporary still for devices without WebGL: replace with a rendered frame of the scene */
+.liquid-fallback {
+  background:
+    radial-gradient(circle at 38% 32%, #fff 0 3%, #dfe3ee 9%, #8d93b4 26%, #2a2d52 48%, transparent 58%),
+    radial-gradient(circle at 50% 50%, rgb(166 106 255 / 0.35), transparent 62%);
+  border-radius: 50%;
+}
+
+/* hold-to-form control: the ring fills as the idea takes shape (--form is written by the render loop) */
+.hold-ring {
+  color: var(--color-chrome);
+  background: rgb(11 13 31 / 0.6);
+  transition: transform 0.3s var(--ease-out-expo);
+  touch-action: manipulation;
+}
+.hold-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 1.5px;
+  background: conic-gradient(var(--color-chrome) calc(var(--form) * 360deg), rgb(220 224 233 / 0.16) 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.hold-ring:hover,
+.hold-ring:active {
+  transform: scale(1.06);
+}
+.hold-ring:focus-visible {
+  outline: 2px solid var(--color-electric);
+  outline-offset: 4px;
+}
+.hold-idle {
+  opacity: clamp(0, calc(1 - var(--form) * 1.4), 1);
+}
+.hold-done {
+  opacity: clamp(0, calc((var(--form) - 0.9) * 10), 1);
 }
