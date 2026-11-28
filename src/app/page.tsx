@@ -1,6 +1,5 @@
 import { buildMetadata } from "@/lib/metadata";
 import { HeroSection } from "@/components/sections/hero/HeroSection";
-import { MarqueeBand } from "@/components/sections/MarqueeBand";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { CreativeShowcase } from "@/components/sections/CreativeShowcase";
 import { AboutSection } from "@/components/sections/AboutSection";
@@ -18,7 +17,6 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <MarqueeBand />
       <ServicesSection />
       <CreativeShowcase />
       <AboutSection />

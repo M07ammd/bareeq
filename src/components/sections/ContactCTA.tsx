@@ -25,9 +25,9 @@ export function ContactCTA({
 
           <Reveal className="relative">
             <p aria-hidden className="label mb-6 flex items-center justify-center gap-3">
-              <span className="inline-block h-px w-8 bg-chrome/50" />
+              <span className="hidden h-px w-8 bg-chrome/50 sm:inline-block" />
               Start a project
-              <span className="inline-block h-px w-8 bg-chrome/50" />
+              <span className="hidden h-px w-8 bg-chrome/50 sm:inline-block" />
             </p>
             <h2 id="cta-title" className="font-display text-[2.2rem] font-extrabold leading-[1.3] md:text-[3.8rem]">
               <span className="chrome-text">{title}</span>

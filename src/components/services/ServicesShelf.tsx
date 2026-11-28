@@ -46,7 +46,7 @@ export function ServicesShelf() {
         <div className="mb-12 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
           <div>
             <p aria-hidden className="label mb-5 flex items-center gap-3">
-              <span className="inline-block h-px w-8 bg-chrome/50" />
+              <span className="hidden h-px w-8 bg-chrome/50 sm:inline-block" />
               Working Volumes • Our Services
             </p>
             <h2 id="services-title" className="font-display text-[2.1rem] font-extrabold leading-[1.3] md:text-[3.4rem]">

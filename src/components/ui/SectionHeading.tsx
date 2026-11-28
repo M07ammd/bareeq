@@ -20,7 +20,7 @@ export function SectionHeading({ title, description, align = "start", id, as: Ta
     <div className={center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
       {label && (
         <p aria-hidden className={`label mb-5 flex items-center gap-3 ${center ? "justify-center" : ""}`}>
-          <span className="inline-block h-px w-8 bg-chrome/50" />
+          <span className="hidden h-px w-8 bg-chrome/50 sm:inline-block" />
           {label}
         </p>
       )}

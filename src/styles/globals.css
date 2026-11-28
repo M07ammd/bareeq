@@ -145,6 +145,9 @@ label {
   width: 100%;
   height: 100%;
   display: block;
+  /* a soft blur: the beam reads as light behind the page, and text in front stays crisp and legible */
+  filter: blur(3px);
+  transform: scale(1.02); /* hides the blurred edge */
 }
 /* no WebGL: a still, CSS-only version of the beam */
 .beam-fallback {
@@ -206,6 +209,12 @@ label {
   color: var(--color-text-faint);
   direction: ltr;
   unicode-bidi: isolate;
+}
+@media (max-width: 639px) {
+  .label {
+    letter-spacing: 0.12em;
+    font-size: 0.6rem;
+  }
 }
 
 /* =====================================================================================================
