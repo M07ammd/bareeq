@@ -58,7 +58,7 @@ export function MobileMenu({
                         className="h-2 w-2 rounded-full"
                         style={{
                           background: "var(--holo-gradient)",
-                          boxShadow: "0 0 8px rgba(166, 106, 255, 0.9)",
+                          boxShadow: "0 0 8px rgba(102, 199, 255, 0.9)",
                         }}
                       />
                     )}

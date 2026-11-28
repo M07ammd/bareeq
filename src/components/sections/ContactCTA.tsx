@@ -12,7 +12,7 @@ export function ContactCTA({
   label = "ابدأ دلوقتي",
 }: Props) {
   return (
-    <section aria-labelledby="cta-title" className="bg-signal on-dark relative overflow-hidden py-24 md:py-32">
+    <section aria-labelledby="cta-title" data-beam="cta-section" className="room on-dark overflow-hidden pb-24 pt-40 md:pb-32 md:pt-52">
       <div aria-hidden className="rings pointer-events-none absolute left-1/2 top-1/2 w-[120%] -translate-x-1/2 -translate-y-1/2 opacity-60 md:w-[70%]" />
       <ChromeSparkle
         idSuffix="cta-a"
@@ -23,7 +23,9 @@ export function ContactCTA({
         className="float-slower pointer-events-none absolute bottom-10 end-[10%] w-12 opacity-80 md:w-20"
       />
       <Reveal className="relative mx-auto max-w-3xl px-6 text-center">
-        <h2 id="cta-title" className="text-3xl font-bold text-white md:text-5xl">
+        {/* where every energy path converges */}
+        <div aria-hidden className="beam-source pointer-events-none absolute left-1/2 top-[-70px] -z-[1] h-[340px] w-[340px] md:top-[-90px] md:h-[520px] md:w-[520px]" />
+        <h2 id="cta-title" data-beam="cta" className="text-3xl font-bold text-white md:text-5xl">
           {title}
         </h2>
         <p className="mt-5 text-lg text-white/75 md:text-xl">{body}</p>

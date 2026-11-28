@@ -1,31 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  --color-chrome: #dce0e9;
-  --color-navy: #101224;
-  --color-electric: #536cff;
-  --color-holo: #a66aff;
-  --color-iris: #f18ddb;
-  --color-soft: #f3f4f8;
-  --color-ink: #1a1d33;
-  --color-ink-soft: #4a4f6b;
+  /* legacy names kept so existing components follow the new palette */
+  --color-chrome: #c8cdd4;
+  --color-navy: #0b1220;
+  --color-electric: #1677ff;
+  --color-holo: #66c7ff;
+  --color-iris: #c8cdd4;
+  --color-soft: #eef1f5;
+  --color-ink: #0b1220;
+  --color-ink-soft: #4a5568;
 
-  /* DESIGN.md tokens: surfaces, text, the one UI accent, status, room lights */
-  --color-void: #05060f;
-  --color-midnight: #0b0d1f;
-  --color-deep: #14163a;
-  --color-line: rgb(220 224 233 / 0.12);
-  --color-text: #f4f5fa;
-  --color-text-muted: #a3a8c3;
-  --color-text-faint: #7a7fa3;
-  --color-success: #3ddc97;
+  /* DESIGN.md palette: Electric Blue x Liquid Chrome x Y2K Silver */
+  --color-void: #07090f;
+  --color-midnight: #0b1220;
+  --color-deep: #111c33;
+  --color-ice: #66c7ff;
+  --color-cyan: #36dfff;
+  --color-platinum: #f4f6fa;
+  --color-line: rgb(200 205 212 / 0.12);
+  --color-text: #f4f6fa;
+  --color-text-muted: #a9b2c3;
+  --color-text-faint: #7c879b;
+  --color-success: #66c7ff;
   --color-warning: #ffb547;
   --color-error: #ff5a7a;
-  --color-room-entrance: #a66aff;
-  --color-room-intelligence: #4de3ff;
-  --color-room-creative: #f18ddb;
-  --color-room-smart: #a66aff;
-  --color-room-showcase: #dce0e9;
 
   /* type scale (DESIGN.md §2) */
   --text-display-xl: clamp(3.5rem, 9vw, 9rem);
@@ -58,11 +57,11 @@
 :root {
   --holo-gradient: linear-gradient(
     115deg,
-    #536cff 0%,
-    #a66aff 28%,
-    #f18ddb 52%,
-    #dce0e9 74%,
-    #536cff 100%
+    #1677ff 0%,
+    #66c7ff 28%,
+    #c8cdd4 52%,
+    #c8cdd4 74%,
+    #1677ff 100%
   );
 }
 
@@ -72,7 +71,7 @@ html {
 }
 
 body {
-  background: #fff;
+  background: var(--color-void);
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: 1.0625rem;
@@ -145,7 +144,7 @@ p {
   border: 1px solid rgb(255 255 255 / 0.7);
   box-shadow:
     0 1px 0 rgb(255 255 255 / 0.9) inset,
-    0 10px 40px -12px rgb(16 18 36 / 0.25);
+    0 10px 40px -12px rgb(11 18 32 / 0.25);
 }
 
 .glass-dark {
@@ -165,7 +164,7 @@ p {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, #fff 0%, #b9bfd0 30%, #f4f5fa 52%, #98a0b8 78%, #fff 100%);
+  background: linear-gradient(135deg, #fff 0%, #b9bfd0 30%, #f4f6fa 52%, #98a0b8 78%, #fff 100%);
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -232,8 +231,8 @@ p {
 .bg-night {
   /* midnight navy with ONE focal holographic glow (move it with --gx / --gy) */
   background:
-    radial-gradient(46% 52% at var(--gx, 78%) var(--gy, 18%), rgb(83 108 255 / 0.20), rgb(166 106 255 / 0.09) 48%, transparent 74%),
-    linear-gradient(180deg, #101224 0%, #0b0c1a 100%);
+    radial-gradient(46% 52% at var(--gx, 78%) var(--gy, 18%), rgb(22 119 255 / 0.20), rgb(102 199 255 / 0.09) 48%, transparent 74%),
+    linear-gradient(180deg, #0b1220 0%, #0b0c1a 100%);
 }
 
 /* fine film grain for dark hero surfaces */
@@ -253,7 +252,7 @@ p {
 
 /* dark glass navigation pill */
 .nav-glass {
-  background: rgb(16 18 36 / 0.68);
+  background: rgb(11 18 32 / 0.68);
   backdrop-filter: blur(20px) saturate(1.5);
   -webkit-backdrop-filter: blur(20px) saturate(1.5);
   box-shadow:
@@ -262,12 +261,14 @@ p {
 }
 
 /* photo treatment: pulls any stock photo toward the palette */
+/* every photo is pulled into the palette: monochrome, then washed electric blue (a duotone) */
 .photo-tone {
-  filter: saturate(0.82) contrast(1.06) brightness(0.92);
+  filter: grayscale(1) contrast(1.12) brightness(0.82);
 }
 .photo-tint {
-  background: linear-gradient(135deg, rgb(83 108 255 / 0.28), rgb(166 106 255 / 0.12) 55%, rgb(241 141 219 / 0.18));
-  mix-blend-mode: soft-light;
+  background: linear-gradient(135deg, #1677ff 0%, #0b1220 70%);
+  mix-blend-mode: color;
+  opacity: 0.85;
 }
 
 /* ---------- buttons ---------- */
@@ -326,17 +327,17 @@ p {
 
 .btn-chrome {
   color: var(--color-navy);
-  background: linear-gradient(180deg, #ffffff 0%, #dce0e9 48%, #c3c9d8 52%, #eef0f6 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #c8cdd4 48%, #c3c9d8 52%, #eef0f6 100%);
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.9) inset,
-    0 -2px 6px rgb(16 18 36 / 0.14) inset,
-    0 8px 24px -8px rgb(83 108 255 / 0.55);
+    0 -2px 6px rgb(11 18 32 / 0.14) inset,
+    0 8px 24px -8px rgb(22 119 255 / 0.55);
 }
 .btn-chrome:hover {
   box-shadow:
     0 0 0 1px #fff inset,
-    0 -2px 6px rgb(16 18 36 / 0.14) inset,
-    0 12px 32px -6px rgb(166 106 255 / 0.65);
+    0 -2px 6px rgb(11 18 32 / 0.14) inset,
+    0 12px 32px -6px rgb(102 199 255 / 0.65);
 }
 
 .btn-glass {
@@ -365,7 +366,7 @@ p {
   color: #fff;
   background: var(--holo-gradient);
   background-size: 220% 100%;
-  box-shadow: 0 10px 30px -10px rgb(166 106 255 / 0.7);
+  box-shadow: 0 10px 30px -10px rgb(102 199 255 / 0.7);
   transition:
     background-position 0.8s var(--ease-out-expo),
     transform 0.25s var(--ease-out-expo);
@@ -389,7 +390,7 @@ p {
   background: radial-gradient(
     380px circle at var(--mx, 50%) var(--my, 50%),
     rgb(255 255 255 / 0.85),
-    rgb(166 106 255 / 0.12) 40%,
+    rgb(102 199 255 / 0.12) 40%,
     transparent 70%
   );
   mix-blend-mode: soft-light;
@@ -403,11 +404,11 @@ p {
 .chrome-text {
   background: linear-gradient(
     180deg,
-    #2a2f55 0%,
-    #8d96b8 42%,
-    #e9ebf3 50%,
-    #5b6392 56%,
-    #1a1d33 100%
+    #f4f6fa 0%,
+    #c8cdd4 40%,
+    #ffffff 50%,
+    #7d8796 57%,
+    #c8cdd4 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -428,10 +429,10 @@ p {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(50% 50% at var(--ax, 20%) var(--ay, 25%), rgb(83 108 255 / 0.7), transparent 70%),
-    radial-gradient(45% 45% at var(--bx, 80%) var(--by, 30%), rgb(166 106 255 / 0.6), transparent 70%),
-    radial-gradient(50% 50% at var(--cx, 50%) var(--cy, 85%), rgb(241 141 219 / 0.45), transparent 70%),
-    linear-gradient(135deg, #1a1d38, #101224);
+    radial-gradient(50% 50% at var(--ax, 20%) var(--ay, 25%), rgb(22 119 255 / 0.7), transparent 70%),
+    radial-gradient(45% 45% at var(--bx, 80%) var(--by, 30%), rgb(102 199 255 / 0.6), transparent 70%),
+    radial-gradient(50% 50% at var(--cx, 50%) var(--cy, 85%), rgb(200 205 212 / 0.45), transparent 70%),
+    linear-gradient(135deg, #1a1d38, #0b1220);
   background-size: 140% 140%;
   animation: holo-pan 14s ease-in-out infinite alternate;
 }
@@ -441,25 +442,25 @@ p {
 
 /* chrome band behind the marquee: polished-metal gradient with a bright top edge */
 .chrome-band {
-  background: linear-gradient(180deg, #ffffff 0%, #dce0e9 46%, #b4bbce 54%, #eef0f6 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #c8cdd4 46%, #b4bbce 54%, #eef0f6 100%);
   box-shadow:
     0 1px 0 #fff inset,
-    0 -1px 0 rgb(16 18 36 / 0.12) inset,
-    0 18px 40px -18px rgb(16 18 36 / 0.55);
+    0 -1px 0 rgb(11 18 32 / 0.12) inset,
+    0 18px 40px -18px rgb(11 18 32 / 0.55);
 }
 
 /* ---------- electric-blue "signal" surface (hero, service hero, CTA) ----------
    Vivid blue field with a purple bloom, fused with the logo's chrome silver. */
 .bg-signal {
   background:
-    radial-gradient(52% 60% at var(--gx, 28%) var(--gy, 46%), rgb(166 106 255 / 0.55), transparent 70%),
-    radial-gradient(70% 50% at 85% 0%, rgb(255 255 255 / 0.14), transparent 65%),
-    linear-gradient(180deg, #4560ff 0%, #2f46e6 55%, #1b2bb8 100%);
+    radial-gradient(52% 60% at var(--gx, 28%) var(--gy, 46%), rgb(22 119 255 / 0.38), transparent 70%),
+    radial-gradient(70% 50% at 85% 0%, rgb(102 199 255 / 0.12), transparent 65%),
+    linear-gradient(180deg, #0b1220 0%, #0a1a3a 55%, #07090f 100%);
 }
 
 /* silver headline accent that reads on blue: chrome -> white -> pink glint */
 .holo-text-light {
-  background: linear-gradient(100deg, #cfd5e6 0%, #ffffff 35%, #dfe3f0 55%, #f6b6ec 100%);
+  background: linear-gradient(100deg, #c8cdd4 0%, #ffffff 35%, #dde3ec 55%, #66c7ff 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -506,7 +507,7 @@ p {
   position: absolute;
   border-radius: 9999px;
   aspect-ratio: 1;
-  background: repeating-radial-gradient(circle, transparent 0 calc(var(--ring) + 38px), rgb(220 224 233 / 0.5) calc(var(--ring) + 38px) calc(var(--ring) + 40px));
+  background: repeating-radial-gradient(circle, transparent 0 calc(var(--ring) + 38px), rgb(200 205 212 / 0.5) calc(var(--ring) + 38px) calc(var(--ring) + 40px));
   animation: ring-pulse 6s ease-in-out infinite alternate;
 }
 @keyframes ring-pulse {
@@ -532,7 +533,7 @@ p {
 /* secondary button on dark rooms (DESIGN.md §5): hairline pill, border turns chrome on hover */
 .on-dark .btn-outline {
   color: var(--color-text);
-  border: 1px solid rgb(220 224 233 / 0.28);
+  border: 1px solid rgb(200 205 212 / 0.28);
   background: transparent;
 }
 .on-dark .btn-outline:hover {
@@ -561,11 +562,10 @@ p {
 /* one studio light falling on the metal, a violet haze behind it, an electric floor under it */
 .hero-backdrop {
   background:
-    linear-gradient(104deg, transparent 8%, rgb(220 224 233 / 0.05) 19%, transparent 30%),
-    radial-gradient(40% 52% at 22% 40%, rgb(166 106 255 / 0.17), transparent 70%),
-    radial-gradient(34% 26% at 22% 86%, rgb(83 108 255 / 0.14), transparent 72%),
-    radial-gradient(60% 50% at 90% 10%, rgb(77 227 255 / 0.05), transparent 70%),
-    var(--color-void);
+    linear-gradient(104deg, transparent 8%, rgb(200 205 212 / 0.045) 19%, transparent 30%),
+    radial-gradient(40% 52% at 22% 40%, rgb(22 119 255 / 0.16), transparent 70%),
+    radial-gradient(34% 26% at 22% 86%, rgb(22 119 255 / 0.12), transparent 72%),
+    radial-gradient(60% 50% at 90% 10%, rgb(102 199 255 / 0.04), transparent 70%);
 }
 .hero-metal {
   --m: min(94vw, 46svh);
@@ -588,9 +588,8 @@ p {
 @media (max-width: 767px) {
   .hero-backdrop {
     background:
-      radial-gradient(70% 34% at 50% 30%, rgb(166 106 255 / 0.2), transparent 70%),
-      radial-gradient(60% 18% at 50% 52%, rgb(83 108 255 / 0.14), transparent 72%),
-      var(--color-void);
+      radial-gradient(70% 34% at 50% 30%, rgb(22 119 255 / 0.18), transparent 70%),
+      radial-gradient(60% 18% at 50% 52%, rgb(22 119 255 / 0.12), transparent 72%);
   }
 }
 @media (min-width: 768px) {
@@ -603,8 +602,8 @@ p {
 /* temporary still for devices without WebGL: replace with a rendered frame of the scene */
 .liquid-fallback {
   background:
-    radial-gradient(circle at 38% 32%, #fff 0 3%, #dfe3ee 9%, #8d93b4 26%, #2a2d52 48%, transparent 58%),
-    radial-gradient(circle at 50% 50%, rgb(166 106 255 / 0.35), transparent 62%);
+    radial-gradient(circle at 38% 32%, #fff 0 3%, #e3e7ee 9%, #8a93a3 26%, #18243d 48%, transparent 58%),
+    radial-gradient(circle at 50% 50%, rgb(22 119 255 / 0.35), transparent 62%);
   border-radius: 50%;
 }
 
@@ -621,7 +620,7 @@ p {
   inset: 0;
   border-radius: 50%;
   padding: 1.5px;
-  background: conic-gradient(var(--color-chrome) calc(var(--form) * 360deg), rgb(220 224 233 / 0.16) 0);
+  background: conic-gradient(var(--color-chrome) calc(var(--form) * 360deg), rgb(200 205 212 / 0.16) 0);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -639,4 +638,51 @@ p {
 }
 .hold-done {
   opacity: clamp(0, calc((var(--form) - 0.9) * 10), 1);
+}
+
+/* ---------- rooms: home sections sit on one dark page so the energy beam can run behind them ---------- */
+.room {
+  position: relative;
+  background: transparent;
+}
+/* a soft pool of blue light inside a room; place with --gx / --gy */
+.room-light {
+  background: radial-gradient(42% 46% at var(--gx, 50%) var(--gy, 40%), rgb(22 119 255 / 0.13), transparent 72%);
+}
+/* the CTA's light source, where every energy path converges */
+.beam-source {
+  background:
+    radial-gradient(circle, rgb(244 246 250 / 0.9) 0 2%, rgb(102 199 255 / 0.55) 6%, rgb(22 119 255 / 0.28) 22%, transparent 62%);
+  filter: blur(2px);
+  animation: beam-breathe 4.5s ease-in-out infinite alternate;
+}
+@keyframes beam-breathe {
+  from { opacity: 0.75; transform: translate(-50%, -50%) scale(0.94); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
+}
+/* light pulses travelling along the beam */
+@keyframes beam-flow {
+  to { stroke-dashoffset: -460; }
+}
+.beam-pulse {
+  animation: beam-flow 3.2s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .beam-pulse { animation: none; opacity: 0; }
+}
+/* pulses only travel along parts of the beam that have been revealed */
+.beam-pulse-path {
+  transition: opacity 0.6s ease;
+}
+.beam-group[data-done="0"] .beam-pulse-path {
+  opacity: 0;
+}
+/* step markers on the beam timeline: dark chrome discs lit from inside */
+.step-node {
+  background:
+    radial-gradient(circle at 50% 35%, rgb(102 199 255 / 0.28), transparent 70%),
+    var(--color-midnight);
+  box-shadow:
+    0 0 0 1px rgb(102 199 255 / 0.35),
+    0 0 28px rgb(22 119 255 / 0.45);
 }

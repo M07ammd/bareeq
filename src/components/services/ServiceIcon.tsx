@@ -15,9 +15,9 @@ export function ServiceIcon({ name, className = "h-10 w-10" }: { name: IconKey; 
     >
       <defs>
         <linearGradient id={id} x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#536CFF" />
-          <stop offset="0.5" stopColor="#A66AFF" />
-          <stop offset="1" stopColor="#F18DDB" />
+          <stop stopColor="#1677ff" />
+          <stop offset="0.5" stopColor="#66c7ff" />
+          <stop offset="1" stopColor="#c8cdd4" />
         </linearGradient>
       </defs>
       <g stroke={`url(#${id})`} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">

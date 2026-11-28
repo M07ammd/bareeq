@@ -81,11 +81,13 @@ float star(vec3 p) {
   // sway rather than spin, so the star face (the logo) always stays readable
   p.xz *= rot(sin(uTime * 0.6) * 0.5 + uPull.x * 0.45);
   p.yz *= rot(-uPull.y * 0.3);
-  float d2 = sdStar4(p.xy, 0.8, 2.35);
-  // puffy: thick in the middle, thin at the tips, like the logo's star
-  float th = 0.15 * (1.0 - smoothstep(0.0, 0.75, length(p.xy))) + 0.025;
+  // needle-sharp points, the vertical pair stretched longer (the glass star reference)
+  vec2 sp = vec2(p.x * 1.08, p.y * 0.74);
+  float d2 = sdStar4(sp, 0.86, 2.1) * 0.78;
+  // thick in the heart, blade-thin at the tips
+  float th = 0.13 * (1.0 - smoothstep(0.0, 0.55, length(sp))) + 0.012;
   vec2 w = vec2(d2, abs(p.z) - th);
-  return min(max(w.x, w.y), 0.0) + length(max(w, 0.0)) - 0.065;
+  return min(max(w.x, w.y), 0.0) + length(max(w, 0.0)) - 0.035;
 }
 
 const float SCALE = 1.32; // larger = smaller object in frame
@@ -107,29 +109,33 @@ vec3 calcNormal(vec3 p) {
                    k.yxy * map(p + k.yxy * e) + k.xxx * map(p + k.xxx * e));
 }
 
-// the studio the metal reflects: dark room, top softbox, cyan and violet strips, electric floor bounce
+// the studio the metal reflects: deep navy room, white key, ice and electric strips, and the energy beam
+const vec3 ELECTRIC = vec3(0.086, 0.467, 1.0);
+const vec3 ICE = vec3(0.4, 0.78, 1.0);
 vec3 env(vec3 d) {
   d.xz *= rot(uEnv.x + 0.35);
   d.yz *= rot(uEnv.y);
   float y = d.y;
-  // sky above the horizon: indigo rising into violet; ground below: near black with an electric floor glow
-  vec3 sky = mix(vec3(0.02, 0.018, 0.06), vec3(0.075, 0.035, 0.16), smoothstep(0.0, 0.7, y));
-  vec3 ground = mix(vec3(0.004, 0.004, 0.012), vec3(0.03, 0.05, 0.24), smoothstep(-0.25, -0.95, y));
+  vec3 sky = mix(vec3(0.008, 0.014, 0.035), vec3(0.02, 0.05, 0.13), smoothstep(0.0, 0.7, y));
+  vec3 ground = mix(vec3(0.003, 0.004, 0.009), vec3(0.01, 0.05, 0.2), smoothstep(-0.25, -0.95, y));
   vec3 c = y > 0.0 ? sky : ground;
   // the horizon: the bright line that makes metal read as chrome
-  c += vec3(1.3, 1.25, 1.5) * exp(-abs(y - 0.02) * 38.0) * 0.9;
-  c += vec3(0.5, 0.35, 1.0) * exp(-abs(y) * 9.0) * 0.22;
+  c += vec3(1.25, 1.32, 1.45) * exp(-abs(y - 0.02) * 38.0) * 0.9;
+  c += ICE * exp(-abs(y) * 9.0) * 0.18;
   // big key softbox overhead
   float key = smoothstep(0.62, 0.82, y) * (1.0 - smoothstep(0.35, 0.75, abs(d.x)));
-  c += vec3(2.0, 2.0, 2.15) * key;
-  // tall strips: cyan on one side, violet on the other
+  c += vec3(2.0, 2.05, 2.15) * key;
+  // tall strips: ice on one side, electric on the other
   float s1 = (1.0 - smoothstep(0.02, 0.22, abs(d.x + 0.7))) * (1.0 - smoothstep(0.25, 0.8, abs(y - 0.15)));
-  c += vec3(0.25, 1.2, 1.6) * s1 * 0.95;
+  c += ICE * s1 * 1.5;
   float s2 = (1.0 - smoothstep(0.02, 0.2, abs(d.x - 0.74))) * (1.0 - smoothstep(0.2, 0.75, abs(y - 0.2)));
-  c += vec3(1.1, 0.45, 2.0) * s2 * 0.9;
-  // warm pink bounce behind, and a cool fill in front
-  c += vec3(1.1, 0.35, 0.8) * smoothstep(0.4, 0.95, -d.z) * smoothstep(-0.2, 0.3, y) * 0.5;
-  c += vec3(0.2, 0.3, 0.8) * smoothstep(0.5, 1.0, d.z) * 0.25;
+  c += ELECTRIC * s2 * 2.0;
+  // the energy beam wrapping the object, seen as a hot blue streak in the reflection
+  float beam = exp(-abs(dot(d, normalize(vec3(0.24, 1.0, 0.3)))) * 22.0);
+  c += (ELECTRIC * 2.6 + vec3(0.6, 0.8, 1.0) * exp(-abs(dot(d, normalize(vec3(0.24, 1.0, 0.3)))) * 70.0) * 2.0) * beam;
+  // electric bounce behind, a cool silver fill in front
+  c += ELECTRIC * smoothstep(0.4, 0.95, -d.z) * smoothstep(-0.2, 0.3, y) * 0.55;
+  c += vec3(0.45, 0.5, 0.6) * smoothstep(0.5, 1.0, d.z) * 0.2;
   return c;
 }
 
@@ -143,17 +149,18 @@ vec3 shade(vec3 p, vec3 rd, vec2 uv) {
   float ndv = max(dot(n, v), 0.0);
   float fres = pow(1.0 - ndv, 3.0);
   vec3 refl = env(reflect(rd, n));
-  // thin-film iridescence, steered toward the brand's violet / cyan / pink
-  vec3 film = 0.5 + 0.5 * cos(6.2831 * (fres * 1.25 + n.y * 0.22 + vec3(0.0, 0.3, 0.62) + uTime * 0.025));
-  film = mix(film, vec3(0.65, 0.45, 1.0), 0.25);
+  // thin-film iridescence, kept inside the brand's ice / electric / silver range
+  vec3 film = 0.5 + 0.5 * cos(6.2831 * (fres * 1.25 + n.y * 0.22 + vec3(0.5, 0.42, 0.3) + uTime * 0.025));
+  // keep the thin film inside the blue-silver family
+  film = mix(vec3(dot(film, vec3(0.33))), film, 0.55) * vec3(0.72, 0.88, 1.08);
   float f = smoothstep(0.0, 1.0, uForm);
   vec3 tint = mix(vec3(0.9, 0.92, 0.97), film, 0.12 + 0.5 * fres * (1.0 - 0.35 * f));
   vec3 col = refl * tint;
-  col += fres * vec3(0.55, 0.35, 1.0) * 0.12;
+  col += fres * ELECTRIC * 0.16;
   // the glint: a sweep of light across the finished star (بريق)
   if (uGlint >= 0.0) {
     float band = dot(uv, normalize(vec2(1.0, 0.8))) - mix(-0.9, 0.9, uGlint);
-    col += exp(-band * band * 90.0) * vec3(1.6, 1.5, 1.8) * f * (1.0 - uGlint * 0.4);
+    col += exp(-band * band * 90.0) * vec3(1.5, 1.65, 1.9) * f * (1.0 - uGlint * 0.4);
   }
   return col;
 }
@@ -201,9 +208,9 @@ void main() {
       col = metal * cover;
       alpha = cover;
     }
-    // soft violet aura around the metal
-    float aura = exp(-max(minD, 0.0) * 6.0) * 0.12 * (1.0 - alpha);
-    col += vec3(0.42, 0.28, 0.95) * aura;
+    // soft electric-blue aura around the metal
+    float aura = exp(-max(minD, 0.0) * 6.0) * 0.13 * (1.0 - alpha);
+    col += vec3(0.12, 0.45, 1.0) * aura;
     alpha += aura;
   }
 
@@ -216,7 +223,7 @@ void main() {
   float tw = 0.5 + 0.5 * sin(uTime * 1.7 + rnd * 40.0);
   float dust = step(0.93, rnd) * smoothstep(0.06, 0.0, dist) * tw;
   dust *= 1.0 - smoothstep(0.32, 0.5, length(uv));
-  col += vec3(0.75, 0.8, 1.0) * dust * 0.8 * (1.0 - alpha);
+  col += vec3(0.75, 0.86, 1.0) * dust * 0.8 * (1.0 - alpha);
   alpha += dust * 0.6 * (1.0 - alpha);
 
   // col is already display-referred and premultiplied

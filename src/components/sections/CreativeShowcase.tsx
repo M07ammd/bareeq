@@ -131,10 +131,10 @@ export function CreativeShowcase() {
   return (
     <section
       aria-labelledby="showcase-title"
-      className="bg-night on-dark relative overflow-hidden py-24 md:py-32"
+      className="room room-light on-dark overflow-hidden py-24 md:py-32"
       style={{ ["--gx" as string]: "18%", ["--gy" as string]: "12%" } as React.CSSProperties}
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div data-beam="showcase" className="mx-auto max-w-6xl px-6">
         <SectionHeading
           id="showcase-title"
           tone="dark"
@@ -156,7 +156,7 @@ export function CreativeShowcase() {
                   aria-hidden
                   className="absolute inset-0 transition-opacity duration-500 group-hover:opacity-90"
                   style={{
-                    background: "linear-gradient(to top, rgb(16 18 36 / 0.92) 0%, rgb(16 18 36 / 0.45) 45%, rgb(16 18 36 / 0.1) 100%)",
+                    background: "linear-gradient(to top, rgb(11 18 32 / 0.92) 0%, rgb(11 18 32 / 0.45) 45%, rgb(11 18 32 / 0.1) 100%)",
                   }}
                 />
                 <div className="absolute inset-x-0 bottom-0 p-6">

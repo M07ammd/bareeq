@@ -93,7 +93,7 @@ export function Navbar() {
                       className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full"
                       style={{
                         background: "var(--holo-gradient)",
-                        boxShadow: "0 0 10px rgba(166, 106, 255, 0.75)",
+                        boxShadow: "0 0 10px rgba(102, 199, 255, 0.75)",
                       }}
                       transition={{
                         type: "spring",

@@ -51,7 +51,7 @@ export function ServiceHero({ service }: { service: Service }) {
             <div
               aria-hidden
               className="absolute inset-0"
-              style={{ background: "linear-gradient(to top, rgb(16 18 36 / 0.7), transparent 55%)" }}
+              style={{ background: "linear-gradient(to top, rgb(11 18 32 / 0.7), transparent 55%)" }}
             />
             <span
               aria-hidden

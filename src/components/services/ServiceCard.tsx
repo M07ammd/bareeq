@@ -80,7 +80,7 @@ export function ServiceCard({ service, ratio = "tall", priority = false }: Props
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(to top, rgb(16 18 36 / 0.96) 0%, rgb(16 18 36 / 0.78) 34%, rgb(16 18 36 / 0.18) 66%, rgb(16 18 36 / 0.35) 100%)",
+            "linear-gradient(to top, rgb(11 18 32 / 0.96) 0%, rgb(11 18 32 / 0.78) 34%, rgb(11 18 32 / 0.18) 66%, rgb(11 18 32 / 0.35) 100%)",
         }}
       />
 
@@ -115,7 +115,7 @@ export function ServiceCard({ service, ratio = "tall", priority = false }: Props
           اكتشف الخدمة
           <span
             aria-hidden
-            className="grid h-10 w-10 place-items-center rounded-full bg-white text-navy transition-all duration-300 group-hover:-translate-x-1.5 group-hover:bg-[#dce0e9]"
+            className="grid h-10 w-10 place-items-center rounded-full bg-white text-navy transition-all duration-300 group-hover:-translate-x-1.5 group-hover:bg-[#c8cdd4]"
           >
             ←
           </span>

@@ -34,7 +34,7 @@ export function ServiceFeatures({ service }: { service: Service }) {
                   aria-hidden
                   className="pointer-events-none absolute -end-10 -top-10 h-36 w-36 rounded-full opacity-40 blur-2xl transition-opacity duration-500 group-hover:opacity-80"
                   style={{
-                    background: `radial-gradient(circle at ${tilts[i % tilts.length]}, #a66aff, #536cff 55%, transparent 75%)`,
+                    background: `radial-gradient(circle at ${tilts[i % tilts.length]}, #66c7ff, #1677ff 55%, transparent 75%)`,
                   }}
                 />
                 <h3 className="relative text-xl font-bold text-navy">{f.title}</h3>

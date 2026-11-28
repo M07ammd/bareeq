@@ -25,54 +25,54 @@ export const BOOK_COVERS: Record<
   "ai-automation": {
     bg: "#0c1b40", // Deep Midnight Cobalt
     spine: "#081026",
-    accent: "#536cff",
-    glow: "rgb(83 108 255 / 0.4)",
+    accent: "#1677ff",
+    glow: "rgb(22 119 255 / 0.4)",
     foil: "#e8edfa",
     title: "حلول الذكاء الاصطناعي\nوالأتمتة",
     volume: "VOL. 01",
   },
   nobtak: {
-    bg: "#0a3628", // Imperial Emerald
-    spine: "#062219",
-    accent: "#00d084",
-    glow: "rgb(0 208 132 / 0.4)",
-    foil: "#fce9b8",
+    bg: "#0d2a4a", // Steel Navy
+    spine: "#081a30",
+    accent: "#66c7ff",
+    glow: "rgb(102 199 255 / 0.4)",
+    foil: "#e6f3ff",
     title: "نـوبـتـك\nNOBTAK",
     volume: "VOL. 02",
   },
   raseed: {
-    bg: "#2b1044", // Royal Amethyst
-    spine: "#1b0a2c",
-    accent: "#a66aff",
-    glow: "rgb(166 106 255 / 0.4)",
-    foil: "#f1dfff",
+    bg: "#1a2233", // Graphite Silver
+    spine: "#10151f",
+    accent: "#c8cdd4",
+    glow: "rgb(200 205 212 / 0.35)",
+    foil: "#f4f6fa",
     title: "رصـيـد\nRASEED",
     volume: "VOL. 03",
   },
   qarrab: {
-    bg: "#5a2412", // Terracotta Amber Clay
-    spine: "#3a160a",
-    accent: "#ff7043",
-    glow: "rgb(255 112 67 / 0.4)",
-    foil: "#ffe3b3",
+    bg: "#0a3a5c", // Glacier Blue
+    spine: "#062740",
+    accent: "#66c7ff",
+    glow: "rgb(102 199 255 / 0.4)",
+    foil: "#e6f3ff",
     title: "قـــرّب\nQARRAB",
     volume: "VOL. 04",
   },
   "ai-video-ads": {
-    bg: "#4e0f24", // Deep Velvet Ruby
-    spine: "#320816",
-    accent: "#f18ddb",
-    glow: "rgb(241 141 219 / 0.4)",
-    foil: "#ffcfe2",
+    bg: "#14213d", // Deep Sapphire
+    spine: "#0b1428",
+    accent: "#1677ff",
+    glow: "rgb(22 119 255 / 0.45)",
+    foil: "#dbe9ff",
     title: "إعلانات الفيديو\nبالذكاء الاصطناعي",
     volume: "VOL. 05",
   },
   "ai-motion-graphics": {
-    bg: "#0c3242", // Midnight Petrol Teal
-    spine: "#07202b",
-    accent: "#00bcd4",
-    glow: "rgb(0 188 212 / 0.4)",
-    foil: "#daf5fa",
+    bg: "#2a3140", // Gunmetal Chrome
+    spine: "#191e28",
+    accent: "#c8cdd4",
+    glow: "rgb(200 205 212 / 0.35)",
+    foil: "#f4f6fa",
     title: "موشن جرافيك\nبالذكاء الاصطناعي",
     volume: "VOL. 06",
   },
@@ -376,7 +376,7 @@ function ServiceBookMesh({
       <group position={[0.02, 0, 0]}>
         <RoundedBox args={[1.11, 1.63, 0.125]} radius={0.02} smoothness={3}>
           <meshStandardMaterial
-            color="#f7f3eb"
+            color="#f4f6fa"
             roughness={0.9}
             metalness={0.05}
           />
@@ -417,7 +417,7 @@ function Shelf({ count }: { count: number }) {
       {/* Front metallic trim highlight */}
       <mesh position={[0, 0, 0.326]}>
         <boxGeometry args={[width, 0.02, 0.005]} />
-        <meshBasicMaterial color="#536cff" transparent opacity={0.6} />
+        <meshBasicMaterial color="#1677ff" transparent opacity={0.6} />
       </mesh>
       {/* Soft contact shadow */}
       <mesh rotation-x={-Math.PI / 2} position={[0, -0.046, 0]}>
@@ -646,7 +646,8 @@ export function ServicesShelf() {
 
   return (
     <div
-      className="bg-night grain relative overflow-hidden py-20 md:py-28 lg:py-32"
+      data-beam="services"
+      className="room grain overflow-hidden py-20 md:py-28 lg:py-32"
       style={{ "--gx": "60%", "--gy": "30%" } as React.CSSProperties}
     >
       {/* Ambient glow matching the active book's distinct color */}
@@ -681,6 +682,7 @@ export function ServicesShelf() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+            data-beam="services-head"
             className="font-display text-3xl font-bold text-white sm:text-4xl md:text-5xl"
           >
             كل اللي بيزنسك محتاجه
@@ -695,7 +697,8 @@ export function ServicesShelf() {
           {/* ── LEFT: 3D Bookshelf Canvas ── */}
           <div>
             <div
-              className="relative w-full overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.02] shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] cursor-grab active:cursor-grabbing select-none"
+              data-beam="shelf"
+              className="relative w-full overflow-hidden rounded-3xl border border-white/[0.08] bg-midnight/80 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)] cursor-grab active:cursor-grabbing select-none"
               style={{ height: "clamp(300px, 52vw, 470px)" }}
               onPointerDown={(e) => {
                 dragRef.current = {

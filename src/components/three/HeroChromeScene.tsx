@@ -76,8 +76,8 @@ export default function HeroChromeScene({ active, lite, still, onError, onReady 
       <Suspense fallback={null}>
         <StudioEnvironment />
         {/* coloured rim lights: small specular glints in the brand blue and pink */}
-        <directionalLight position={[-4, 2, -3]} intensity={2.2} color="#536cff" />
-        <directionalLight position={[4, 1, -3]} intensity={1.8} color="#f18ddb" />
+        <directionalLight position={[-4, 2, -3]} intensity={2.2} color="#1677ff" />
+        <directionalLight position={[4, 1, -3]} intensity={1.8} color="#c8cdd4" />
         <Rig still={still}>
           <ChromeHead lite={lite} still={still} />
         </Rig>

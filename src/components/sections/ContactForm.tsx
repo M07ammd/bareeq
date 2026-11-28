@@ -114,7 +114,7 @@ ${values.message}`;
 
   const err = (k: keyof Values) =>
     errors[k] ? (
-      <p id={`cf-${k}-err`} className="mt-2 text-sm font-medium text-[#c0264b]">
+      <p id={`cf-${k}-err`} className="mt-2 text-sm font-medium text-[#ff5a7a]">
         {errors[k]}
       </p>
     ) : null;
@@ -122,7 +122,7 @@ ${values.message}`;
     id: `cf-${k}`,
     "aria-invalid": errors[k] ? true : undefined,
     "aria-describedby": errors[k] ? `cf-${k}-err` : undefined,
-    className: `${field} ${errors[k] ? "border-[#c0264b]" : "border-navy/15"}`,
+    className: `${field} ${errors[k] ? "border-[#ff5a7a]" : "border-navy/15"}`,
   });
 
   if (status === "sent") {
@@ -131,7 +131,7 @@ ${values.message}`;
         role="status"
         className="glass chrome-ring rounded-[2rem] p-8 text-center md:p-12"
       >
-        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/15 text-emerald-600">
+        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-electric/30 bg-ice/15 text-electric">
           <svg
             className="h-8 w-8"
             fill="none"

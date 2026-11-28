@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/animations/Magnetic";
 import { LiquidIdea, type LiquidDrive } from "@/components/three/liquid/LiquidIdea";
 import { HoldToForm } from "./HoldToForm";
+import { HeroBeamFront } from "@/components/beam/HeroBeamFront";
 
 /**
  * Opening scene: "the liquid idea". A mass of liquid metal leans toward the cursor; press and hold (or scroll)
@@ -27,7 +28,6 @@ export function HeroSection() {
   useMotionValueEvent(scrollYProgress, "change", (v) => void (drive.current.scroll = v));
   const copyOpacity = useTransform(scrollYProgress, [0, 0.45], [1, 0]);
   const headlineY = useTransform(scrollYProgress, [0, 1], [0, -90]);
-  const metalY = useTransform(scrollYProgress, [0, 1], [0, 120]);
 
   // release the hold wherever the pointer goes up
   useEffect(() => {
@@ -63,23 +63,22 @@ export function HeroSection() {
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
       onPointerDown={onPointerDown}
-      className="hero-scene on-dark grain relative isolate min-h-[100svh] overflow-hidden bg-void"
+      data-beam="hero"
+      className="hero-scene on-dark grain relative isolate min-h-[100svh] overflow-hidden"
     >
-      {/* backdrop: a single studio light falling on the metal, and the violet floor it sits over */}
+      {/* backdrop: a single studio light on the metal and the blue floor it sits over (no solid fill: the page beam shows through) */}
       <div aria-hidden className="hero-backdrop pointer-events-none absolute inset-0 -z-10" />
 
       {/* the metal: crosses the headline on wide screens, sits above it on phones */}
-      <motion.div
-        aria-hidden
-        style={{ y: reduced ? 0 : metalY }}
-        className="hero-metal pointer-events-none absolute z-[2]"
-      >
+      <div aria-hidden data-beam="hero-metal" className="hero-metal pointer-events-none absolute z-[2]">
         {failed ? (
           <div className="liquid-fallback h-full w-full" />
         ) : (
           <LiquidIdea drive={drive} formTarget={holdRef} still={reduced} onFail={onFail} className="h-full w-full" />
         )}
-      </motion.div>
+        {/* the energy beam passes in front of the metal on the near side of its loop */}
+        <HeroBeamFront />
+      </div>
 
       <div className="relative mx-auto flex min-h-[100svh] max-w-[1400px] flex-col px-5 pb-10 pt-28 sm:px-8 md:px-12 md:pb-12 md:pt-32">
         <motion.p
@@ -95,6 +94,7 @@ export function HeroSection() {
 
         <motion.h1
           id="hero-title"
+          data-beam="hero-title"
           style={{ y: reduced ? 0 : headlineY }}
           className="relative z-[1] mt-4 font-hero text-[clamp(2.7rem,7.2vw,7.8rem)] font-extrabold leading-[1.18] text-text md:mt-auto"
         >

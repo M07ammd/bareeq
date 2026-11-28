@@ -104,7 +104,7 @@ export function Footer() {
               <li className="text-sm">بيانات التواصل المباشر قيد الإضافة. استخدم نموذج التواصل.</li>
             )}
             <li>
-              <Link href="/contact" className="font-semibold text-white hover:text-[#dce0e9]">
+              <Link href="/contact" className="font-semibold text-white hover:text-[#c8cdd4]">
                 أرسل لنا رسالة
               </Link>
             </li>

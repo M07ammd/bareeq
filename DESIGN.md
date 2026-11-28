@@ -11,38 +11,42 @@ comparison was available.
 
 ---
 
-## 1. Color
+## 1. Color — Electric Blue × Liquid Chrome × Y2K Silver
 
-Dark only. No light mode. Contrast checked against `void`.
+Electric blue is the energy, liquid chrome the material, silver the luxury. Dark only. No green, lime, violet
+or pink anywhere; no random multi-colour gradients; cyan only as a rare highlight.
 
 | Token | Value | Role |
 |---|---|---|
-| `void` | `#05060F` | Page and 3D sky. The default background everywhere. |
-| `midnight` | `#0B0D1F` | Raised rooms, inputs, the phone prototype's frame. |
-| `deep` | `#14163A` | Panels and project plates before an image loads. |
-| `line` | `rgb(220 224 233 / 0.12)` | Hairlines, dividers, input borders. |
-| `text` | `#F4F5FA` | Headings and body text (18:1). |
-| `text-muted` | `#A3A8C3` | Secondary text, descriptions (8.6:1). |
-| `text-faint` | `#7A7FA3` | Meta, captions, labels only (4.8:1). |
-| `chrome` | `#DCE0E9` | **Primary action:** chrome buttons, the logo, 3D metal tint. |
-| `electric` | `#536CFF` | **The one UI accent:** focus rings, selected states, active links. |
-| `success` | `#3DDC97` | Demo results, form sent. |
-| `warning` | `#FFB547` | Demo "waiting" states. |
-| `error` | `#FF5A7A` | Form errors. |
+| `void` | `#07090F` | Deep Space Black: the page. Every home section is transparent over it. |
+| `midnight` | `#0B1220` | Midnight Navy: raised surfaces, inputs, the services shelf, step discs. |
+| `deep` | `#111C33` | Panels before an image loads. |
+| `electric` | `#1677FF` | Electric Blue: the energy beam, focus rings, selected states, glows. |
+| `ice` | `#66C7FF` | Ice Blue: highlights, ribbon strands, success states. |
+| `cyan` | `#36DFFF` | Cyan Glow: rare accents only. |
+| `chrome` | `#C8CDD4` | Chrome Silver: primary buttons, metal tint, chrome type. |
+| `text` / platinum | `#F4F6FA` | Platinum White: headings and body text. |
+| `text-muted` | `#A9B2C3` | Secondary text. |
+| `text-faint` | `#7C879B` | Meta and captions only. |
+| `error` / `warning` | `#FF5A7A` / `#FFB547` | Form feedback only. |
 
-**Room lights** are used only as 3D light, glow and the active detail in that room, never as UI chrome:
+Photos are pulled into the palette as an electric-blue duotone (`.photo-tone` + `.photo-tint`).
+The logo keeps its original iridescent finish (brand asset, not recoloured).
 
-| Room | Light | Value |
-|---|---|---|
-| 01 Entrance | violet + electric | `#A66AFF` / `#536CFF` |
-| 02 Intelligence | cyan | `#4DE3FF` |
-| 03 Creative Lab | iris | `#F18DDB` |
-| 04 Smart Experiences | violet | `#A66AFF` |
-| 05 Showcase | white chrome (no colour) | `#DCE0E9` |
-| 06 Let's Create | full iridescent (all of the above on chrome) | — |
+## 1b. The energy beam
 
-Rules: no purple-to-blue gradient fills on UI; colour comes from light hitting chrome. No gradient text on
-headings. Glass (blurred panels) only on the nav and the hero's service window.
+One continuous electric-blue line of light behind the whole home page (`components/beam/EnergyBeam.tsx`),
+threaded through measured anchors (`data-beam`), so it stays aligned at every screen size:
+
+- **Hero:** flows behind the headline and wraps the liquid chrome (front arc drawn over the metal).
+- **Services:** branches into three lit paths that land on the shelf; one strand leaves again.
+- **Showcase:** runs quietly down the gutter.
+- **About:** lights the chrome stars (light pools) and passes above the three pillars.
+- **How we work:** becomes the timeline through the three step discs.
+- **Final CTA:** every path converges on one light source above the headline.
+
+Built from stacked strokes (glow, ribbon strands, core) with travelling light pulses; it draws itself as you
+scroll. Reduced motion shows it fully drawn and still. Phones get a thinner beam without side strands.
 
 ## 2. Typography
 
