@@ -5,6 +5,7 @@ import { CreativeShowcase } from "@/components/sections/CreativeShowcase";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { ContactCTA } from "@/components/sections/ContactCTA";
+import { Scene } from "@/components/animations/Scene";
 
 export const metadata = buildMetadata({
   title: "BAREEQ | حلول ذكية وأتمتة وإبداع بالذكاء الاصطناعي للبيزنس",
@@ -17,11 +18,22 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <ServicesSection />
-      <CreativeShowcase />
-      <AboutSection />
-      <ProcessSection />
-      <ContactCTA />
+      {/* each section rises out of depth as it enters and settles back as it leaves */}
+      <Scene>
+        <ServicesSection />
+      </Scene>
+      <Scene>
+        <CreativeShowcase />
+      </Scene>
+      <Scene>
+        <AboutSection />
+      </Scene>
+      <Scene>
+        <ProcessSection />
+      </Scene>
+      <Scene>
+        <ContactCTA />
+      </Scene>
     </>
   );
 }

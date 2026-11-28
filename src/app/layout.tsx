@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Providers } from "@/components/animations/Providers";
 import { ScrollProgress } from "@/components/animations/ScrollProgress";
 import { FiberBeam } from "@/components/beam/FiberBeam";
+import { PointerLight } from "@/components/animations/PointerLight";
 
 export const metadata: Metadata = {
   metadataBase: siteConfig.siteUrl ? new URL(siteConfig.siteUrl) : undefined,
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </a>
           {/* the ice-blue fiber beam: fixed behind every page */}
           <FiberBeam />
+          <PointerLight />
           <ScrollProgress />
           <Navbar />
           <main id="main">{children}</main>
