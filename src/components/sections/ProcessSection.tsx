@@ -7,25 +7,32 @@ export const processSteps = [
   { n: "03", title: "ننفذ ونطوّر", body: "نبني ونسلّم ونحسّن الحل حسب نطاق المشروع." },
 ] as const;
 
-/** Timeline (horizontal on desktop, vertical on mobile) drawn by the page beam. A real sequence, hence the numbering. */
+/**
+ * How we work: a real sequence, so it is numbered. Chrome discs on a glowing ice-blue line
+ * (horizontal on desktop, vertical on phones).
+ */
 export function ProcessSection() {
   return (
-    <section aria-labelledby="process-title" className="room on-dark py-24 md:py-32">
-      <div className="mx-auto max-w-6xl px-6">
-        <SectionHeading id="process-title" tone="dark" title="إزاي بنشتغل معاك؟" description="ثلاث خطوات واضحة من أول فكرة لحد التنفيذ." />
+    <section aria-labelledby="process-title" className="section">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <SectionHeading
+          id="process-title"
+          label="Process"
+          title="إزاي بنشتغل معاك؟"
+          description="ثلاث خطوات واضحة من أول فكرة لحد التنفيذ."
+        />
 
-        <ol className="relative mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
-          {/* the connecting line is the page's energy beam itself: it threads through each step marker */}
+        <ol className="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
+          <span aria-hidden className="process-line" />
           {processSteps.map((s, i) => (
-            <Reveal as="li" key={s.n} delay={i * 0.12} className="relative list-none ps-20 md:ps-0 md:text-center">
-              <span
-                data-beam="step"
-                className="step-node chrome-ring absolute start-0 top-0 grid h-[3.2rem] w-[3.2rem] place-items-center rounded-full font-latin text-lg font-semibold text-text md:static md:mx-auto"
-              >
+            <Reveal as="li" key={s.n} delay={i * 0.12} className="relative list-none ps-20 md:ps-0">
+              <span className="chrome-disc font-latin absolute start-0 top-0 h-14 w-14 text-sm md:static" dir="ltr">
                 {s.n}
               </span>
-              <h3 className="mt-0 text-xl font-bold text-text md:mt-6">{s.title}</h3>
-              <p className="mt-2 text-text-muted md:mx-auto md:max-w-xs">{s.body}</p>
+              <h3 className="text-2xl font-extrabold md:mt-7">
+                <span className="chrome-text">{s.title}</span>
+              </h3>
+              <p className="mt-2 leading-[1.9] text-text-muted md:max-w-xs">{s.body}</p>
             </Reveal>
           ))}
         </ol>

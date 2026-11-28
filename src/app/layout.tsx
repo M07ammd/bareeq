@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import "@/styles/globals.css";
-import { alexandria, kufam, outfit, plex } from "@/lib/fonts";
+import { alexandria, kufam, michroma, outfit, plex } from "@/lib/fonts";
 import { siteConfig } from "@/data/site-config";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Providers } from "@/components/animations/Providers";
 import { ScrollProgress } from "@/components/animations/ScrollProgress";
+import { FiberBeam } from "@/components/beam/FiberBeam";
 
 export const metadata: Metadata = {
   metadataBase: siteConfig.siteUrl ? new URL(siteConfig.siteUrl) : undefined,
@@ -24,19 +25,21 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1220",
+  themeColor: "#07090f",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl" className={`${alexandria.variable} ${plex.variable} ${outfit.variable} ${kufam.variable}`}>
+    <html lang="ar" dir="rtl" className={`${alexandria.variable} ${plex.variable} ${outfit.variable} ${kufam.variable} ${michroma.variable}`}>
       <body>
         <Providers>
           <a href="#main" className="skip-link">
             تخطّي إلى المحتوى
           </a>
+          {/* the ice-blue fiber beam: fixed behind every page */}
+          <FiberBeam />
           <ScrollProgress />
           <Navbar />
           <main id="main">{children}</main>

@@ -78,7 +78,7 @@ function Lightbox({ item, onClose }: { item: ShowcaseItem; onClose: () => void }
 
   return (
     <motion.div
-      className="fixed inset-0 z-[60] grid place-items-center bg-navy/80 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-[60] grid place-items-center bg-void/80 p-4 backdrop-blur-md"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -93,17 +93,25 @@ function Lightbox({ item, onClose }: { item: ShowcaseItem; onClose: () => void }
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.94, y: 20 }}
         transition={{ type: "spring", stiffness: 220, damping: 24 }}
-        className="glass chrome-ring relative w-full max-w-3xl overflow-hidden rounded-[2rem]"
+        className="win relative w-full max-w-3xl overflow-hidden"
       >
+        <div className="win-bar" aria-hidden>
+          <span className="label">PREVIEW.EXE</span>
+          <span className="win-dots">
+            <i />
+            <i />
+            <i />
+          </span>
+        </div>
         <div className="relative aspect-video w-full">
           <Art item={item} large />
         </div>
         <div className="p-6 md:p-8">
-          <p className="text-sm text-ink-soft">{item.kind}</p>
-          <h3 className="mt-1 text-2xl font-bold text-navy">{item.title}</h3>
-          <p className="mt-3 text-ink-soft">{item.description}</p>
+          <p className="text-sm text-ice">{item.kind}</p>
+          <h3 className="mt-1 text-2xl font-extrabold"><span className="chrome-text">{item.title}</span></h3>
+          <p className="mt-3 leading-[1.9] text-text-muted">{item.description}</p>
           {item.concept && (
-            <p className="mt-4 rounded-2xl bg-navy/5 px-4 py-3 text-sm text-navy">
+            <p className="chip mt-4 !rounded-xl !px-4 !py-2.5">
               معاينة مفهومية توضيحية، وليست مشروعًا لعميل.
             </p>
           )}
@@ -116,7 +124,7 @@ function Lightbox({ item, onClose }: { item: ShowcaseItem; onClose: () => void }
           type="button"
           onClick={onClose}
           aria-label="إغلاق المعاينة"
-          className="absolute end-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-white/80 text-2xl text-navy shadow-lg"
+          className="chrome-disc absolute end-4 top-14 h-11 w-11 text-2xl"
         >
           ×
         </button>
@@ -131,13 +139,12 @@ export function CreativeShowcase() {
   return (
     <section
       aria-labelledby="showcase-title"
-      className="room room-light on-dark overflow-hidden py-24 md:py-32"
-      style={{ ["--gx" as string]: "18%", ["--gy" as string]: "12%" } as React.CSSProperties}
+      className="section overflow-hidden"
     >
-      <div data-beam="showcase" className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           id="showcase-title"
-          tone="dark"
+          label="Creative Lab"
           title="الإبداع لما يقابل التكنولوجيا."
           description="إعلانات فيديو، مشاهد منتجات، وموشن جرافيك بالذكاء الاصطناعي. المعروض هنا مفاهيم توضيحية لحد ما نضيف أعمالنا الفعلية."
         />
@@ -149,28 +156,26 @@ export function CreativeShowcase() {
                 type="button"
                 onClick={() => setActive(item)}
                 aria-haspopup="dialog"
-                className="group chrome-ring holo-ring relative block h-full w-full min-h-[18rem] overflow-hidden rounded-[1.75rem] text-start"
+                className="win lift group relative block h-full w-full min-h-[18rem] overflow-hidden text-start"
               >
                 <Art item={item} />
                 <div
                   aria-hidden
                   className="absolute inset-0 transition-opacity duration-500 group-hover:opacity-90"
                   style={{
-                    background: "linear-gradient(to top, rgb(11 18 32 / 0.92) 0%, rgb(11 18 32 / 0.45) 45%, rgb(11 18 32 / 0.1) 100%)",
+                    background: "linear-gradient(to top, rgb(7 9 15 / 0.94) 0%, rgb(7 9 15 / 0.45) 45%, rgb(7 9 15 / 0.05) 100%)",
                   }}
                 />
                 <div className="absolute inset-x-0 bottom-0 p-6">
                   {item.concept && (
-                    <span className="glass-dark mb-3 inline-block rounded-full px-3 py-1 text-xs text-white">
-                      معاينة مفهومية
-                    </span>
+                    <span className="chip mb-3 !text-xs">معاينة مفهومية</span>
                   )}
-                  <p className="text-sm text-white/70">{item.kind}</p>
-                  <h3 className="text-xl font-bold text-white md:text-2xl">{item.title}</h3>
+                  <p className="text-sm text-ice">{item.kind}</p>
+                  <h3 className="text-xl font-extrabold md:text-2xl"><span className="chrome-text">{item.title}</span></h3>
                 </div>
                 <span
                   aria-hidden
-                  className="absolute end-5 top-5 grid h-11 w-11 place-items-center rounded-full bg-white/80 text-navy opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 scale-75"
+                  className="chrome-disc absolute end-5 top-5 h-11 w-11 scale-75 opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100"
                 >
                   ▶
                 </span>

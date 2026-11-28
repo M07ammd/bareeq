@@ -1,5 +1,5 @@
 /**
- * Hero copy (Arabic first). Edit freely: the 3D scene reads none of this.
+ * Hero copy (Arabic first). Edit freely.
  */
 export const heroCopy = {
   label: "استوديو بريق للتقنية والإبداع",
@@ -9,9 +9,4 @@ export const heroCopy = {
     "نجمع بين الذكاء الاصطناعي، والأتمتة، والتصميم الإبداعي لبناء حلول رقمية تصنع فرقًا حقيقيًا.",
   primary: { label: "اكتشف عالم بريق", href: "#services" },
   secondary: { label: "خلّينا نبدأ مشروعك", href: "/contact" },
-  hold: {
-    idle: "اضغط مطوّلًا، وشوف الفكرة وهي بتتشكّل",
-    done: "دي فكرتك… بقت حقيقية",
-    a11y: "اضغط مع الاستمرار لتحويل الفكرة السائلة إلى نجمة بريق",
-  },
 } as const;

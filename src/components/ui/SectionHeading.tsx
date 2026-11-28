@@ -4,32 +4,33 @@ import { SplitReveal } from "@/components/animations/SplitReveal";
 type Props = {
   title: string;
   description?: string;
+  /** kept for compatibility; every section is dark now */
   tone?: "light" | "dark";
   align?: "start" | "center";
   id?: string;
   as?: "h1" | "h2";
+  /** short Latin label shown above the title, e.g. "SERVICES" (decorative, hidden from screen readers) */
+  label?: string;
 };
 
-export function SectionHeading({
-  title,
-  description,
-  tone = "light",
-  align = "start",
-  id,
-  as: Tag = "h2",
-}: Props) {
-  const dark = tone === "dark";
+/** Section title in chrome lettering, with an optional Y2K label and a description. */
+export function SectionHeading({ title, description, align = "start", id, as: Tag = "h2", label }: Props) {
+  const center = align === "center";
   return (
-    <div className={align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
-      <Tag
-        id={id}
-        className={`text-3xl font-bold md:text-5xl ${dark ? "text-white" : "text-navy"}`}
-      >
-        <SplitReveal text={title} />
+    <div className={center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
+      {label && (
+        <p aria-hidden className={`label mb-5 flex items-center gap-3 ${center ? "justify-center" : ""}`}>
+          <span className="inline-block h-px w-8 bg-chrome/50" />
+          {label}
+        </p>
+      )}
+      <Tag id={id} className="text-[2.1rem] font-extrabold leading-[1.3] text-text md:text-[3.4rem]">
+        {/* chrome finish per word: background-clip text must sit on the element that moves */}
+        <SplitReveal text={title} wordClassName="chrome-text" />
       </Tag>
       {description && (
         <Reveal delay={0.25} y={16}>
-          <p className={`mt-5 text-lg md:text-xl ${dark ? "text-white/75" : "text-ink-soft"}`}>
+          <p className={`mt-5 text-lg leading-[1.9] text-text-muted md:text-xl ${center ? "mx-auto" : ""} max-w-2xl`}>
             {description}
           </p>
         </Reveal>

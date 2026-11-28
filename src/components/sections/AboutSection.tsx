@@ -8,44 +8,40 @@ export const pillars = [
   { word: "CREATE", title: "إبداع", body: "نصنع محتوى بصري إبداعي بالذكاء الاصطناعي." },
 ] as const;
 
+/** Who we are: the statement in chrome, then the three pillars as three Y2K windows. */
 export function AboutSection({ asPage = false }: { asPage?: boolean }) {
   return (
-    <section
-      aria-labelledby="about-title"
-      className={`room on-dark overflow-hidden ${asPage ? "pb-24 pt-40 md:pb-32" : "py-24 md:py-32"}`}
-    >
-      <ChromeSparkle
-        idSuffix="about-a"
-        beam
-        className="float-slow pointer-events-none absolute end-[6%] top-16 w-24 opacity-90 md:w-40"
-      />
-      <ChromeSparkle
-        idSuffix="about-b"
-        beam
-        className="float-slower pointer-events-none absolute bottom-20 start-[5%] w-14 opacity-80 md:w-24"
-      />
-
-      <div className="relative mx-auto max-w-6xl px-6">
+    <section aria-labelledby="about-title" className={`section overflow-hidden ${asPage ? "!pt-40" : ""}`}>
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+        <ChromeSparkle idSuffix="about-a" className="float-slow pointer-events-none absolute -top-6 end-6 hidden w-14 md:block" />
         <SectionHeading
           as={asPage ? "h1" : "h2"}
           id="about-title"
-          tone="dark"
+          label="About BAREEQ"
           title="بنصمّم مستقبل أذكى للبيزنس."
           description="BAREEQ وكالة تجمع بين الذكاء الاصطناعي، الأتمتة الذكية، تطوير تجربة العملاء، والإبداع البصري لمساعدة البيزنس على التطور والنمو."
         />
 
-        <ul data-beam="pillars" className="mt-12 sm:mt-16 grid divide-y divide-white/10 md:grid-cols-3 md:divide-y-0 md:divide-x md:divide-x-reverse">
+        <ul className="mt-14 grid gap-5 md:grid-cols-3">
           {pillars.map((p, i) => (
-            <Reveal as="li" key={p.word} delay={i * 0.1} className="list-none py-8 md:px-10 md:first:ps-0 md:last:pe-0">
-              <p
-                className="font-latin chrome-text text-4xl font-semibold tracking-wide md:text-5xl"
-                dir="ltr"
-                style={{ textAlign: "start" }}
-              >
-                {p.word}
-              </p>
-              <h3 className="mt-4 text-xl font-bold text-text">{p.title}</h3>
-              <p className="mt-2 text-text-muted">{p.body}</p>
+            <Reveal as="li" key={p.word} delay={i * 0.1} className="list-none">
+              <article className="win lift h-full">
+                <div className="win-bar" aria-hidden>
+                  <span className="label">{`0${i + 1}.SYS`}</span>
+                  <span className="win-dots">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                </div>
+                <div className="p-7">
+                  <p className="font-latin chrome-text text-[1.7rem] tracking-[0.12em] md:text-[1.9rem]" dir="ltr" style={{ textAlign: "start" }}>
+                    {p.word}
+                  </p>
+                  <h3 className="mt-5 text-2xl font-extrabold text-text">{p.title}</h3>
+                  <p className="mt-2 leading-[1.9] text-text-muted">{p.body}</p>
+                </div>
+              </article>
             </Reveal>
           ))}
         </ul>

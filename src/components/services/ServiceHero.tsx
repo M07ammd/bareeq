@@ -4,37 +4,37 @@ import { PhotoFill } from "@/components/ui/PhotoFill";
 import { categories, type Service } from "@/data/services";
 import { ServiceIcon } from "./ServiceIcon";
 
+/** Service page opening: chrome title on the beam, the service photo in a Y2K window beside it. */
 export function ServiceHero({ service }: { service: Service }) {
   const category = categories.find((c) => c.id === service.category)!;
   const bilingual = service.category === "hospitality";
 
   return (
-    <section
-      aria-labelledby="service-title"
-      className="bg-signal on-dark grain relative isolate overflow-hidden pb-20 pt-36 md:pb-28 md:pt-44"
-      style={{ ["--gx" as string]: "22%", ["--gy" as string]: "40%" } as React.CSSProperties}
-    >
-      <div className="relative z-[2] mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[1.15fr_0.85fr]">
+    <section aria-labelledby="service-title" className="grain relative isolate overflow-hidden pb-20 pt-36 md:pb-28 md:pt-44">
+      <div aria-hidden className="hud-frame" />
+      <div className="relative z-[2] mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
-          <p className="text-sm text-white/65">{category.title}</p>
-          <h1 id="service-title" className="mt-3 text-4xl font-bold text-white md:text-6xl">
-            {service.nameAr}
+          <p className="flex items-center gap-3 text-sm text-text-muted">
+            <ChromeSparkle idSuffix="sh-label" className="twinkle h-4 w-4" />
+            {category.title}
+            <span aria-hidden className="label">/ {category.titleEn}</span>
+          </p>
+          <h1 id="service-title" className="mt-4 font-display text-[2.6rem] font-extrabold leading-[1.25] md:text-[4.2rem]">
+            <span className="chrome-text">{service.nameAr}</span>
             {bilingual && (
-              <span className="font-latin ms-4 block text-2xl font-medium tracking-wide text-white/70 md:inline md:text-3xl">
+              <span className="font-latin mt-2 block text-lg tracking-[0.18em] text-text-muted md:text-2xl" dir="ltr" style={{ textAlign: "start" }}>
                 {service.nameEn}
               </span>
             )}
           </h1>
-          <p className="holo-text mt-5 text-2xl font-semibold md:text-3xl">{service.tagline}</p>
-          <p className="mt-6 max-w-xl text-lg text-white/80">{service.intro}</p>
+          <p className="ice-text mt-5 text-2xl font-bold md:text-3xl">{service.tagline}</p>
+          <p className="mt-6 max-w-xl text-lg leading-[1.9] text-text-muted">{service.intro}</p>
 
           {service.notice && (
-            <p className="glass-dark mt-6 max-w-xl rounded-2xl px-5 py-4 text-[0.95rem] text-white/90">
-              {service.notice}
-            </p>
+            <p className="chip mt-6 max-w-xl !items-start !rounded-xl !px-5 !py-4 text-[0.95rem] leading-[1.8]">{service.notice}</p>
           )}
 
-          <div className="mt-9 flex flex-wrap gap-4">
+          <div className="mt-9 flex flex-wrap gap-3">
             <Button href={`/contact?service=${service.slug}`} size="lg">
               اشترك في الخدمة
             </Button>
@@ -44,24 +44,26 @@ export function ServiceHero({ service }: { service: Service }) {
           </div>
         </div>
 
-        {/* portfolio-style photo frame */}
+        {/* the service photo, as a Y2K window */}
         <div className="relative mx-auto w-full max-w-md">
-          <div className="chrome-ring relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-2xl shadow-black/50">
-            <PhotoFill src={service.image.src} alt={service.image.alt} sizes="(min-width:1024px) 34vw, 90vw" priority />
-            <div
-              aria-hidden
-              className="absolute inset-0"
-              style={{ background: "linear-gradient(to top, rgb(11 18 32 / 0.7), transparent 55%)" }}
-            />
-            <span
-              aria-hidden
-              className="glass-dark absolute bottom-5 start-5 grid h-16 w-16 place-items-center rounded-3xl"
-            >
-              <ServiceIcon name={service.icon} className="h-9 w-9" />
-            </span>
+          <div className="win overflow-hidden">
+            <div className="win-bar" aria-hidden>
+              <span className="label truncate">{service.nameEn}.JPG</span>
+              <span className="win-dots">
+                <i />
+                <i />
+                <i />
+              </span>
+            </div>
+            <div className="relative aspect-[4/5]">
+              <PhotoFill src={service.image.src} alt={service.image.alt} sizes="(min-width:1024px) 34vw, 90vw" priority />
+              <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(to top, rgb(7 9 15 / 0.75), transparent 55%)" }} />
+              <span aria-hidden className="chrome-disc absolute bottom-5 start-5 h-16 w-16">
+                <ServiceIcon name={service.icon} className="h-9 w-9" />
+              </span>
+            </div>
           </div>
-          <ChromeSparkle idSuffix="sh-a" className="float-slow absolute -end-5 -top-7 w-20 drop-shadow-xl" />
-          <ChromeSparkle idSuffix="sh-b" className="float-slower absolute -bottom-5 -start-5 w-10 drop-shadow-lg" />
+          <ChromeSparkle idSuffix="sh-a" className="float-slow absolute -end-5 -top-7 w-16 drop-shadow-xl" />
         </div>
       </div>
     </section>

@@ -33,7 +33,7 @@ export function MobileMenu({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: -12, scale: 0.98 }}
           transition={{ type: "spring", stiffness: 260, damping: 26 }}
-          className="nav-glass chrome-ring mx-auto mt-2 max-w-6xl rounded-3xl p-4 lg:hidden backdrop-blur-2xl"
+          className="win mx-auto mt-2 max-w-6xl p-4 lg:hidden"
         >
           <ul className="flex flex-col gap-1">
             {navLinks.map((l) => {
@@ -46,21 +46,15 @@ export function MobileMenu({
                       onSelect?.(l.href);
                       onClose();
                     }}
-                    className={`flex items-center justify-between rounded-2xl px-4 py-3.5 font-display text-lg font-medium transition-all ${
+                    className={`flex items-center justify-between rounded-xl px-4 py-3.5 font-display text-lg font-bold transition-all ${
                       isActive
-                        ? "bg-white/15 text-white shadow-inner font-semibold"
-                        : "text-white/75 hover:bg-white/10 hover:text-white active:bg-white/10"
+                        ? "bg-electric/15 text-text shadow-[inset_0_0_0_1px_rgb(102_199_255/0.4)]"
+                        : "text-text-muted hover:bg-white/5 hover:text-text"
                     }`}
                   >
                     <span>{l.label}</span>
                     {isActive && (
-                      <span
-                        className="h-2 w-2 rounded-full"
-                        style={{
-                          background: "var(--holo-gradient)",
-                          boxShadow: "0 0 8px rgba(102, 199, 255, 0.9)",
-                        }}
-                      />
+                      <span className="h-2 w-2 rounded-full bg-ice shadow-[0_0_10px_rgb(102_199_255)]" />
                     )}
                   </Link>
                 </li>

@@ -49,10 +49,10 @@ export function Navbar() {
   }, [pathname]);
 
   return (
-    <header className="on-dark fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-5">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-5">
       <nav
         aria-label="التنقل الرئيسي"
-        className="nav-glass chrome-ring mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full py-2 ps-5 pe-2.5 backdrop-blur-xl"
+        className="nav-glass chrome-ring mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full py-2 ps-5 pe-2.5"
       >
         {/* Brand Logo */}
         <Link
@@ -72,7 +72,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="relative isolate hidden items-center gap-1 lg:flex">
           {navLinks.map((l) => {
             const isActive = activeHref === l.href;
             return (
@@ -81,19 +81,19 @@ export function Navbar() {
                   href={l.href}
                   onClick={() => setActiveHref(l.href)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`relative rounded-full px-4 py-2 font-display text-[0.95rem] font-medium transition-colors hover:bg-white/10 hover:text-white ${
-                    isActive ? "text-white font-semibold" : "text-white/70"
+                  className={`relative rounded-full px-4 py-2 font-display text-[0.95rem] font-semibold transition-colors hover:text-text ${
+                    isActive ? "text-text" : "text-text-muted"
                   }`}
                 >
                   {l.label}
-                  {/* Active Indicator Line with smooth layoutId animation */}
+                  {/* active: a chrome capsule slides behind the link */}
                   {isActive && (
                     <motion.span
                       layoutId="navbar-active-line"
-                      className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full"
+                      className="absolute inset-0 -z-[1] rounded-full"
                       style={{
-                        background: "var(--holo-gradient)",
-                        boxShadow: "0 0 10px rgba(102, 199, 255, 0.75)",
+                        background: "linear-gradient(180deg, rgb(244 246 250 / 0.14), rgb(102 199 255 / 0.12))",
+                        boxShadow: "inset 0 0 0 1px rgb(200 205 212 / 0.3), inset 0 1px 0 rgb(255 255 255 / 0.25), 0 0 18px -4px rgb(102 199 255 / 0.6)",
                       }}
                       transition={{
                         type: "spring",
@@ -123,7 +123,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
-            className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white lg:hidden"
+            className="chrome-disc h-11 w-11 lg:hidden"
           >
             <span aria-hidden className="relative block h-3.5 w-5">
               <span

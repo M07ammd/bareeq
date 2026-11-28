@@ -1,4 +1,4 @@
-import { Alexandria, IBM_Plex_Sans_Arabic, Kufam, Outfit } from "next/font/google";
+import { Alexandria, IBM_Plex_Sans_Arabic, Kufam, Michroma, Outfit } from "next/font/google";
 
 export const alexandria = Alexandria({
   subsets: ["arabic", "latin"],
@@ -25,4 +25,12 @@ export const kufam = Kufam({
   variable: "--font-kufam",
   display: "swap",
   weight: ["700", "800"],
+});
+
+/** Y2K space-age face for short Latin labels (VOL. 01, English service names, the marquee words) */
+export const michroma = Michroma({
+  subsets: ["latin"],
+  variable: "--font-michroma",
+  display: "swap",
+  weight: "400",
 });
