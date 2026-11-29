@@ -184,7 +184,6 @@ label {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 10px rgb(7 9 15 / 0.85)) drop-shadow(0 1px 0 rgb(255 255 255 / 0.25)) drop-shadow(0 14px 28px rgb(22 119 255 / 0.28));
 }
 /* quieter chrome for secondary lines */
 .chrome-soft {
@@ -525,7 +524,7 @@ label {
 .float-slower { animation: float-y 10s ease-in-out infinite reverse; }
 
 @keyframes rise {
-  from { transform: translateY(105%); }
+  from { transform: translateY(140%); }
 }
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(14px); }

@@ -20,11 +20,11 @@ export function SplitReveal({ text, delay = 0, wordClassName = "" }: { text: str
       <motion.span aria-hidden initial="hidden" whileInView="shown" viewport={{ once: true, margin: "-60px" }}>
         {words.map((w, i) => (
           <span key={`${w}-${i}`}>
-            <span className="-my-[0.14em] inline-block overflow-hidden py-[0.14em] align-bottom">
+            <span className="-my-[0.3em] inline-block overflow-hidden py-[0.3em] align-bottom">
               <motion.span
                 className={`inline-block ${wordClassName}`}
                 variants={{
-                  hidden: { y: "115%" },
+                  hidden: { y: "140%" },
                   shown: { y: 0, transition: { duration: 0.85, ease, delay: delay + i * 0.07 } },
                 }}
               >

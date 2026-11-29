@@ -36,9 +36,9 @@ export function HeroSection() {
             {heroCopy.label}
           </p>
 
-          <h1 id="hero-title" className="mt-6 font-hero text-[clamp(2.4rem,4.8vw,5.2rem)] font-extrabold leading-[1.18]">
+          <h1 id="hero-title" className="mt-6 flex flex-col font-hero text-[clamp(2.4rem,4.8vw,5.2rem)] font-extrabold leading-[1.18]">
             {[l1, l2, l3].map((line, i) => (
-              <span key={line} className="block overflow-hidden pb-[0.08em]">
+              <span key={line} className="-my-[0.3em] block overflow-hidden py-[0.3em]">
                 <span className="hero-rise chrome-text block" style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
                   {line}
                 </span>
