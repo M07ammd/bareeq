@@ -32,7 +32,7 @@ function validate(v: Values): Errors {
 }
 
 const field =
-  "w-full rounded-2xl border bg-white px-5 py-3.5 text-navy outline-none transition-shadow placeholder:text-ink-soft/60 focus:shadow-[0_0_0_4px_rgb(83_108_255/0.18)]";
+  "w-full rounded-xl border bg-void/70 px-5 py-3.5 text-text outline-none transition-[box-shadow,border-color] placeholder:text-text-faint focus:border-ice/70 focus:shadow-[0_0_0_4px_rgb(102_199_255/0.15),0_0_24px_-6px_rgb(102_199_255/0.6)]";
 
 export function ContactForm() {
   const params = useSearchParams();
@@ -114,7 +114,7 @@ ${values.message}`;
 
   const err = (k: keyof Values) =>
     errors[k] ? (
-      <p id={`cf-${k}-err`} className="mt-2 text-sm font-medium text-[#c0264b]">
+      <p id={`cf-${k}-err`} className="mt-2 text-sm font-medium text-error">
         {errors[k]}
       </p>
     ) : null;
@@ -122,16 +122,16 @@ ${values.message}`;
     id: `cf-${k}`,
     "aria-invalid": errors[k] ? true : undefined,
     "aria-describedby": errors[k] ? `cf-${k}-err` : undefined,
-    className: `${field} ${errors[k] ? "border-[#c0264b]" : "border-navy/15"}`,
+    className: `${field} ${errors[k] ? "border-error" : "border-white/15"}`,
   });
 
   if (status === "sent") {
     return (
       <div
         role="status"
-        className="glass chrome-ring rounded-[2rem] p-8 text-center md:p-12"
+        className="win p-8 text-center md:p-12"
       >
-        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/15 text-emerald-600">
+        <div className="chrome-disc mx-auto mb-5 h-16 w-16 text-electric">
           <svg
             className="h-8 w-8"
             fill="none"
@@ -146,12 +146,12 @@ ${values.message}`;
             />
           </svg>
         </div>
-        <h2 className="text-2xl font-bold text-navy md:text-3xl">
+        <h2 className="chrome-text text-2xl font-extrabold md:text-3xl">
           تم تجهيز بيانات طلبك!
         </h2>
-        <p className="mt-3 text-base text-ink-soft">
+        <p className="mt-3 text-base text-text-muted">
           تم توجيهك إلى واتساب لإرسال رسالتك مباشرة لفريق{" "}
-          <strong className="text-navy">BAREEQ</strong>.
+          <strong className="text-text">BAREEQ</strong>.
         </p>
 
         <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -178,7 +178,7 @@ ${values.message}`;
                 message: "",
               });
             }}
-            className="btn btn-outline"
+            className="btn btn-glass"
           >
             إرسال طلب جديد
           </button>
@@ -191,12 +191,12 @@ ${values.message}`;
     <form
       onSubmit={onSubmit}
       noValidate
-      className="glass chrome-ring grid gap-6 rounded-[2rem] p-6 md:p-10"
+      className="win grid gap-6 p-6 md:p-10"
     >
       <div>
         <label
           htmlFor="cf-name"
-          className="mb-2 block font-display font-semibold text-navy"
+          className="mb-2 block font-display font-bold text-text"
         >
           الاسم
         </label>
@@ -214,7 +214,7 @@ ${values.message}`;
       <div>
         <label
           htmlFor="cf-email"
-          className="mb-2 block font-display font-semibold text-navy"
+          className="mb-2 block font-display font-bold text-text"
         >
           البريد الإلكتروني
         </label>
@@ -236,7 +236,7 @@ ${values.message}`;
         <div>
           <label
             htmlFor="cf-business"
-            className="mb-2 block font-display font-semibold text-navy"
+            className="mb-2 block font-display font-bold text-text"
           >
             اسم البيزنس
           </label>
@@ -253,7 +253,7 @@ ${values.message}`;
         <div>
           <label
             htmlFor="cf-service"
-            className="mb-2 block font-display font-semibold text-navy"
+            className="mb-2 block font-display font-bold text-text"
           >
             الخدمة المطلوبة
           </label>
@@ -278,7 +278,7 @@ ${values.message}`;
       <div>
         <label
           htmlFor="cf-message"
-          className="mb-2 block font-display font-semibold text-navy"
+          className="mb-2 block font-display font-bold text-text"
         >
           تفاصيل المشروع
         </label>
@@ -293,7 +293,7 @@ ${values.message}`;
       </div>
 
       {(plan || period) && (
-        <p className="rounded-2xl bg-navy/5 px-4 py-3 text-sm text-navy">
+        <p className="chip !rounded-xl !px-4 !py-2.5">
           طلب خطة{plan ? `: ${plan}` : ""}
           {period ? ` (${period === "yearly" ? "سنوي" : "شهري"})` : ""} سيتم
           إرفاقه مع رسالتك على واتساب.
@@ -309,7 +309,7 @@ ${values.message}`;
         >
           {status === "sending" ? "جاري التجهيز..." : "إرسال عبر واتساب 💬"}
         </Button>
-        <span className="text-xs text-ink-soft">
+        <span className="text-xs text-text-faint">
           سيتم فتح محادثة مباشرة مع رقمنا على واتساب بالتفاصيل المكتوبة.
         </span>
       </div>

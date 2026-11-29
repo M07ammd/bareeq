@@ -23,11 +23,12 @@ export function ServicePricing({ service }: { service: Service }) {
       : `/contact?service=${service.slug}&plan=${planId}&period=${period}`;
 
   return (
-    <section id="plans" aria-labelledby="plans-title" className="scroll-mt-4 bg-white py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-6">
+    <section id="plans" aria-labelledby="plans-title" className="section scroll-mt-4">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           id="plans-title"
           align="center"
+          label="Plans"
           title="خطط الاشتراك"
           description="اختار الخطة المناسبة، أو تواصل معنا لحل مخصص حسب احتياجك."
         />
@@ -35,7 +36,7 @@ export function ServicePricing({ service }: { service: Service }) {
         <div
           role="radiogroup"
           aria-label="فترة الاشتراك"
-          className="chrome-ring mx-auto mt-10 flex w-fit rounded-full bg-soft p-1.5"
+          className="nav-glass chrome-ring relative isolate mx-auto mt-10 flex w-fit rounded-full p-1.5"
         >
           {periods.map((p) => {
             const selected = period === p.id;
@@ -51,11 +52,12 @@ export function ServicePricing({ service }: { service: Service }) {
                 {selected && (
                   <motion.span
                     layoutId={`period-pill-${service.slug}`}
-                    className="absolute inset-0 rounded-full bg-navy"
+                    className="absolute inset-0 -z-[1] rounded-full"
+                    style={{ background: "var(--chrome-fill)", boxShadow: "inset 0 1px 0 #fff, 0 0 20px -6px rgb(102 199 255 / 0.7)" }}
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
                   />
                 )}
-                <span className={`relative ${selected ? "text-white" : "text-navy"}`}>{p.label}</span>
+                <span className={`relative ${selected ? "text-void" : "text-text-muted"}`}>{p.label}</span>
               </button>
             );
           })}
@@ -67,21 +69,19 @@ export function ServicePricing({ service }: { service: Service }) {
             return (
               <li key={plan.id} className="list-none">
                 <article
-                  className={`holo-ring chrome-ring relative flex h-full flex-col rounded-[1.75rem] p-8 ${
-                    plan.highlighted ? "bg-night on-dark text-white" : "bg-soft"
+                  className={`win lift relative flex h-full flex-col p-8 ${
+                    plan.highlighted ? "shadow-[0_0_0_1px_rgb(102_199_255/0.55),0_30px_80px_-30px_rgb(22_119_255/0.8)]" : ""
                   }`}
                 >
-                  <h3 className={`text-2xl font-bold ${plan.highlighted ? "text-white" : "text-navy"}`}>
-                    {plan.name}
+                  <h3 className="text-2xl font-extrabold">
+                    <span className="chrome-text">{plan.name}</span>
                   </h3>
-                  <p className={`mt-2 ${plan.highlighted ? "text-white/75" : "text-ink-soft"}`}>
+                  <p className="mt-2 text-text-muted">
                     {plan.description}
                   </p>
 
                   <p
-                    className={`mt-6 min-h-[3.5rem] font-display text-lg font-semibold ${
-                      plan.highlighted ? "text-white" : "text-navy"
-                    }`}
+                    className="mt-6 min-h-[3.5rem] font-display text-lg font-bold text-ice"
                   >
                     {price ?? CONTACT_FOR_PRICING}
                   </p>
@@ -89,19 +89,15 @@ export function ServicePricing({ service }: { service: Service }) {
                   <ul className="mt-6 flex-1 space-y-3">
                     {plan.features.map((f) => (
                       <li key={f} className="flex gap-3">
-                        <span
-                          aria-hidden
-                          className="mt-2.5 h-2 w-2 shrink-0 rounded-full"
-                          style={{ background: "var(--holo-gradient)" }}
-                        />
-                        <span className={plan.highlighted ? "text-white/85" : "text-ink-soft"}>{f}</span>
+                        <span aria-hidden className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-ice shadow-[0_0_8px_rgb(102_199_255)]" />
+                        <span className="text-text-muted">{f}</span>
                       </li>
                     ))}
                   </ul>
 
                   <Button
                     href={plan.custom ? `/contact?service=${service.slug}&plan=custom` : subscribeHref(plan.id)}
-                    variant={plan.highlighted ? "chrome" : "outline"}
+                    variant={plan.highlighted ? "chrome" : "glass"}
                     className="mt-8 w-full"
                   >
                     {plan.custom ? "اطلب حل مخصص" : siteConfig.paymentProvider ? "اشترك الآن" : "اطلب هذه الخطة"}
@@ -113,7 +109,7 @@ export function ServicePricing({ service }: { service: Service }) {
         </ul>
 
         {!siteConfig.paymentProvider && (
-          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-ink-soft">
+          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-text-faint">
             الدفع الإلكتروني غير مفعّل حاليًا. الضغط على أي خطة بيفتح نموذج التواصل لتأكيد التفاصيل معاك.
           </p>
         )}

@@ -111,7 +111,7 @@ function AmbientSparkles({ count = 35 }: { count?: number }) {
       </bufferGeometry>
       <pointsMaterial
         size={0.06}
-        color="#f18ddb"
+        color="#c8cdd4"
         transparent
         opacity={0.8}
         blending={THREE.AdditiveBlending}
@@ -187,8 +187,8 @@ export function BareeqSculpture({ lite, still }: { lite: boolean; still: boolean
       <mesh ref={innerGemRef} scale={0.68}>
         <icosahedronGeometry args={[1, 0]} />
         <meshPhysicalMaterial
-          color="#536cff"
-          emissive="#7b5aff"
+          color="#1677ff"
+          emissive="#3d8bff"
           emissiveIntensity={0.8}
           roughness={0.1}
           metalness={0.2}
@@ -205,7 +205,7 @@ export function BareeqSculpture({ lite, still }: { lite: boolean; still: boolean
       <OrbitalRing
         radius={2.35}
         tube={0.015}
-        color="#536cff"
+        color="#1677ff"
         rotationSpeed={0.45}
         tilt={[Math.PI / 4, Math.PI / 6, 0]}
         nodeCount={2}
@@ -215,7 +215,7 @@ export function BareeqSculpture({ lite, still }: { lite: boolean; still: boolean
       <OrbitalRing
         radius={2.65}
         tube={0.014}
-        color="#a66aff"
+        color="#66c7ff"
         rotationSpeed={-0.35}
         tilt={[-Math.PI / 3, Math.PI / 4, Math.PI / 8]}
         nodeCount={3}
@@ -225,7 +225,7 @@ export function BareeqSculpture({ lite, still }: { lite: boolean; still: boolean
       <OrbitalRing
         radius={2.95}
         tube={0.012}
-        color="#f18ddb"
+        color="#c8cdd4"
         rotationSpeed={0.25}
         tilt={[Math.PI / 5, -Math.PI / 3, Math.PI / 4]}
         nodeCount={2}

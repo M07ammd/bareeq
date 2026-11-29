@@ -71,7 +71,7 @@ export function ChromeHead({ lite = false, still = false, yaw = 0.4 }: Props) {
           size={lite ? 2 : 2.8}
           speed={0.2}
           opacity={0.65}
-          color="#d9deff"
+          color="#dbe9ff"
         />
       )}
     </Float>

@@ -84,9 +84,9 @@ export default function HeroSculptureScene({ active, lite, still, onError, onRea
         {/* Ambient & Rim directional lights */}
         <ambientLight intensity={0.6} />
         <directionalLight position={[-5, 4, 3]} intensity={2.6} color="#ffffff" />
-        <directionalLight position={[-4, -2, -3]} intensity={2.8} color="#536cff" />
-        <directionalLight position={[4, 2, -3]} intensity={2.4} color="#f18ddb" />
-        <pointLight position={[0, 0, 0]} intensity={1.8} color="#a66aff" distance={4} />
+        <directionalLight position={[-4, -2, -3]} intensity={2.8} color="#1677ff" />
+        <directionalLight position={[4, 2, -3]} intensity={2.4} color="#c8cdd4" />
+        <pointLight position={[0, 0, 0]} intensity={1.8} color="#66c7ff" distance={4} />
 
         <Rig still={still}>
           <BareeqSculpture lite={lite} still={still} />

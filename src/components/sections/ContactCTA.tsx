@@ -5,6 +5,7 @@ import { ChromeSparkle } from "@/components/ui/ChromeSparkle";
 
 type Props = { href?: string; title?: string; body?: string; label?: string };
 
+/** Closing call to action: one large chrome star turning slowly behind a chrome headline, inside HUD corners. */
 export function ContactCTA({
   href = "/contact",
   title = "جاهز تطوّر البيزنس بتاعك؟",
@@ -12,27 +13,34 @@ export function ContactCTA({
   label = "ابدأ دلوقتي",
 }: Props) {
   return (
-    <section aria-labelledby="cta-title" className="bg-signal on-dark relative overflow-hidden py-24 md:py-32">
-      <div aria-hidden className="rings pointer-events-none absolute left-1/2 top-1/2 w-[120%] -translate-x-1/2 -translate-y-1/2 opacity-60 md:w-[70%]" />
-      <ChromeSparkle
-        idSuffix="cta-a"
-        className="float-slow pointer-events-none absolute start-[8%] top-12 w-20 opacity-90 md:w-32"
-      />
-      <ChromeSparkle
-        idSuffix="cta-b"
-        className="float-slower pointer-events-none absolute bottom-10 end-[10%] w-12 opacity-80 md:w-20"
-      />
-      <Reveal className="relative mx-auto max-w-3xl px-6 text-center">
-        <h2 id="cta-title" className="text-3xl font-bold text-white md:text-5xl">
-          {title}
-        </h2>
-        <p className="mt-5 text-lg text-white/75 md:text-xl">{body}</p>
-        <Magnetic className="mt-10">
-          <Button href={href} size="lg" variant="chrome">
-            {label}
-          </Button>
-        </Magnetic>
-      </Reveal>
+    <section aria-labelledby="cta-title" className="section overflow-hidden">
+      <div className="relative mx-auto max-w-5xl px-5 sm:px-8">
+        <div className="relative overflow-hidden rounded-[28px] px-6 py-20 text-center md:py-28">
+          <div aria-hidden className="hud-frame !inset-0 !opacity-60" />
+          {/* the star, slowly turning, lit from inside */}
+          <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+            <span className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-electric/25 blur-3xl md:h-96 md:w-96" />
+            <ChromeSparkle idSuffix="cta-star" className="spin-slow relative w-64 opacity-25 md:w-[26rem]" />
+          </div>
+
+          <Reveal className="relative">
+            <p aria-hidden className="label mb-6 flex items-center justify-center gap-3">
+              <span className="hidden h-px w-8 bg-chrome/50 sm:inline-block" />
+              Start a project
+              <span className="hidden h-px w-8 bg-chrome/50 sm:inline-block" />
+            </p>
+            <h2 id="cta-title" className="font-display text-[2.2rem] font-extrabold leading-[1.3] md:text-[3.8rem]">
+              <span className="chrome-text">{title}</span>
+            </h2>
+            <p className="mx-auto mt-5 max-w-xl text-lg text-text-muted md:text-xl">{body}</p>
+            <Magnetic className="mt-10">
+              <Button href={href} size="lg" variant="chrome">
+                {label}
+              </Button>
+            </Magnetic>
+          </Reveal>
+        </div>
+      </div>
     </section>
   );
 }

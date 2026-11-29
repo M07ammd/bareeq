@@ -76,7 +76,7 @@ export function Hero() {
         className="pointer-events-none absolute -left-32 -top-32 -z-10 h-[500px] w-[500px] rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgb(166 106 255 / 0.18) 0%, transparent 70%)",
+            "radial-gradient(circle, rgb(102 199 255 / 0.18) 0%, transparent 70%)",
         }}
       />
       {/* Right-side electric blue bloom */}
@@ -85,7 +85,7 @@ export function Hero() {
         className="pointer-events-none absolute -right-20 top-1/4 -z-10 h-[600px] w-[600px] rounded-full"
         style={{
           background:
-            "radial-gradient(circle, rgb(83 108 255 / 0.15) 0%, transparent 65%)",
+            "radial-gradient(circle, rgb(22 119 255 / 0.15) 0%, transparent 65%)",
         }}
       />
       {/* Bottom fade to match next section */}
@@ -93,7 +93,7 @@ export function Hero() {
         aria-hidden
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-48"
         style={{
-          background: "linear-gradient(to top, #101224 0%, transparent 100%)",
+          background: "linear-gradient(to top, #0b1220 0%, transparent 100%)",
         }}
       />
 
@@ -108,7 +108,7 @@ export function Hero() {
         className="pointer-events-none absolute inset-0 -z-[8] transition-all duration-700"
         style={{
           background:
-            "radial-gradient(ellipse 55% 50% at var(--gx) var(--gy), rgb(83 108 255 / 0.2) 0%, transparent 68%)",
+            "radial-gradient(ellipse 55% 50% at var(--gx) var(--gy), rgb(22 119 255 / 0.2) 0%, transparent 68%)",
         }}
       />
 
@@ -202,7 +202,7 @@ export function Hero() {
               width: "min(420px, 80vw)",
               height: "min(420px, 80vw)",
               background:
-                "radial-gradient(circle, rgb(83 108 255 / 0.18) 0%, transparent 70%)",
+                "radial-gradient(circle, rgb(22 119 255 / 0.18) 0%, transparent 70%)",
             }}
           />
           <div

@@ -8,25 +8,25 @@ export function StaticHeroArt({ className = "" }: { className?: string }) {
     <div aria-hidden className={`pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden ${className}`}>
       <svg
         viewBox="0 0 500 500"
-        className="h-full w-full max-h-[480px] max-w-[480px] drop-shadow-[0_0_50px_rgba(83,108,255,0.3)]"
+        className="h-full w-full max-h-[480px] max-w-[480px] drop-shadow-[0_0_50px_rgba(22,119,255,0.3)]"
         preserveAspectRatio="xMidYMid meet"
       >
         <defs>
           <linearGradient id="sc-holo" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="25%" stopColor="#536cff" />
-            <stop offset="60%" stopColor="#a66aff" />
-            <stop offset="100%" stopColor="#f18ddb" />
+            <stop offset="25%" stopColor="#1677ff" />
+            <stop offset="60%" stopColor="#66c7ff" />
+            <stop offset="100%" stopColor="#c8cdd4" />
           </linearGradient>
           <linearGradient id="sc-core" x1="20%" y1="0%" x2="80%" y2="100%">
-            <stop offset="0%" stopColor="#dce0e9" />
-            <stop offset="50%" stopColor="#536cff" />
-            <stop offset="100%" stopColor="#101224" />
+            <stop offset="0%" stopColor="#c8cdd4" />
+            <stop offset="50%" stopColor="#1677ff" />
+            <stop offset="100%" stopColor="#0b1220" />
           </linearGradient>
           <radialGradient id="sc-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#7b5aff" stopOpacity="0.45" />
-            <stop offset="70%" stopColor="#536cff" stopOpacity="0.1" />
-            <stop offset="100%" stopColor="#536cff" stopOpacity="0" />
+            <stop offset="0%" stopColor="#3d8bff" stopOpacity="0.45" />
+            <stop offset="70%" stopColor="#1677ff" stopOpacity="0.1" />
+            <stop offset="100%" stopColor="#1677ff" stopOpacity="0" />
           </radialGradient>
         </defs>
 
@@ -40,7 +40,7 @@ export function StaticHeroArt({ className = "" }: { className?: string }) {
           rx="210"
           ry="85"
           fill="none"
-          stroke="#f18ddb"
+          stroke="#c8cdd4"
           strokeWidth="1.5"
           strokeOpacity="0.45"
           transform="rotate(35 250 250)"
@@ -54,7 +54,7 @@ export function StaticHeroArt({ className = "" }: { className?: string }) {
           rx="185"
           ry="75"
           fill="none"
-          stroke="#a66aff"
+          stroke="#66c7ff"
           strokeWidth="2"
           strokeOpacity="0.6"
           transform="rotate(-40 250 250)"
@@ -67,16 +67,16 @@ export function StaticHeroArt({ className = "" }: { className?: string }) {
           rx="160"
           ry="65"
           fill="none"
-          stroke="#536cff"
+          stroke="#1677ff"
           strokeWidth="2.5"
           strokeOpacity="0.75"
           transform="rotate(15 250 250)"
         />
 
         {/* Orbiting Satellite Beads */}
-        <circle cx="110" cy="190" r="5" fill="#ffffff" filter="drop-shadow(0 0 8px #536cff)" />
-        <circle cx="380" cy="230" r="6" fill="#ffffff" filter="drop-shadow(0 0 10px #a66aff)" />
-        <circle cx="290" cy="390" r="4.5" fill="#ffffff" filter="drop-shadow(0 0 6px #f18ddb)" />
+        <circle cx="110" cy="190" r="5" fill="#ffffff" filter="drop-shadow(0 0 8px #1677ff)" />
+        <circle cx="380" cy="230" r="6" fill="#ffffff" filter="drop-shadow(0 0 10px #66c7ff)" />
+        <circle cx="290" cy="390" r="4.5" fill="#ffffff" filter="drop-shadow(0 0 6px #c8cdd4)" />
 
         {/* Central Kinetic Torus Knot Silhouette / Faceted Crystal */}
         <g transform="translate(250, 250)">
@@ -93,7 +93,7 @@ export function StaticHeroArt({ className = "" }: { className?: string }) {
           <line x1="-55" y1="60" x2="55" y2="60" stroke="#ffffff" strokeOpacity="0.3" strokeWidth="1" />
           <polygon
             points="0,-45 35,-10 0,45 -35,-10"
-            fill="#536cff"
+            fill="#1677ff"
             fillOpacity="0.35"
             stroke="#ffffff"
             strokeWidth="1.5"

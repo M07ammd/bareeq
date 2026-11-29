@@ -14,10 +14,10 @@ type NodeData = {
 
 // ── Palette ────────────────────────────────────────────────────────────────
 const COLORS = [
-  new THREE.Color("#536cff"), // electric blue
-  new THREE.Color("#a66aff"), // holo purple
-  new THREE.Color("#f18ddb"), // iris pink
-  new THREE.Color("#dce0e9"), // chrome silver
+  new THREE.Color("#1677ff"), // electric blue
+  new THREE.Color("#66c7ff"), // holo purple
+  new THREE.Color("#c8cdd4"), // iris pink
+  new THREE.Color("#c8cdd4"), // chrome silver
 ];
 
 // ── Node count by quality ──────────────────────────────────────────────────
@@ -67,7 +67,7 @@ function Network({ lite, still }: { lite: boolean; still: boolean }) {
   const lineMat = useMemo(
     () =>
       new THREE.LineBasicMaterial({
-        color: new THREE.Color("#536cff"),
+        color: new THREE.Color("#1677ff"),
         transparent: true,
         opacity: 0.18,
         vertexColors: false,
@@ -219,7 +219,7 @@ function AmbientParticles({ count = 120 }: { count?: number }) {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial size={0.022} color="#8898ff" transparent opacity={0.35} sizeAttenuation />
+      <pointsMaterial size={0.022} color="#66c7ff" transparent opacity={0.35} sizeAttenuation />
     </points>
   );
 }
