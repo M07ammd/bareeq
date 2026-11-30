@@ -1,15 +1,20 @@
 "use client";
 
 import { useRef } from "react";
+import dynamic from "next/dynamic";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { heroCopy } from "@/data/hero";
 import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/animations/Magnetic";
 import { ChromeSparkle } from "@/components/ui/ChromeSparkle";
 
+// the 3D mark loads after the page (three.js is not part of the first load)
+const ParticleB = dynamic(() => import("@/components/hero/ParticleB").then((m) => m.ParticleB), { ssr: false });
+
 /**
- * Opening screen: the copy on the reading side with the ice-blue fiber beam (site background) running
- * behind it. The copy fades and lifts on scroll.
+ * Opening screen: the copy on the reading side, the logo's B rebuilt from points of light on the beam's side
+ * (ParticleB), and the ice-blue fiber beam (site background) running behind both. On scroll the copy fades and
+ * lifts while the B scatters outward.
  */
 export function HeroSection() {
   const ref = useRef<HTMLElement>(null);
@@ -22,8 +27,10 @@ export function HeroSection() {
   return (
     <section ref={ref} aria-labelledby="hero-title" className="grain relative isolate min-h-[100svh] overflow-hidden">
       <div aria-hidden className="hud-frame" />
+      <ParticleB reduced={reduced} />
 
-      <div className="relative mx-auto grid min-h-[100svh] max-w-[1400px] items-center px-5 pb-12 pt-24 sm:px-8 md:px-12 md:pt-28">
+      {/* phones: copy first, the B under the actions; portrait tablets: the B crowns the top, copy below; landscape: side by side */}
+      <div className="relative mx-auto grid min-h-[100svh] max-w-[1400px] items-center px-5 pb-12 pt-24 sm:px-8 md:px-12 md:pt-28 sm:portrait:items-end sm:portrait:pb-14 sm:portrait:pt-[44svh] max-sm:items-start max-sm:pt-28 max-sm:pb-[36svh]">
         {/* copy: the reading side (right in RTL) */}
         <motion.div style={{ opacity: fade, y: reduced ? 0 : textY }} className="relative z-[2] max-w-[46rem]">
           <p className="hero-fade flex items-center gap-3 text-sm text-text-muted md:text-base">
@@ -31,7 +38,7 @@ export function HeroSection() {
             {heroCopy.label}
           </p>
 
-          <h1 id="hero-title" className="mt-6 flex flex-col font-hero text-[clamp(2.4rem,4.8vw,5.2rem)] font-extrabold leading-[1.18]">
+          <h1 id="hero-title" className="mt-6 flex flex-col font-hero text-[clamp(2.4rem,4.8vw,5.2rem)] font-extrabold leading-[1.18] portrait:text-[clamp(2.3rem,8.4vw,4.8rem)] max-sm:mt-4">
             {[l1, l2, l3].map((line, i) => (
               <span key={line} className="-my-[0.3em] block overflow-hidden py-[0.3em]">
                 <span className="hero-rise chrome-text block" style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
@@ -69,7 +76,7 @@ export function HeroSection() {
         href={heroCopy.primary.href}
         aria-hidden
         tabIndex={-1}
-        className="hero-fade absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex"
+        className="hero-fade absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex portrait:!hidden"
         style={{ animationDelay: "1.1s" }}
       >
         <span className="label">SCROLL</span>
