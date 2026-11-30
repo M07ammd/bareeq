@@ -74,7 +74,7 @@ function target(i: number, p: number, W: number, H: number): Pose {
     const R = mobile ? W * 1.35 : (1250 * W) / 1440;
     const th = (i - 2.5) * step(R);
     const cx = mobile ? W * 0.5 : W * 0.55;
-    const cy = H * (mobile ? 0.9 : 0.88) + R;
+    const cy = H * (mobile ? 0.86 : 0.82) + R;
     fan = { x: cx + R * Math.sin(th) - (mobile ? 0 : W * 0.02), y: cy - R * Math.cos(th) + (mobile ? cw * 0.2 : 0), r: deg(th), s: 1, o: 1 };
   } else {
     fan = { x: W * 0.5, y: H * 1.4, r: 0, s: 1, o: 0 };
@@ -87,7 +87,7 @@ function target(i: number, p: number, W: number, H: number): Pose {
   // 3. pile: gathered in the centre, each card a few degrees off
   const pile: Pose = {
     x: W * 0.5 + ((i % 3) - 1) * cw * 0.08,
-    y: H * 0.72 + (((i * 7) % 5) - 2) * cw * 0.04,
+    y: H * 0.66 + (((i * 7) % 5) - 2) * cw * 0.04,
     r: (i % 2 ? 1 : -1) * (4 + i * 1.3),
     s: 1,
     o: 1,
@@ -99,7 +99,7 @@ function target(i: number, p: number, W: number, H: number): Pose {
   const slot = ((((i - turn) % CARDS) + CARDS) % CARDS) - 5.5;
   const ang = slot * step(R);
   const cx = W * 0.5;
-  const cy = H * (mobile ? 0.78 : 0.8) + R;
+  const cy = H * 0.74 + R;
   const edge = Math.abs(deg(ang));
   const wheel: Pose = { x: cx + R * Math.sin(ang), y: cy - R * Math.cos(ang), r: deg(ang), s: 1, o: edge < 50 ? 1 : clamp01((62 - edge) / 12) };
 
@@ -126,7 +126,7 @@ function Card({ service, dup, index }: { service: Service; dup: boolean; index: 
       <span className="svc-card-inner">
         <PhotoFill src={service.image.src} alt="" sizes="260px" />
         <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-void via-void/35 to-transparent" />
-        <span aria-hidden className="chrome-disc absolute start-[7%] top-[6%] h-[18%] w-auto aspect-square">
+        <span aria-hidden className="icon-disc absolute start-[7%] top-[6%] h-[18%] w-auto aspect-square">
           <ServiceIcon name={service.icon} className="h-1/2 w-1/2" />
         </span>
         <span aria-hidden className="label absolute left-[8%] top-[8%] !text-[0.55em] !text-chrome/80">

@@ -1,74 +1,22 @@
+import { BrainCircuit, Clapperboard, Gift, MapPin, Shapes, TicketCheck, Workflow, type LucideIcon } from "lucide-react";
 import type { IconKey } from "@/data/services";
 
+/** One Lucide icon per service. */
+const icons: Record<IconKey, LucideIcon> = {
+  brain: BrainCircuit,
+  flow: Workflow,
+  queue: TicketCheck,
+  card: Gift,
+  pin: MapPin,
+  film: Clapperboard,
+  motion: Shapes,
+};
+
 /**
- * Line icons in electric blue fading to navy, made to sit on chrome discs. Unique gradient id per icon.
+ * A service's icon (Lucide line icons), drawn in ice blue with a soft glow so it reads on the dark glass
+ * discs (.icon-disc) and on photos. Pass a color class to override.
  */
 export function ServiceIcon({ name, className = "h-10 w-10" }: { name: IconKey; className?: string }) {
-  const id = `g-${name}`;
-  return (
-    <svg
-      viewBox="0 0 48 48"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-      focusable="false"
-    >
-      <defs>
-        <linearGradient id={id} x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#1677ff" />
-          <stop offset="1" stopColor="#0b1220" />
-        </linearGradient>
-      </defs>
-      <g stroke={`url(#${id})`} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        {name === "brain" && (
-          <>
-            <circle cx="24" cy="24" r="8" />
-            <path d="M24 4v8M24 36v8M4 24h8M36 24h8M10 10l6 6M32 32l6 6M38 10l-6 6M16 32l-6 6" />
-          </>
-        )}
-        {name === "flow" && (
-          <>
-            <circle cx="10" cy="12" r="4" />
-            <circle cx="38" cy="12" r="4" />
-            <circle cx="24" cy="36" r="4" />
-            <path d="M14 12h20M12.5 15.5l9.5 17M35.5 15.5L26 32.5" />
-          </>
-        )}
-        {name === "queue" && (
-          <>
-            <circle cx="13" cy="14" r="4" />
-            <circle cx="13" cy="34" r="4" />
-            <path d="M22 14h20M22 34h14M22 24h17" />
-            <path d="M13 18v12" strokeDasharray="2 4" />
-          </>
-        )}
-        {name === "card" && (
-          <>
-            <rect x="5" y="10" width="38" height="28" rx="6" />
-            <path d="M5 19h38" />
-            <path d="M24 25l2 4.2 4.6.6-3.3 3.2.8 4.6-4.1-2.2-4.1 2.2.8-4.6-3.3-3.2 4.6-.6z" />
-          </>
-        )}
-        {name === "pin" && (
-          <>
-            <path d="M24 44s14-12.5 14-24a14 14 0 10-28 0c0 11.5 14 24 14 24z" />
-            <circle cx="24" cy="20" r="5" />
-          </>
-        )}
-        {name === "film" && (
-          <>
-            <rect x="5" y="9" width="38" height="30" rx="5" />
-            <path d="M20 17l11 7-11 7z" />
-          </>
-        )}
-        {name === "motion" && (
-          <>
-            <path d="M6 34c6-18 12-18 18-4s12 14 18-8" />
-            <circle cx="6" cy="34" r="2.5" />
-            <circle cx="42" cy="22" r="2.5" />
-          </>
-        )}
-      </g>
-    </svg>
-  );
+  const Icon = icons[name];
+  return <Icon aria-hidden="true" focusable="false" strokeWidth={1.75} className={`service-icon ${className}`} />;
 }

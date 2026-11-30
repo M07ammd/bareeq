@@ -713,4 +713,32 @@ label {
   }
 }
 
+/* service icons (Lucide): ice blue with a soft glow, on a dark glass disc with a chrome edge */
+.service-icon {
+  color: var(--color-ice);
+  filter: drop-shadow(0 0 6px rgb(102 199 255 / 0.55));
+}
+.icon-disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, rgb(22 119 255 / 0.35), rgb(11 18 32 / 0.85) 70%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 6px 22px -6px rgb(22 119 255 / 0.7);
+}
+.icon-disc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--chrome-edge);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
 } /* end @layer components */
