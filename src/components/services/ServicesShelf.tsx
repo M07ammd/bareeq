@@ -1,214 +1,289 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useReducedMotion } from "motion/react";
 import { services, categories, type Service } from "@/data/services";
 import { ServiceIcon } from "./ServiceIcon";
 import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/animations/Reveal";
-import { ChromeSparkle } from "@/components/ui/ChromeSparkle";
+import { PhotoFill } from "@/components/ui/PhotoFill";
 
-/** Volume number for each service (VOL. 01 … VOL. 06), in the order of the data file. */
-const volume = (i: number) => `VOL. ${String(i + 1).padStart(2, "0")}`;
-const ease = [0.16, 1, 0.3, 1] as const;
+/* ---------------------------------------------------------------------------------------------------------
+   The services as a deck of cards on a pinned stage. The section holds the screen while you scroll and the
+   cards play four moves under the headline:
+     fan (resting along the bottom) → scatter (thrown to the edges) → pile (gathered in the centre)
+     → wheel (fanned along a wide arc that turns as you keep scrolling, so every service passes by).
+   Twelve cards: the six services twice (the second set is decorative and hidden from assistive tech), so
+   the wheel is always full. Each card is a link to its service page.
+   Positions are computed per frame in JS and written straight to transforms (no React renders while
+   scrolling); every card chases its target with its own inertia, so they arrive one after another.
+   The loop only runs while the section is on screen. Reduced motion: a plain grid, no pinning.
+   --------------------------------------------------------------------------------------------------------- */
 
-/**
- * The services, as a Y2K "service explorer" window: a list grouped by the three categories on one side,
- * the selected service in detail on the other. Same content as before (all from data/services.ts).
- * Works with mouse, touch (the list scrolls sideways on phones) and keyboard (a WAI-ARIA tab list).
- */
-export function ServicesShelf() {
-  const reduced = useReducedMotion();
-  const [active, setActive] = useState(0);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const service = services[active];
+type Pose = { x: number; y: number; r: number; s: number; o: number };
+const CARDS = 12;
+const deck: { service: Service; dup: boolean }[] = Array.from({ length: CARDS }, (_, i) => ({
+  service: services[i % services.length],
+  dup: i >= services.length,
+}));
+
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+const range = (p: number, a: number, b: number) => clamp01((p - a) / (b - a));
+const eInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+/* cubic-bezier(.25,.75,.2,1) "glide", approximated by an ease-out quint (close enough for positions) */
+const eGlide = (t: number) => 1 - Math.pow(1 - t, 4);
+const mix = (a: Pose, b: Pose, t: number): Pose => ({
+  x: a.x + (b.x - a.x) * t,
+  y: a.y + (b.y - a.y) * t,
+  r: a.r + (b.r - a.r) * t,
+  s: a.s + (b.s - a.s) * t,
+  o: a.o + (b.o - a.o) * t,
+});
+const deg = (rad: number) => (rad * 180) / Math.PI;
+
+/** Stage geometry for the current size. Laid out left-to-right, then mirrored for RTL. */
+function layout(W: number, H: number) {
+  const mobile = W < 820 && W < H * 1.1;
+  const cw = mobile ? Math.min(W * 0.34, H * 0.21) : Math.min(W / 1440, H / 780) * 218;
+  /* angular step that keeps a chord of 1.05 card widths between neighbours on a circle of radius R */
+  const step = (R: number) => 2 * Math.asin(Math.min(1, (1.05 * cw) / (2 * R)));
+  return { mobile, cw, ch: cw * 1.32, step };
+}
+
+const SCATTER_DESKTOP = [
+  [0.08, 0.5, -20], [0.2, 0.88, -12], [0.8, 0.86, 14], [0.38, 1.04, -8], [0.92, 0.46, 16], [0.62, 1.04, 9],
+] as const;
+const SCATTER_MOBILE = [
+  [0.06, 0.62, -20], [0.45, 0.7, 12], [0.94, 0.62, 16], [0.22, 0.95, -14], [0.72, 0.98, 9], [0.5, 1.3, 0],
+] as const;
+
+/** Where card i should be at story progress p (0 → 1 across the pinned section). */
+function target(i: number, p: number, W: number, H: number): Pose {
+  const { mobile, cw, step } = layout(W, H);
+
+  // 1. fan: the six front cards resting along a gentle arc at the bottom; the rest wait off stage
+  let fan: Pose;
+  if (i < 6) {
+    const R = mobile ? W * 1.35 : (1250 * W) / 1440;
+    const th = (i - 2.5) * step(R);
+    const cx = mobile ? W * 0.5 : W * 0.55;
+    const cy = H * (mobile ? 0.9 : 0.88) + R;
+    fan = { x: cx + R * Math.sin(th) - (mobile ? 0 : W * 0.02), y: cy - R * Math.cos(th) + (mobile ? cw * 0.2 : 0), r: deg(th), s: 1, o: 1 };
+  } else {
+    fan = { x: W * 0.5, y: H * 1.4, r: 0, s: 1, o: 0 };
+  }
+
+  // 2. scatter: thrown toward the edges, clear of the headline
+  const sc = i < 6 ? (mobile ? SCATTER_MOBILE : SCATTER_DESKTOP)[i] : null;
+  const scatter: Pose = sc ? { x: W * sc[0], y: H * sc[1], r: sc[2], s: 1, o: 1 } : fan;
+
+  // 3. pile: gathered in the centre, each card a few degrees off
+  const pile: Pose = {
+    x: W * 0.5 + ((i % 3) - 1) * cw * 0.08,
+    y: H * 0.7 + (((i * 7) % 5) - 2) * cw * 0.04,
+    r: (i % 2 ? 1 : -1) * (4 + i * 1.3),
+    s: 1,
+    o: 1,
+  };
+
+  // 4. wheel: twelve slots on a wide arc along the bottom, turning with the scroll
+  const R = mobile ? W * 1.2 : (900 * W) / 1440;
+  const turn = eInOut(range(p, 0.46, 0.94)) * 6; // six slots: every service passes the centre
+  const slot = ((((i - turn) % CARDS) + CARDS) % CARDS) - 5.5;
+  const ang = slot * step(R);
+  const cx = W * 0.5;
+  const cy = H * (mobile ? 0.76 : 0.78) + R;
+  const edge = Math.abs(deg(ang));
+  const wheel: Pose = { x: cx + R * Math.sin(ang), y: cy - R * Math.cos(ang), r: deg(ang), s: 1, o: edge < 50 ? 1 : clamp01((62 - edge) / 12) };
+
+  // blend the moves
+  let pose = mix(fan, scatter, eInOut(range(p, 0.004, 0.1)));
+  if (i >= 6) pose = { ...pose, o: 0 };
+  const toPile = eInOut(range(p, 0.16, 0.28));
+  pose = mix(pose, { ...pile, o: i < 6 ? 1 : toPile }, toPile);
+  pose = mix(pose, wheel, eGlide(range(p, 0.28, 0.42)));
+  return pose;
+}
+
+/** RTL: mirror the stage so the deck reads (and the wheel travels) in the reading direction. */
+const mirror = (q: Pose, W: number): Pose => ({ ...q, x: W - q.x, r: -q.r });
+
+function Card({ service, dup, index }: { service: Service; dup: boolean; index: number }) {
   const category = categories.find((c) => c.id === service.category);
-
-  const select = (i: number, focus = false) => {
-    const next = (i + services.length) % services.length;
-    setActive(next);
-    if (focus) tabs.current[next]?.focus();
-  };
-  const onKeyDown = (e: React.KeyboardEvent) => {
-    const map: Record<string, number> = { ArrowDown: 1, ArrowUp: -1, ArrowLeft: 1, ArrowRight: -1 };
-    if (e.key in map) {
-      e.preventDefault();
-      select(active + map[e.key], true);
-    }
-    if (e.key === "Home") select(0, true);
-    if (e.key === "End") select(services.length - 1, true);
-  };
-
   return (
-    <div className="section">
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        {/* heading */}
-        <div className="mb-12 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p aria-hidden className="label mb-5 flex items-center gap-3">
-              <span className="hidden h-px w-8 bg-chrome/50 sm:inline-block" />
-              Working Volumes • Our Services
-            </p>
-            <h2 id="services-title" className="font-display text-[2.1rem] font-extrabold leading-[1.3] md:text-[3.4rem]">
-              <span className="chrome-text block">كل اللي بيزنسك محتاجه</span>
-              <span className="ice-text block">في مكان واحد.</span>
-            </h2>
-          </div>
-          <ChromeSparkle idSuffix="svc-head" className="float-slow hidden w-16 md:block" />
-        </div>
+    <Link
+      href={`/services/${service.slug}`}
+      aria-hidden={dup || undefined}
+      tabIndex={dup ? -1 : undefined}
+      className="svc-card group"
+    >
+      <span className="svc-card-inner">
+        <PhotoFill src={service.image.src} alt="" sizes="260px" />
+        <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-void via-void/35 to-transparent" />
+        <span aria-hidden className="chrome-disc absolute start-[7%] top-[6%] h-[18%] w-auto aspect-square">
+          <ServiceIcon name={service.icon} className="h-1/2 w-1/2" />
+        </span>
+        <span aria-hidden className="label absolute end-[7%] top-[8%] !text-[0.62em] !text-chrome/80">
+          {String((index % services.length) + 1).padStart(2, "0")}
+        </span>
+        <span className="absolute inset-x-[8%] bottom-[7%] text-start">
+          <span aria-hidden className="label block truncate text-right !text-[0.48em] !tracking-[0.1em] !text-ice">
+            {category?.titleEn}
+          </span>
+          <span className="mt-[0.35em] block font-display text-[1.02em] font-extrabold leading-[1.35] text-text">{service.nameAr}</span>
+        </span>
+      </span>
+    </Link>
+  );
+}
 
-        <Reveal>
-          <div className="win overflow-hidden">
-            <div className="win-bar" aria-hidden>
-              <span className="label">BAREEQ://SERVICES</span>
-              <span className="label hidden sm:inline">
-                {String(active + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}
-              </span>
-              <span className="win-dots">
-                <i />
-                <i />
-                <i />
-              </span>
-            </div>
-
-            <div className="grid lg:grid-cols-[minmax(0,22rem)_1fr]">
-              {/* list: grouped by category; a horizontal strip on phones */}
-              <div
-                role="tablist"
-                aria-label="خدماتنا"
-                aria-orientation="vertical"
-                onKeyDown={onKeyDown}
-                className="no-scrollbar flex gap-2 overflow-x-auto border-b border-white/10 p-4 lg:block lg:space-y-6 lg:overflow-visible lg:border-b-0 lg:border-e lg:p-6"
-              >
-                {categories.map((cat) => (
-                  <div key={cat.id} className="contents lg:block">
-                    <p className="hidden pb-2 text-xs text-text-faint lg:block">{cat.title}</p>
-                    <div className="contents lg:block lg:space-y-1">
-                      {services.map((s, i) =>
-                        s.category !== cat.id ? null : (
-                          <ServiceTab
-                            key={s.slug}
-                            ref={(el) => void (tabs.current[i] = el)}
-                            service={s}
-                            index={i}
-                            selected={i === active}
-                            onSelect={() => select(i)}
-                          />
-                        ),
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* detail */}
-              <div
-                id="service-panel"
-                role="tabpanel"
-                aria-labelledby={`svc-tab-${service.slug}`}
-                className="relative min-h-[28rem] overflow-hidden p-6 md:p-10"
-              >
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={service.slug}
-                    initial={reduced ? { opacity: 0 } : { opacity: 0, y: 14, filter: "blur(6px)" }}
-                    animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                    exit={reduced ? { opacity: 0 } : { opacity: 0, y: -10, filter: "blur(6px)" }}
-                    transition={{ duration: reduced ? 0.15 : 0.45, ease }}
-                    className="grid gap-8 md:grid-cols-[1fr_auto]"
-                  >
-                    <div>
-                      <p className="label flex items-center gap-2 text-ice">
-                        {volume(active)} • {category?.titleEn}
-                      </p>
-                      <h3 className="mt-4 font-display text-3xl font-extrabold leading-snug md:text-[2.6rem]">
-                        <span className="chrome-text">{service.nameAr}</span>
-                      </h3>
-                      <p className="label mt-2 !text-[0.72rem] !text-text-muted">{service.nameEn}</p>
-                      <div className="rule my-6" />
-                      <p className="max-w-xl text-base leading-[1.95] text-text-muted md:text-lg">{service.short}</p>
-                      <ul className="mt-6 grid gap-3 sm:grid-cols-3">
-                        {service.features.slice(0, 3).map((f) => (
-                          <li key={f.title} className="chip !justify-start !rounded-xl !px-3 !py-2 text-sm">
-                            <ChromeSparkle idSuffix={`f-${service.slug}-${f.title.length}`} className="h-3 w-3 shrink-0" />
-                            {f.title}
-                          </li>
-                        ))}
-                      </ul>
-                      <div className="mt-8 flex flex-wrap items-center gap-3">
-                        <Button href={`/services/${service.slug}`} size="lg" variant="chrome">
-                          اكتشف الخدمة
-                        </Button>
-                        <div className="flex gap-2">
-                          <button
-                            type="button"
-                            onClick={() => select(active - 1)}
-                            aria-label="الخدمة السابقة"
-                            className="btn btn-glass !min-h-11 !w-11 !p-0"
-                          >
-                            →
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => select(active + 1)}
-                            aria-label="الخدمة التالية"
-                            className="btn btn-glass !min-h-11 !w-11 !p-0"
-                          >
-                            ←
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* the service's icon on a chrome disc, orbited by a thin ring */}
-                    <div aria-hidden className="relative hidden h-44 w-44 place-items-center md:grid lg:h-52 lg:w-52">
-                      <span className="spin-slow absolute inset-0 rounded-full border border-dashed border-chrome/30" />
-                      <span className="absolute inset-5 rounded-full bg-electric/20 blur-2xl" />
-                      <span className="chrome-disc relative h-28 w-28 lg:h-32 lg:w-32">
-                        <ServiceIcon name={service.icon} className="h-14 w-14" />
-                      </span>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
-          </div>
-        </Reveal>
+function Headline({ compact = false }: { compact?: boolean }) {
+  return (
+    <div className={`mx-auto max-w-3xl px-5 text-center ${compact ? "" : "pointer-events-auto"}`}>
+      <p aria-hidden className="label mx-auto mb-5 flex w-fit items-center gap-3">
+        <span className="hidden h-px w-8 bg-chrome/50 sm:inline-block" />
+        Services · 06
+        <span className="hidden h-px w-8 bg-chrome/50 sm:inline-block" />
+      </p>
+      <h2 id="services-title" className="t-display">
+        <span className="glint">كل اللي بيزنسك</span>{" "}
+        {/* the chip: a small window of a service photo set into the line, like a word */}
+        <span aria-hidden className="svc-chip">
+          <PhotoFill src={services[4].image.src} alt="" sizes="96px" />
+        </span>{" "}
+        <span className="glint">محتاجه</span>
+        <br />
+        <span className="ice-text">في مكان واحد.</span>
+      </h2>
+      <p className="mx-auto mt-5 max-w-md text-text-muted md:text-lg [@media(max-height:700px)]:hidden">ست خدمات في تلات مجالات. اختار اللي يناسبك وادخل على تفاصيله.</p>
+      <div className="mt-6 [@media(max-height:700px)]:mt-4">
+        <Button href="/contact" variant="chrome">
+          خلّينا نبدأ مشروعك
+        </Button>
       </div>
     </div>
   );
 }
 
-function ServiceTab({
-  service,
-  index,
-  selected,
-  onSelect,
-  ref,
-}: {
-  service: Service;
-  index: number;
-  selected: boolean;
-  onSelect: () => void;
-  ref: React.Ref<HTMLButtonElement>;
-}) {
+export function ServicesShelf() {
+  const reduced = !!useReducedMotion();
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (reduced) return;
+    const section = sectionRef.current;
+    const stage = stageRef.current;
+    if (!section || !stage) return;
+
+    let W = stage.clientWidth;
+    let H = stage.clientHeight;
+    const shown: Pose[] = [];
+    let raf = 0;
+    let last = 0;
+    let visibleAt = 0;
+    // entrance order (from the middle out), like a hand being laid down
+    const order = [2, 3, 1, 4, 0, 5, 6, 7, 8, 9, 10, 11];
+
+    const applySize = () => {
+      W = stage.clientWidth;
+      H = stage.clientHeight;
+      const { cw, ch } = layout(W, H);
+      stage.style.setProperty("--cw", `${cw}px`);
+      stage.style.setProperty("--ch", `${ch}px`);
+    };
+    applySize();
+
+    const progress = () => {
+      const r = section.getBoundingClientRect();
+      return clamp01(-r.top / Math.max(1, r.height - window.innerHeight));
+    };
+
+    const frame = (now: number) => {
+      raf = requestAnimationFrame(frame);
+      const dt = last ? Math.min(64, now - last) : 16.67;
+      last = now;
+      const p = progress();
+      for (let i = 0; i < CARDS; i++) {
+        const el = cardRefs.current[i];
+        if (!el) continue;
+        let t = target(i, p, W, H);
+        // entrance: each card waits its turn below the stage, then rises
+        if (now - visibleAt < order.indexOf(i) * 70 + 120 && p < 0.004) t = { ...t, y: H + layout(W, H).ch, r: t.r + 8, o: t.o };
+        const goal = mirror(t, W);
+        const cur = shown[i] ?? { ...goal, y: H + layout(W, H).ch * 1.2, r: goal.r + 8 };
+        const w = 0.07 + (i % 4) * 0.01;
+        const k = 1 - Math.pow(1 - w, dt / 16.67);
+        const next = mix(cur, goal, k);
+        shown[i] = next;
+        el.style.transform = `translate3d(${(next.x).toFixed(1)}px, ${(next.y).toFixed(1)}px, 0) translate(-50%, -50%) rotate(${next.r.toFixed(2)}deg) scale(${next.s.toFixed(3)})`;
+        el.style.opacity = next.o.toFixed(3);
+        el.style.visibility = next.o < 0.02 ? "hidden" : "visible";
+      }
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!visibleAt) visibleAt = performance.now();
+          if (!raf) {
+            last = 0;
+            raf = requestAnimationFrame(frame);
+          }
+        } else if (raf) {
+          cancelAnimationFrame(raf);
+          raf = 0;
+        }
+      },
+      { rootMargin: "200px 0px" },
+    );
+    io.observe(section);
+    const ro = new ResizeObserver(applySize);
+    ro.observe(stage);
+    setReady(true);
+
+    return () => {
+      io.disconnect();
+      ro.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, [reduced]);
+
+  if (reduced) {
+    return (
+      <div className="section">
+        <Headline compact />
+        <ul className="mx-auto mt-14 grid max-w-6xl grid-cols-2 gap-4 px-5 sm:px-8 md:grid-cols-3 md:gap-6">
+          {services.map((s, i) => (
+            <li key={s.slug} className="svc-static list-none">
+              <Card service={s} dup={false} index={i} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
   return (
-    <button
-      ref={ref}
-      type="button"
-      role="tab"
-      id={`svc-tab-${service.slug}`}
-      aria-selected={selected}
-      aria-controls="service-panel"
-      tabIndex={selected ? 0 : -1}
-      onClick={onSelect}
-      className={`group relative flex w-max shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-start transition-colors lg:w-full ${
-        selected ? "bg-electric/15 text-text shadow-[inset_0_0_0_1px_rgb(102_199_255/0.45),0_0_24px_-8px_rgb(102_199_255/0.7)]" : "text-text-muted hover:bg-white/5 hover:text-text"
-      }`}
-    >
-      <span className={`label !text-[0.6rem] ${selected ? "!text-ice" : ""}`}>{String(index + 1).padStart(2, "0")}</span>
-      <span className="text-sm font-medium md:text-[0.95rem]">{service.nameAr}</span>
-      {selected && <ChromeSparkle idSuffix={`tab-${service.slug}`} className="twinkle ms-auto hidden h-3.5 w-3.5 lg:block" />}
-    </button>
+    <div ref={sectionRef} className="relative h-[520svh]">
+      <div ref={stageRef} className="svc-stage sticky top-0 h-[100svh] overflow-clip">
+        {/* the headline sits above the deck */}
+        <div className="pointer-events-none absolute inset-x-0 top-[15%] z-[4] md:top-[16%]">
+          <Headline />
+        </div>
+        {/* the deck */}
+        <ul aria-label="خدماتنا" className={`absolute inset-0 z-[2] transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-0"}`}>
+          {deck.map(({ service, dup }, i) => (
+            <li key={`${service.slug}-${i}`} aria-hidden={dup || undefined} className="list-none">
+              <div ref={(el) => void (cardRefs.current[i] = el)} className="svc-card-pos">
+                <Card service={service} dup={dup} index={i} />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }

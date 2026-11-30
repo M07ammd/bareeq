@@ -598,4 +598,131 @@ label {
   }
 }
 
+
+/* =====================================================================================================
+   SERVICES CARD DECK (ServicesShelf)
+   ===================================================================================================== */
+/* -----------------------------------------------------------------------------------------------------
+   THE GLINT (signature): "بريق" means a glint. A bar of white light crosses the chrome display type in the
+   reading direction (right → left) as each headline moves through the screen. Chrome is reserved for display
+   type, so the glint only ever lands on the few lines that matter. No JS: a CSS scroll-driven animation.
+   Browsers without animation-timeline keep plain chrome.
+   ----------------------------------------------------------------------------------------------------- */
+.glint {
+  background-image:
+    linear-gradient(100deg, transparent 42%, rgb(255 255 255 / 0.95) 49%, rgb(214 240 255 / 0.9) 51%, transparent 58%),
+    var(--chrome-type);
+  background-size: 300% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: -100% 0, 0 0; /* light parked past the right edge */
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@keyframes glint-sweep {
+  from { background-position: -100% 0, 0 0; }
+  to { background-position: 200% 0, 0 0; }
+}
+@supports (animation-timeline: view()) {
+  .glint:not(.glint-once) {
+    animation: glint-sweep linear both;
+    animation-timeline: view();
+    animation-range: entry 60% cover 55%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glint {
+    animation: none !important;
+    background-position: -100% 0, 0 0;
+  }
+}
+
+/* display sizes: one scale for every section title, a bigger one for the hero and the closing line */
+.t-display {
+  font-size: clamp(2.3rem, 5.2vw, 4.8rem);
+  line-height: 1.22;
+  font-weight: 800;
+}
+
+/* services: the card deck on its pinned stage (ServicesShelf positions .svc-card-pos every frame).
+   Card sizes come from the card's own width (container units), so the same card works on the stage and in
+   the reduced-motion grid. */
+.svc-card-pos {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--cw, 200px);
+  height: var(--ch, 264px);
+  container-type: inline-size;
+  will-change: transform, opacity;
+  visibility: hidden; /* until the first frame places it */
+}
+.svc-static {
+  position: relative;
+  aspect-ratio: 1 / 1.32;
+  container-type: inline-size;
+}
+.svc-card {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font-size: 8.6cqw;
+  border-radius: 7.5cqw;
+}
+.svc-card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--color-deep);
+  box-shadow:
+    0 3cqw 9cqw rgb(0 0 0 / 0.55),
+    0 0 14cqw -6cqw rgb(22 119 255 / 0.55);
+  transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
+}
+/* the chrome edge, above the photo */
+.svc-card-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--chrome-edge);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.svc-card:hover .svc-card-inner,
+.svc-card:focus-visible .svc-card-inner {
+  transform: translateY(-4cqw) scale(1.04);
+  box-shadow:
+    0 6cqw 14cqw rgb(0 0 0 / 0.6),
+    0 0 22cqw -4cqw rgb(102 199 255 / 0.75);
+}
+.svc-card:focus-visible {
+  outline-offset: 4px;
+}
+/* the photo chip set into the services headline like a word */
+.svc-chip {
+  position: relative;
+  display: inline-block;
+  width: 1.1em;
+  height: 0.82em;
+  margin-inline: 0.06em;
+  vertical-align: -0.06em;
+  overflow: hidden;
+  border-radius: 0.18em;
+  box-shadow: 0 0.06em 0.2em rgb(0 0 0 / 0.5), 0 0 0.5em -0.1em rgb(102 199 255 / 0.6), inset 0 0 0 1px rgb(244 246 250 / 0.3);
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc-card:hover .svc-card-inner,
+  .svc-card:focus-visible .svc-card-inner {
+    transform: none;
+  }
+}
+
 } /* end @layer components */
