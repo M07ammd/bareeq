@@ -6,11 +6,10 @@ import { heroCopy } from "@/data/hero";
 import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/animations/Magnetic";
 import { ChromeSparkle } from "@/components/ui/ChromeSparkle";
-import { GlassStar } from "@/components/hero/GlassStar";
 
 /**
- * Opening screen: the copy on the right (reading side), BAREEQ's 3D glass star on the left, the ice-blue
- * fiber beam (site background) running behind both. Layers move at different speeds on scroll for depth.
+ * Opening screen: the copy on the reading side with the ice-blue fiber beam (site background) running
+ * behind it. The copy fades and lifts on scroll.
  */
 export function HeroSection() {
   const ref = useRef<HTMLElement>(null);
@@ -18,19 +17,15 @@ export function HeroSection() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const fade = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, -90]);
-  // the star drifts slower than the text and leans back as the hero leaves: a second depth layer
-  const starY = useTransform(scrollYProgress, [0, 1], [0, 140]);
-  const starScale = useTransform(scrollYProgress, [0, 1], [1, 0.86]);
-  const starRotate = useTransform(scrollYProgress, [0, 1], [0, -8]);
   const [l1, l2, l3] = heroCopy.headline;
 
   return (
     <section ref={ref} aria-labelledby="hero-title" className="grain relative isolate min-h-[100svh] overflow-hidden">
       <div aria-hidden className="hud-frame" />
 
-      <div className="relative mx-auto grid min-h-[100svh] max-w-[1400px] items-center gap-6 px-5 pb-12 pt-24 sm:px-8 md:grid-cols-[1fr_1.05fr] md:gap-10 md:px-12 md:pt-28">
+      <div className="relative mx-auto grid min-h-[100svh] max-w-[1400px] items-center px-5 pb-12 pt-24 sm:px-8 md:px-12 md:pt-28">
         {/* copy: the reading side (right in RTL) */}
-        <motion.div style={{ opacity: fade, y: reduced ? 0 : textY }} className="relative z-[2] order-2 md:order-1">
+        <motion.div style={{ opacity: fade, y: reduced ? 0 : textY }} className="relative z-[2] max-w-[46rem]">
           <p className="hero-fade flex items-center gap-3 text-sm text-text-muted md:text-base">
             <ChromeSparkle idSuffix="hero-label" className="twinkle h-4 w-4" />
             {heroCopy.label}
@@ -67,16 +62,6 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        {/* the object: the 3D glass star (left in RTL; on phones it opens the screen above the copy) */}
-        <motion.div
-          style={reduced ? undefined : { y: starY, scale: starScale, rotate: starRotate }}
-          className="relative z-[1] order-1 md:order-2"
-        >
-          <div className="star-in relative mx-auto aspect-[3/4] w-full max-w-[22rem] md:max-w-none md:h-[min(80svh,46rem)] md:w-auto">
-            <span aria-hidden className="absolute inset-[18%] rounded-full bg-electric/20 blur-3xl" />
-            <GlassStar className="h-full w-full" />
-          </div>
-        </motion.div>
       </div>
 
       {/* scroll cue */}

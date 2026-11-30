@@ -58,7 +58,7 @@ export function ServiceHero({ service }: { service: Service }) {
             <div className="relative aspect-[4/5]">
               <PhotoFill src={service.image.src} alt={service.image.alt} sizes="(min-width:1024px) 34vw, 90vw" priority />
               <div aria-hidden className="absolute inset-0" style={{ background: "linear-gradient(to top, rgb(7 9 15 / 0.75), transparent 55%)" }} />
-              <span aria-hidden className="chrome-disc absolute bottom-5 start-5 h-16 w-16">
+              <span aria-hidden className="icon-disc absolute bottom-5 start-5 h-16 w-16">
                 <ServiceIcon name={service.icon} className="h-9 w-9" />
               </span>
             </div>
