@@ -152,12 +152,7 @@ function Headline({ compact = false }: { compact?: boolean }) {
         <span className="hidden h-px w-8 bg-chrome/50 sm:inline-block" />
       </p>
       <h2 id="services-title" className="text-[clamp(1.9rem,3.3vw,3.3rem)] font-extrabold leading-[1.3]">
-        <span className="glint">كل اللي بيزنسك</span>{" "}
-        {/* the chip: a small window of a service photo set into the line, like a word */}
-        <span aria-hidden className="svc-chip">
-          <PhotoFill src={services[4].image.src} alt="" sizes="96px" />
-        </span>{" "}
-        <span className="glint">محتاجه</span>
+        <span className="glint">كل اللي مشروعك محتاجه</span>
         <br />
         <span className="ice-text">في مكان واحد.</span>
       </h2>
