@@ -51,7 +51,7 @@ const deg = (rad: number) => (rad * 180) / Math.PI;
 /** Stage geometry for the current size. Laid out left-to-right, then mirrored for RTL. */
 function layout(W: number, H: number) {
   const mobile = W < 820 && W < H * 1.1;
-  const cw = mobile ? Math.min(W * 0.34, H * 0.21) : Math.min(Math.min(W / 1440, H / 780) * 218, 220);
+  const cw = mobile ? Math.min(W * 0.46, H * 0.27) : Math.min(Math.min(W / 1440, H / 780) * 218, 220);
   /* angular step that keeps a chord of 1.05 card widths between neighbours on a circle of radius R */
   const step = (R: number) => 2 * Math.asin(Math.min(1, (1.05 * cw) / (2 * R)));
   return { mobile, cw, ch: cw * 1.32, step };
@@ -61,7 +61,7 @@ const SCATTER_DESKTOP = [
   [0.08, 0.5, -20], [0.2, 0.88, -12], [0.8, 0.86, 14], [0.38, 1.04, -8], [0.92, 0.46, 16], [0.62, 1.04, 9],
 ] as const;
 const SCATTER_MOBILE = [
-  [0.06, 0.62, -20], [0.45, 0.7, 12], [0.94, 0.62, 16], [0.22, 0.95, -14], [0.72, 0.98, 9], [0.5, 1.3, 0],
+  [0.14, 0.72, -14], [0.86, 0.68, 12], [0.32, 0.98, -8], [0.7, 1.02, 9], [0.04, 1.06, -18], [0.96, 1.1, 16],
 ] as const;
 
 /** Where card i should be at story progress p (0 → 1 across the pinned section). */
@@ -71,10 +71,10 @@ function target(i: number, p: number, W: number, H: number): Pose {
   // 1. fan: the six front cards resting along a gentle arc at the bottom; the rest wait off stage
   let fan: Pose;
   if (i < 6) {
-    const R = mobile ? W * 1.35 : (1250 * W) / 1440;
+    const R = mobile ? W * 1.6 : (1250 * W) / 1440;
     const th = (i - 2.5) * step(R);
     const cx = mobile ? W * 0.5 : W * 0.55;
-    const cy = H * (mobile ? 0.86 : 0.82) + R;
+    const cy = H * (mobile ? 0.9 : 0.82) + R;
     fan = { x: cx + R * Math.sin(th) - (mobile ? 0 : W * 0.02), y: cy - R * Math.cos(th) + (mobile ? cw * 0.2 : 0), r: deg(th), s: 1, o: 1 };
   } else {
     fan = { x: W * 0.5, y: H * 1.4, r: 0, s: 1, o: 0 };
@@ -87,19 +87,21 @@ function target(i: number, p: number, W: number, H: number): Pose {
   // 3. pile: gathered in the centre, each card a few degrees off
   const pile: Pose = {
     x: W * 0.5 + ((i % 3) - 1) * cw * 0.08,
-    y: H * 0.66 + (((i * 7) % 5) - 2) * cw * 0.04,
+    y: H * (mobile ? 0.64 : 0.66) + (((i * 7) % 5) - 2) * cw * 0.04,
     r: (i % 2 ? 1 : -1) * (4 + i * 1.3),
     s: 1,
     o: 1,
   };
 
   // 4. wheel: twelve slots on a wide arc along the bottom, turning with the scroll
-  const R = mobile ? W * 1.2 : (900 * W) / 1440;
+  // phones: a flatter, larger arc with one card resting dead centre
+  const R = mobile ? W * 1.7 : (900 * W) / 1440;
   const turn = eInOut(range(p, 0.46, 0.94)) * 6; // six slots: every service passes the centre
-  const slot = ((((i - turn) % CARDS) + CARDS) % CARDS) - 5.5;
+  const slot = ((((i - turn) % CARDS) + CARDS) % CARDS) - (mobile ? 6 : 5.5);
   const ang = slot * step(R);
   const cx = W * 0.5;
-  const cy = H * 0.74 + R;
+  // short phones (e.g. 360×640) sit the wheel a little lower so it clears the button
+  const cy = H * (mobile ? (H < 720 ? 0.69 : 0.64) : 0.74) + R;
   const edge = Math.abs(deg(ang));
   const wheel: Pose = { x: cx + R * Math.sin(ang), y: cy - R * Math.cos(ang), r: deg(ang), s: 1, o: edge < 50 ? 1 : clamp01((62 - edge) / 12) };
 
@@ -156,7 +158,7 @@ function Headline({ compact = false }: { compact?: boolean }) {
         <br />
         <span className="ice-text">في مكان واحد.</span>
       </h2>
-      <p className="mx-auto mt-4 max-w-md text-base text-text-muted [@media(max-height:700px)]:hidden">ست خدمات في تلات مجالات. اختار اللي يناسبك وادخل على تفاصيله.</p>
+      <p className="mx-auto mt-4 max-w-md text-base text-text-muted max-sm:hidden [@media(max-height:700px)]:hidden">ست خدمات في تلات مجالات. اختار اللي يناسبك وادخل على تفاصيله.</p>
       <div className="mt-5 [@media(max-height:700px)]:mt-3">
         <Button href="/contact" variant="chrome">
           خلّينا نبدأ مشروعك
