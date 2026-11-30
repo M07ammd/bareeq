@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useReducedMotion } from "motion/react";
-import { services, categories, type Service } from "@/data/services";
+import { services, type Service } from "@/data/services";
 import { ServiceIcon } from "./ServiceIcon";
 import { Button } from "@/components/ui/Button";
 import { PhotoFill } from "@/components/ui/PhotoFill";
@@ -27,6 +27,13 @@ const deck: { service: Service; dup: boolean }[] = Array.from({ length: CARDS },
   dup: i >= services.length,
 }));
 
+/** short Latin tag per practice, printed on the cards */
+const practice: Record<Service["category"], string> = {
+  automation: "AI · AUTOMATION",
+  hospitality: "HOSPITALITY",
+  creative: "AI · CREATIVE",
+};
+
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const range = (p: number, a: number, b: number) => clamp01((p - a) / (b - a));
 const eInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -44,7 +51,7 @@ const deg = (rad: number) => (rad * 180) / Math.PI;
 /** Stage geometry for the current size. Laid out left-to-right, then mirrored for RTL. */
 function layout(W: number, H: number) {
   const mobile = W < 820 && W < H * 1.1;
-  const cw = mobile ? Math.min(W * 0.34, H * 0.21) : Math.min(W / 1440, H / 780) * 218;
+  const cw = mobile ? Math.min(W * 0.34, H * 0.21) : Math.min(Math.min(W / 1440, H / 780) * 218, 220);
   /* angular step that keeps a chord of 1.05 card widths between neighbours on a circle of radius R */
   const step = (R: number) => 2 * Math.asin(Math.min(1, (1.05 * cw) / (2 * R)));
   return { mobile, cw, ch: cw * 1.32, step };
@@ -80,7 +87,7 @@ function target(i: number, p: number, W: number, H: number): Pose {
   // 3. pile: gathered in the centre, each card a few degrees off
   const pile: Pose = {
     x: W * 0.5 + ((i % 3) - 1) * cw * 0.08,
-    y: H * 0.7 + (((i * 7) % 5) - 2) * cw * 0.04,
+    y: H * 0.72 + (((i * 7) % 5) - 2) * cw * 0.04,
     r: (i % 2 ? 1 : -1) * (4 + i * 1.3),
     s: 1,
     o: 1,
@@ -92,7 +99,7 @@ function target(i: number, p: number, W: number, H: number): Pose {
   const slot = ((((i - turn) % CARDS) + CARDS) % CARDS) - 5.5;
   const ang = slot * step(R);
   const cx = W * 0.5;
-  const cy = H * (mobile ? 0.76 : 0.78) + R;
+  const cy = H * (mobile ? 0.78 : 0.8) + R;
   const edge = Math.abs(deg(ang));
   const wheel: Pose = { x: cx + R * Math.sin(ang), y: cy - R * Math.cos(ang), r: deg(ang), s: 1, o: edge < 50 ? 1 : clamp01((62 - edge) / 12) };
 
@@ -109,7 +116,6 @@ function target(i: number, p: number, W: number, H: number): Pose {
 const mirror = (q: Pose, W: number): Pose => ({ ...q, x: W - q.x, r: -q.r });
 
 function Card({ service, dup, index }: { service: Service; dup: boolean; index: number }) {
-  const category = categories.find((c) => c.id === service.category);
   return (
     <Link
       href={`/services/${service.slug}`}
@@ -123,14 +129,14 @@ function Card({ service, dup, index }: { service: Service; dup: boolean; index: 
         <span aria-hidden className="chrome-disc absolute start-[7%] top-[6%] h-[18%] w-auto aspect-square">
           <ServiceIcon name={service.icon} className="h-1/2 w-1/2" />
         </span>
-        <span aria-hidden className="label absolute end-[7%] top-[8%] !text-[0.62em] !text-chrome/80">
+        <span aria-hidden className="label absolute left-[8%] top-[8%] !text-[0.55em] !text-chrome/80">
           {String((index % services.length) + 1).padStart(2, "0")}
         </span>
         <span className="absolute inset-x-[8%] bottom-[7%] text-start">
-          <span aria-hidden className="label block truncate text-right !text-[0.48em] !tracking-[0.1em] !text-ice">
-            {category?.titleEn}
+          <span aria-hidden className="label block text-right !text-[0.5em] !tracking-[0.12em] !text-ice">
+            {practice[service.category]}
           </span>
-          <span className="mt-[0.35em] block font-display text-[1.02em] font-extrabold leading-[1.35] text-text">{service.nameAr}</span>
+          <span className="mt-[0.4em] block font-display text-[0.92em] font-bold leading-[1.45] text-text">{service.nameAr}</span>
         </span>
       </span>
     </Link>
@@ -145,7 +151,7 @@ function Headline({ compact = false }: { compact?: boolean }) {
         Services · 06
         <span className="hidden h-px w-8 bg-chrome/50 sm:inline-block" />
       </p>
-      <h2 id="services-title" className="t-display">
+      <h2 id="services-title" className="text-[clamp(1.9rem,3.3vw,3.3rem)] font-extrabold leading-[1.3]">
         <span className="glint">كل اللي بيزنسك</span>{" "}
         {/* the chip: a small window of a service photo set into the line, like a word */}
         <span aria-hidden className="svc-chip">
@@ -155,8 +161,8 @@ function Headline({ compact = false }: { compact?: boolean }) {
         <br />
         <span className="ice-text">في مكان واحد.</span>
       </h2>
-      <p className="mx-auto mt-5 max-w-md text-text-muted md:text-lg [@media(max-height:700px)]:hidden">ست خدمات في تلات مجالات. اختار اللي يناسبك وادخل على تفاصيله.</p>
-      <div className="mt-6 [@media(max-height:700px)]:mt-4">
+      <p className="mx-auto mt-4 max-w-md text-base text-text-muted [@media(max-height:700px)]:hidden">ست خدمات في تلات مجالات. اختار اللي يناسبك وادخل على تفاصيله.</p>
+      <div className="mt-5 [@media(max-height:700px)]:mt-3">
         <Button href="/contact" variant="chrome">
           خلّينا نبدأ مشروعك
         </Button>
@@ -270,7 +276,7 @@ export function ServicesShelf() {
     <div ref={sectionRef} className="relative h-[520svh]">
       <div ref={stageRef} className="svc-stage sticky top-0 h-[100svh] overflow-clip">
         {/* the headline sits above the deck */}
-        <div className="pointer-events-none absolute inset-x-0 top-[15%] z-[4] md:top-[16%]">
+        <div className="pointer-events-none absolute inset-x-0 top-[13%] z-[4] md:top-[12%]">
           <Headline />
         </div>
         {/* the deck */}
