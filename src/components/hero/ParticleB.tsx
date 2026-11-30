@@ -104,17 +104,33 @@ export function ParticleB({ className = "", reduced = false }: Props) {
       geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
       geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(color), 3));
       const mat = new THREE.PointsMaterial({
-        size: small ? 0.04 : 0.034,
+        size: 0.04,
         vertexColors: true,
         transparent: true,
-        opacity: small ? 0.6 : 0.95,
+        opacity: small ? 0.85 : 1,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
       });
       const points = new THREE.Points(geo, mat);
+
+      // a soft pool of shadow behind the figure: it dims the fiber beam just behind the B so the points stay
+      // readable where the beam crosses them (the same idea as the dark halo behind the reading text)
+      const shadeMat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        uniforms: { uAlpha: { value: 0.82 } },
+        vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+        fragmentShader:
+          "uniform float uAlpha; varying vec2 vUv; void main(){ vec2 d = (vUv - 0.5) * 2.0; float r = length(d); float a = (1.0 - smoothstep(0.25, 1.0, r)) * uAlpha; gl_FragColor = vec4(0.027, 0.035, 0.059, a); }",
+      });
+      const shade = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.45, H * 1.55), shadeMat);
+      shade.position.z = -0.6;
+      shade.renderOrder = -1;
+      scene.add(shade);
       scene.add(points);
 
-      // layout: on the beam's side (left) on wide screens, under the actions on phones
+      // layout: landscape screens put the B on the beam's side (left) beside the copy; portrait tablets crown the
+      // hero with it; phones show it under the actions
       const mouse = { x: 99, y: 99 };
       let visW = 1;
       let visH = 1;
@@ -126,10 +142,20 @@ export function ParticleB({ className = "", reduced = false }: Props) {
         camera.updateProjectionMatrix();
         visH = 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.z;
         visW = visH * camera.aspect;
-        const wide = w >= 768;
-        const scale = Math.min(1.15, (visW * (wide ? 0.48 : 0.9)) / W, (visH * (wide ? 0.72 : 0.24)) / H);
+        const phone = w < 640;
+        const portrait = !phone && h > w * 1.05;
+        const scale = phone
+          ? Math.min(1.15, (visW * 0.86) / W, (visH * 0.27) / H)
+          : portrait
+            ? Math.min(1.15, (visW * 0.84) / W, (visH * 0.34) / H)
+            : Math.min(1.15, (visW * 0.46) / W, (visH * 0.66) / H);
         points.scale.setScalar(scale);
-        points.position.set(wide ? -visW * 0.22 : 0, wide ? 0 : -visH * 0.36, 0);
+        // points don't shrink with the object's scale: size them with the figure so the B stays crisp when small
+        mat.size = 0.04 * Math.max(0.55, Math.min(1, scale)) * (small ? 1.1 : 1);
+        // phones: under the actions (lower part of the hero); portrait tablets: top third; landscape: left
+        points.position.set(phone || portrait ? 0 : -visW * 0.23, phone ? -visH * 0.32 : portrait ? visH * 0.25 : 0, 0);
+        shade.scale.setScalar(scale);
+        shade.position.set(points.position.x, points.position.y, -0.6);
       };
       layout();
 
@@ -158,7 +184,8 @@ export function ParticleB({ className = "", reduced = false }: Props) {
 
       const frame = (now: number) => {
         raf = requestAnimationFrame(frame);
-        const dt = last ? Math.min(3, (now - last) / 16.67) : 1;
+        // frame-rate independent; capped so a slow device still assembles the B in a few seconds without overshoot
+        const dt = last ? Math.min(5, (now - last) / 16.67) : 1;
         last = now;
         const t = (now - start) / 1000;
         const s = scatterAmount();
@@ -192,7 +219,8 @@ export function ParticleB({ className = "", reduced = false }: Props) {
         geo.attributes.position.needsUpdate = true;
         points.rotation.y = Math.sin(t * 0.32) * 0.38;
         points.rotation.x = Math.sin(t * 0.24) * 0.08;
-        mat.opacity = (small ? 0.6 : 0.95) * (1 - s * 0.85);
+        mat.opacity = (small ? 0.85 : 1) * (1 - s * 0.85);
+        shadeMat.uniforms.uAlpha.value = 0.82 * (1 - s);
         renderer.render(scene, camera);
       };
 
@@ -229,6 +257,8 @@ export function ParticleB({ className = "", reduced = false }: Props) {
         window.removeEventListener("pointermove", onPointer);
         document.removeEventListener("pointerleave", onLeave);
         geo.dispose();
+        shade.geometry.dispose();
+        shadeMat.dispose();
         mat.dispose();
         renderer.dispose();
       };
