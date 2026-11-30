@@ -8,6 +8,9 @@ import { Providers } from "@/components/animations/Providers";
 import { ScrollProgress } from "@/components/animations/ScrollProgress";
 import { FiberBeam } from "@/components/beam/FiberBeam";
 import { PointerLight } from "@/components/animations/PointerLight";
+import { Preloader } from "@/components/layout/Preloader";
+import { OfflineNotice } from "@/components/layout/OfflineNotice";
+import { ServiceWorker } from "@/components/layout/ServiceWorker";
 
 export const metadata: Metadata = {
   metadataBase: siteConfig.siteUrl ? new URL(siteConfig.siteUrl) : undefined,
@@ -35,6 +38,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ar" dir="rtl" className={`${alexandria.variable} ${plex.variable} ${outfit.variable} ${kufam.variable} ${michroma.variable}`}>
       <body>
+        {/* first paint of a visit: the B in the dark, before React loads */}
+        <Preloader />
         <Providers>
           <a href="#main" className="skip-link">
             تخطّي إلى المحتوى
@@ -46,6 +51,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Navbar />
           <main id="main">{children}</main>
           <Footer />
+          <OfflineNotice />
+          <ServiceWorker />
         </Providers>
       </body>
     </html>
