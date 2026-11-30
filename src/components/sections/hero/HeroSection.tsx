@@ -1,15 +1,20 @@
 "use client";
 
 import { useRef } from "react";
+import dynamic from "next/dynamic";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { heroCopy } from "@/data/hero";
 import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/animations/Magnetic";
 import { ChromeSparkle } from "@/components/ui/ChromeSparkle";
 
+// the 3D mark loads after the page (three.js is not part of the first load)
+const ParticleB = dynamic(() => import("@/components/hero/ParticleB").then((m) => m.ParticleB), { ssr: false });
+
 /**
- * Opening screen: the copy on the reading side with the ice-blue fiber beam (site background) running
- * behind it. The copy fades and lifts on scroll.
+ * Opening screen: the copy on the reading side, the logo's B rebuilt from points of light on the beam's side
+ * (ParticleB), and the ice-blue fiber beam (site background) running behind both. On scroll the copy fades and
+ * lifts while the B scatters outward.
  */
 export function HeroSection() {
   const ref = useRef<HTMLElement>(null);
@@ -22,6 +27,7 @@ export function HeroSection() {
   return (
     <section ref={ref} aria-labelledby="hero-title" className="grain relative isolate min-h-[100svh] overflow-hidden">
       <div aria-hidden className="hud-frame" />
+      <ParticleB reduced={reduced} />
 
       <div className="relative mx-auto grid min-h-[100svh] max-w-[1400px] items-center px-5 pb-12 pt-24 sm:px-8 md:px-12 md:pt-28">
         {/* copy: the reading side (right in RTL) */}
