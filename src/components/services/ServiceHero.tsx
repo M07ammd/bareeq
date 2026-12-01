@@ -2,12 +2,14 @@ import { Button } from "@/components/ui/Button";
 import { ChromeSparkle } from "@/components/ui/ChromeSparkle";
 import { PhotoFill } from "@/components/ui/PhotoFill";
 import { categories, type Service } from "@/data/services";
+import { siteConfig } from "@/data/site-config";
 import { ServiceIcon } from "./ServiceIcon";
 
 /** Service page opening: chrome title on the beam, the service photo in a Y2K window beside it. */
 export function ServiceHero({ service }: { service: Service }) {
   const category = categories.find((c) => c.id === service.category)!;
   const bilingual = service.category === "hospitality";
+  const appUrl = siteConfig.apps[service.slug] ?? null;
 
   return (
     <section aria-labelledby="service-title" className="grain relative isolate overflow-hidden pb-20 pt-36 md:pb-28 md:pt-44">
@@ -38,9 +40,20 @@ export function ServiceHero({ service }: { service: Service }) {
             <Button href={`/contact?service=${service.slug}`} size="lg">
               اشترك في الخدمة
             </Button>
-            <Button href="/contact" size="lg" variant="glass">
-              تواصل معنا
-            </Button>
+            {appUrl ? (
+              <>
+                <Button href={appUrl} size="lg" variant="glass" external>
+                  جرّب {service.nameAr}
+                </Button>
+                <Button href={`${appUrl}/login`} size="lg" variant="glass" external>
+                  دخول المنشآت
+                </Button>
+              </>
+            ) : (
+              <Button href="/contact" size="lg" variant="glass">
+                تواصل معنا
+              </Button>
+            )}
           </div>
         </div>
 
