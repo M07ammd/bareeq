@@ -79,7 +79,7 @@ export function ContactForm() {
     // Map service slug to Arabic title
     const targetService = services.find((s) => s.slug === values.service);
     const serviceTitle = targetService
-      ? `${targetService.nameAr}${targetService.category === "hospitality" ? ` (${targetService.nameEn})` : ""}`
+      ? `${targetService.nameAr} (${targetService.descriptor})`
       : values.service === "other"
       ? "طلب مخصص / خدمة أخرى"
       : values.service;
@@ -265,8 +265,7 @@ ${values.message}`;
             <option value="">اختار الخدمة</option>
             {services.map((s) => (
               <option key={s.slug} value={s.slug}>
-                {s.nameAr}
-                {s.category === "hospitality" ? ` | ${s.nameEn}` : ""}
+                {`${s.nameAr} | ${s.descriptor}`}
               </option>
             ))}
             <option value="other">مش متأكد / حاجة تانية</option>
