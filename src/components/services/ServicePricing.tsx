@@ -73,9 +73,7 @@ export function ServicePricing({ service }: { service: Service }) {
                     plan.highlighted ? "shadow-[0_0_0_1px_rgb(102_199_255/0.55),0_30px_80px_-30px_rgb(22_119_255/0.8)]" : ""
                   }`}
                 >
-                  <h3 className="text-2xl font-extrabold">
-                    <span className="chrome-text">{plan.name}</span>
-                  </h3>
+                  <h3 className="text-2xl font-extrabold text-text">{plan.name}</h3>
                   <p className="mt-2 text-text-muted">
                     {plan.description}
                   </p>

@@ -59,7 +59,7 @@ export function Navbar() {
           href="/"
           onClick={() => setActiveHref("/")}
           aria-label="BAREEQ — الصفحة الرئيسية"
-          className="flex items-center"
+          className="flex min-h-11 items-center"
         >
           <Image
             src="/brand/logo-b.webp"

@@ -26,12 +26,11 @@ export function ProcessSection() {
           <span aria-hidden className="process-line" />
           {processSteps.map((s, i) => (
             <Reveal as="li" key={s.n} delay={i * 0.12} className="relative list-none ps-20 md:ps-0">
-              <span className="chrome-disc font-latin absolute start-0 top-0 h-14 w-14 text-sm md:static" dir="ltr">
-                {s.n}
+              {/* dir stays on the number only: on the disc itself it would flip `start` to the left in RTL */}
+              <span className="chrome-disc font-latin absolute start-0 top-0 h-14 w-14 text-sm md:static">
+                <span dir="ltr">{s.n}</span>
               </span>
-              <h3 className="text-2xl font-extrabold md:mt-7">
-                <span className="chrome-text">{s.title}</span>
-              </h3>
+              <h3 className="text-2xl font-extrabold text-text md:mt-7">{s.title}</h3>
               <p className="mt-2 leading-[1.9] text-text-muted md:max-w-xs">{s.body}</p>
             </Reveal>
           ))}
