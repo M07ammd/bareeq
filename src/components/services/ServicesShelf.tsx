@@ -13,7 +13,7 @@ import { PhotoFill } from "@/components/ui/PhotoFill";
    cards play four moves under the headline:
      fan (resting along the bottom) → scatter (thrown to the edges) → pile (gathered in the centre)
      → wheel (fanned along a wide arc that turns as you keep scrolling, so every service passes by).
-   Twelve cards: the six services twice (the second set is decorative and hidden from assistive tech), so
+   The services twice over (the second set is decorative and hidden from assistive tech), so
    the wheel is always full. Each card is a link to its service page.
    Positions are computed per frame in JS and written straight to transforms (no React renders while
    scrolling); every card chases its target with its own inertia, so they arrive one after another.
@@ -21,7 +21,9 @@ import { PhotoFill } from "@/components/ui/PhotoFill";
    --------------------------------------------------------------------------------------------------------- */
 
 type Pose = { x: number; y: number; r: number; s: number; o: number };
-const CARDS = 12;
+/** the services, then the same again (decorative) so the wheel is always full */
+const N = services.length;
+const CARDS = N * 2;
 const deck: { service: Service; dup: boolean }[] = Array.from({ length: CARDS }, (_, i) => ({
   service: services[i % services.length],
   dup: i >= services.length,
@@ -74,12 +76,12 @@ const SCATTER_MOBILE = [
 function target(i: number, p: number, W: number, H: number): Pose {
   const { mobile, cw, step } = layout(W, H);
 
-  // 1. fan: the six front cards resting along a gentle arc at the bottom; the rest wait off stage
+  // 1. fan: the front cards (one per service) resting along a gentle arc at the bottom; the rest wait off stage
   let fan: Pose;
-  if (i < 6) {
+  if (i < N) {
     const R = mobile ? W * 1.6 : (1250 * W) / 1440;
     // phones fit about two cards: centre the fan on the first two so the deck opens on service 01 (right edge in RTL)
-    const th = (i - (mobile ? 0.5 : 2.5)) * step(R);
+    const th = (i - (mobile ? 0.5 : (N - 1) / 2)) * step(R);
     const cx = mobile ? W * 0.5 : W * 0.55;
     const cy = H * 0.7 + R;
     fan = { x: cx + R * Math.sin(th) - (mobile ? 0 : W * 0.02), y: cy - R * Math.cos(th) + (mobile ? cw * 0.2 : 0), r: deg(th), s: 1, o: 1 };
@@ -88,7 +90,7 @@ function target(i: number, p: number, W: number, H: number): Pose {
   }
 
   // 2. scatter: thrown toward the edges, clear of the headline
-  const sc = i < 6 ? (mobile ? SCATTER_MOBILE : SCATTER_DESKTOP)[i] : null;
+  const sc = i < N ? (mobile ? SCATTER_MOBILE : SCATTER_DESKTOP)[i % 6] : null;
   const scatter: Pose = sc ? { x: W * sc[0], y: H * sc[1], r: sc[2], s: 1, o: 1 } : fan;
 
   // 3. pile: gathered in the centre, each card a few degrees off
@@ -100,13 +102,13 @@ function target(i: number, p: number, W: number, H: number): Pose {
     o: 1,
   };
 
-  // 4. wheel: twelve slots on a wide arc along the bottom, turning with the scroll
+  // 4. wheel: one slot per card on a wide arc along the bottom, turning with the scroll
   // phones: a flatter, larger arc with one card resting dead centre
   const R = mobile ? W * 1.7 : (900 * W) / 1440;
-  // desktop: one smooth turn of six slots, every service passes the centre.
-  // phones show about one card at a time, so step 01 → 06, resting on each card before moving to the next.
-  const turn = mobile ? steppedTurn(range(p, 0.44, 0.96), services.length - 1) : eInOut(range(p, 0.46, 0.94)) * 6;
-  const slot = ((((i - turn) % CARDS) + CARDS) % CARDS) - (mobile ? 6 : 5.5);
+  // desktop: one smooth turn of N slots, every service passes the centre.
+  // phones show about one card at a time, so step through them, resting on each card before moving to the next.
+  const turn = mobile ? steppedTurn(range(p, 0.44, 0.96), N - 1) : eInOut(range(p, 0.46, 0.94)) * N;
+  const slot = ((((i - turn) % CARDS) + CARDS) % CARDS) - (mobile ? CARDS / 2 : CARDS / 2 - 0.5);
   const ang = slot * step(R);
   const cx = W * 0.5;
   // short phones (e.g. 360×640) sit the wheel a little lower so it clears the button
@@ -116,9 +118,9 @@ function target(i: number, p: number, W: number, H: number): Pose {
 
   // blend the moves
   let pose = mix(fan, scatter, eInOut(range(p, 0.004, 0.1)));
-  if (i >= 6) pose = { ...pose, o: 0 };
+  if (i >= N) pose = { ...pose, o: 0 };
   const toPile = eInOut(range(p, 0.16, 0.28));
-  pose = mix(pose, { ...pile, o: i < 6 ? 1 : toPile }, toPile);
+  pose = mix(pose, { ...pile, o: i < N ? 1 : toPile }, toPile);
   pose = mix(pose, wheel, eGlide(range(p, 0.28, 0.42)));
   return pose;
 }
@@ -136,7 +138,7 @@ function Card({ service, dup, index }: { service: Service; dup: boolean; index: 
     >
       <span className="svc-card-inner">
         <PhotoFill src={service.image.src} alt="" sizes="260px" />
-        <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-void via-void/35 to-transparent" />
+        <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-void via-void/55 to-transparent" />
         <span aria-hidden className="icon-disc absolute start-[7%] top-[6%] h-[18%] w-auto aspect-square">
           <ServiceIcon name={service.icon} className="h-1/2 w-1/2" />
         </span>
@@ -147,7 +149,9 @@ function Card({ service, dup, index }: { service: Service; dup: boolean; index: 
           <span aria-hidden className="label block text-right !text-[0.5em] !tracking-[0.12em] !text-ice">
             {practice[service.category]}
           </span>
-          <span className="mt-[0.4em] block font-display text-[max(0.92em,13px)] font-bold leading-[1.45] text-text">{service.nameAr}</span>
+          <span className="mt-[0.3em] block font-display text-[max(1.35em,18px)] font-extrabold leading-[1.3] text-text">{service.nameAr}</span>
+          {/* what the service does, in one short line (up to three lines on narrow cards) */}
+          <span className="svc-card-desc mt-[0.35em] block text-[max(0.66em,11px)] leading-[1.6] text-text-muted">{service.short}</span>
         </span>
       </span>
     </Link>
@@ -167,7 +171,7 @@ function Headline({ compact = false }: { compact?: boolean }) {
         <br />
         <span className="ice-text">في مكان واحد.</span>
       </h2>
-      <p className="mx-auto mt-4 max-w-md text-base text-text-muted max-sm:hidden [@media(max-height:700px)]:hidden">ست خدمات في تلات مجالات. اختار اللي يناسبك وادخل على تفاصيله.</p>
+      <p className="mx-auto mt-4 max-w-md text-base text-text-muted max-sm:hidden [@media(max-height:700px)]:hidden">خمس خدمات في تلات مجالات. اختار اللي يناسبك وادخل على تفاصيله.</p>
       <div className="mt-5 [@media(max-height:700px)]:mt-3">
         <Button href="/contact" variant="chrome">
           خلّينا نبدأ مشروعك
@@ -197,7 +201,8 @@ export function ServicesShelf() {
     let last = 0;
     let visibleAt = 0;
     // entrance order (from the middle out), like a hand being laid down
-    const order = [2, 3, 1, 4, 0, 5, 6, 7, 8, 9, 10, 11];
+    const mid = Math.floor((N - 1) / 2);
+    const order = Array.from({ length: CARDS }, (_, k) => k).sort((a, b) => (a < N ? Math.abs(a - mid) : 99 + a) - (b < N ? Math.abs(b - mid) : 99 + b));
 
     const applySize = () => {
       W = stage.clientWidth;
