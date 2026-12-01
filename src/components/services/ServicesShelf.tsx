@@ -74,7 +74,7 @@ function target(i: number, p: number, W: number, H: number): Pose {
     const R = mobile ? W * 1.6 : (1250 * W) / 1440;
     const th = (i - 2.5) * step(R);
     const cx = mobile ? W * 0.5 : W * 0.55;
-    const cy = H * (mobile ? 0.9 : 0.82) + R;
+    const cy = H * (mobile ? 0.9 : 0.7) + R;
     fan = { x: cx + R * Math.sin(th) - (mobile ? 0 : W * 0.02), y: cy - R * Math.cos(th) + (mobile ? cw * 0.2 : 0), r: deg(th), s: 1, o: 1 };
   } else {
     fan = { x: W * 0.5, y: H * 1.4, r: 0, s: 1, o: 0 };
