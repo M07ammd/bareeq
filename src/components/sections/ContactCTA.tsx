@@ -3,7 +3,7 @@ import { Reveal } from "@/components/animations/Reveal";
 import { Magnetic } from "@/components/animations/Magnetic";
 import { ChromeSparkle } from "@/components/ui/ChromeSparkle";
 
-type Props = { href?: string; title?: string; body?: string; label?: string };
+type Props = { href?: string; title?: string; body?: string; label?: string; external?: boolean; eyebrow?: string };
 
 /** Closing call to action: one large chrome star turning slowly behind a chrome headline, inside HUD corners. */
 export function ContactCTA({
@@ -11,6 +11,8 @@ export function ContactCTA({
   title = "جاهز تطوّر البيزنس بتاعك؟",
   body = "خلينا نبدأ ونبني مع بعض تجربة أذكى.",
   label = "ابدأ دلوقتي",
+  external = false,
+  eyebrow = "Start a project",
 }: Props) {
   return (
     <section aria-labelledby="cta-title" className="section overflow-hidden">
@@ -26,7 +28,7 @@ export function ContactCTA({
           <Reveal className="relative">
             <p aria-hidden className="label mb-6 flex items-center justify-center gap-3">
               <span className="hidden h-px w-8 bg-chrome/50 sm:inline-block" />
-              Start a project
+              {eyebrow}
               <span className="hidden h-px w-8 bg-chrome/50 sm:inline-block" />
             </p>
             <h2 id="cta-title" className="font-display text-[2.2rem] font-extrabold leading-[1.3] md:text-[3.8rem]">
@@ -34,7 +36,7 @@ export function ContactCTA({
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-lg text-text-muted md:text-xl">{body}</p>
             <Magnetic className="mt-10">
-              <Button href={href} size="lg" variant="chrome">
+              <Button href={href} size="lg" variant="chrome" external={external}>
                 {label}
               </Button>
             </Magnetic>

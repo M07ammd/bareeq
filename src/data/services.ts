@@ -34,6 +34,18 @@ export type Service = {
   seoDescription: string;
   /** optional privacy note shown prominently (used by location-based marketing) */
   notice?: string;
+  /** set for services that run as a live BAREEQ app: the page then shows the product and signs businesses in */
+  app?: ServiceApp;
+};
+
+export type ServiceApp = {
+  /** key into siteConfig.apps, and which phone mock to show */
+  kind: "nedaa" | "loyalty";
+  demoTitle: string;
+  demoSub: string;
+  demoYoutubeId?: string;
+  /** the closing sign-in band */
+  band: { title: string; sub: string };
 };
 
 export const categories: Category[] = [
@@ -177,6 +189,13 @@ export const services: Service[] = [
       { q: "إزاي الزبون بيعرف إن طلبه جهز؟", a: "موبايله بيرنّ بصوت واهتزاز وإشعار، والرقم كمان بيظهر على شاشة التلفزيون في المكان." },
       { q: "هل ينفع لأكتر من فرع؟", a: "أيوه، كل فرع ليه QR وشاشة خاصة بيه، وانت شايف أرقام كل الفروع من مكان واحد." },
     ],
+    app: {
+      kind: "nedaa",
+      demoTitle: "شوف نِداء شغّال",
+      demoSub: "ده اللي الزبون بيشوفه على موبايله، وفيديو قصير بيوريك إزاي تشغّل السيستم من الأول للآخر.",
+      demoYoutubeId: "aIhWz7ygm8k",
+      band: { title: "جاهز تنظّم طلباتك؟", sub: "ادخل لوحة التحكم وجهّز أول فرع في دقايق." },
+    },
     icon: "queue",
     image: { src: unsplash("photo-1790070136277-af76eb1f3b1d"), alt: "عملاء ينتظرون أمام كاونتر كافيه تحت لوحة المنيو" },
     seoTitle: "نِداء | تنبيه الزبون لما طلبه يجهز للكافيهات والمطاعم | BAREEQ",
@@ -235,6 +254,12 @@ export const services: Service[] = [
       { q: "هل أقدر أحدد عدد الأختام والمكافأة؟", a: "أيوه، انت بتحدد عدد الأختام والمكافأة وشكل الكارت من لوحة التحكم." },
       { q: "هل الرسائل بتزعج الزباين؟", a: "لأ، الرسائل بتوصل بس لحاملي الكارت، وبحد أقصى رسالتين في الأسبوع." },
     ],
+    app: {
+      kind: "loyalty",
+      demoTitle: "شوف الكارت في موبايل زبونك",
+      demoSub: "كارت أختام بهوية كافيهك، بيتملي مع كل زيارة لحد ما المكافأة تتفتح لوحدها.",
+      band: { title: "جاهز تكسب ولاء زباينك؟", sub: "ادخل لوحة التحكم وجهّز كارت الأختام بتاعك في دقايق." },
+    },
     icon: "card",
     image: { src: unsplash("photo-1707483618757-46eb1acc12e7"), alt: "شخص يمسك هاتفه بجوار كوب قهوة" },
     seoTitle: "بريق ولاء | كروت أختام رقمية في محفظة الموبايل | BAREEQ",

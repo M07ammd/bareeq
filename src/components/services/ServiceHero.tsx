@@ -37,22 +37,29 @@ export function ServiceHero({ service }: { service: Service }) {
           )}
 
           <div className="mt-9 flex flex-wrap gap-3">
-            <Button href={`/contact?service=${service.slug}`} size="lg">
-              اشترك في الخدمة
-            </Button>
             {appUrl ? (
               <>
-                <Button href={appUrl} size="lg" variant="glass" external>
-                  جرّب {service.nameAr}
+                <Button href={`${appUrl}/login`} size="lg" external>
+                  ادخل لوحة التحكم
                 </Button>
-                <Button href={`${appUrl}/login`} size="lg" variant="glass" external>
-                  دخول المنشآت
+                <Button href={`/contact?service=${service.slug}`} size="lg" variant="glass">
+                  اشترك في الخدمة
                 </Button>
+                {service.app?.demoYoutubeId && (
+                  <Button href="#demo" size="lg" variant="glass">
+                    شوف الفيديو
+                  </Button>
+                )}
               </>
             ) : (
-              <Button href="/contact" size="lg" variant="glass">
-                تواصل معنا
-              </Button>
+              <>
+                <Button href={`/contact?service=${service.slug}`} size="lg">
+                  اشترك في الخدمة
+                </Button>
+                <Button href="/contact" size="lg" variant="glass">
+                  تواصل معنا
+                </Button>
+              </>
             )}
           </div>
         </div>
