@@ -55,7 +55,6 @@ export function ServiceCard({ service, ratio = "tall", priority = false }: Props
   };
 
   const category = categories.find((c) => c.id === service.category)!;
-  const bilingual = service.category === "hospitality";
   const banner = ratio === "banner";
 
   return (
@@ -99,9 +98,7 @@ export function ServiceCard({ service, ratio = "tall", priority = false }: Props
       <div className={`absolute inset-x-0 bottom-0 flex flex-col p-6 md:p-7 ${banner ? "lg:max-w-2xl" : ""}`}>
         <h3 className="text-2xl font-bold leading-snug text-white md:text-[1.7rem]">
           {service.nameAr}
-          {bilingual && (
-            <span className="font-latin ms-3 text-lg font-medium tracking-wide text-white/65">{service.nameEn}</span>
-          )}
+          <span className="mt-1 block text-base font-medium text-white/65">{service.descriptor}</span>
         </h3>
         <p className="mt-2.5 text-[0.97rem] text-white/80">{service.short}</p>
 

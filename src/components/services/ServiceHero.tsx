@@ -8,7 +8,6 @@ import { ServiceIcon } from "./ServiceIcon";
 /** Service page opening: chrome title on the beam, the service photo in a Y2K window beside it. */
 export function ServiceHero({ service }: { service: Service }) {
   const category = categories.find((c) => c.id === service.category)!;
-  const bilingual = service.category === "hospitality";
   const appUrl = siteConfig.apps[service.slug] ?? null;
 
   return (
@@ -23,11 +22,7 @@ export function ServiceHero({ service }: { service: Service }) {
           </p>
           <h1 id="service-title" className="mt-4 font-display text-[2.6rem] font-extrabold leading-[1.25] md:text-[4.2rem]">
             <span className="chrome-text">{service.nameAr}</span>
-            {bilingual && (
-              <span className="font-latin mt-2 block text-lg tracking-[0.18em] text-text-muted md:text-2xl" dir="ltr" style={{ textAlign: "start" }}>
-                {service.nameEn}
-              </span>
-            )}
+            <span className="mt-3 block font-body text-lg font-medium text-text-muted md:text-2xl">{service.descriptor}</span>
           </h1>
           <p className="ice-text mt-5 text-2xl font-bold md:text-3xl">{service.tagline}</p>
           <p className="mt-6 max-w-xl text-lg leading-[1.9] text-text-muted">{service.intro}</p>

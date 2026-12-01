@@ -71,9 +71,7 @@ export function Footer() {
                 <li key={s.slug}>
                   <Link href={`/services/${s.slug}`} className={linkCls}>
                     {s.nameAr}
-                    {s.category === "hospitality" && (
-                      <span aria-hidden className="label ms-2 !text-[0.58rem] max-sm:hidden">| {s.nameEn}</span>
-                    )}
+                    <span className="ms-2 text-xs text-text-faint max-sm:hidden">· {s.descriptor}</span>
                   </Link>
                 </li>
               ))}

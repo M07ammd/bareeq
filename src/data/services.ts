@@ -16,6 +16,8 @@ export type Service = {
   category: CategoryId;
   nameAr: string;
   nameEn: string;
+  /** what the service is, in a few Arabic words (shown next to the English product name) */
+  descriptor: string;
   /** shown on cards */
   short: string;
   /** hero tagline on the service page */
@@ -85,6 +87,7 @@ export const services: Service[] = [
     category: "automation",
     nameAr: "Flow",
     nameEn: "Flow",
+    descriptor: "الأتمتة والشات بوت بالذكاء الاصطناعي",
     short:
       "حلول ذكية وأنظمة أتمتة وشات بوت مصممة حسب احتياج بيزنسك، عشان تقلل الشغل اليدوي.",
     tagline: "شغل أقل يدوي. تشغيل أذكى.",
@@ -142,6 +145,7 @@ export const services: Service[] = [
     category: "hospitality",
     nameAr: "Nedaa",
     nameEn: "Nedaa",
+    descriptor: "تنبيه الزبون لما طلبه يجهز",
     short: "الزبون يمسح الـ QR ويتابع طلبه من موبايله، وتليفونه يرنّ أول ما الطلب يجهز.",
     tagline: "خلّي الزبون يستنى وهو مبسوط، مش واقف قدام الكاشير.",
     intro:
@@ -197,7 +201,7 @@ export const services: Service[] = [
       band: { title: "جاهز تنظّم طلباتك؟", sub: "ادخل لوحة التحكم وجهّز أول فرع في دقايق." },
     },
     icon: "queue",
-    image: { src: unsplash("photo-1680852810555-d95e4cde5058"), alt: "زبونة في كافيه تنظر إلى هاتفها في انتظار طلبها" },
+    image: { src: unsplash("photo-1766072972117-f3b61a0ccd54"), alt: "كود QR على ترابيزة في كافيه" },
     seoTitle: "Nedaa | تنبيه الزبون لما طلبه يجهز للكافيهات والمطاعم | BAREEQ",
     seoDescription:
       "Nedaa نظام QR للكافيهات والمطاعم: الزبون يتابع طلبه من موبايله من غير أبليكيشن، وتليفونه يرنّ أول ما الطلب يجهز.",
@@ -207,6 +211,7 @@ export const services: Service[] = [
     category: "hospitality",
     nameAr: "Loyalty",
     nameEn: "Loyalty",
+    descriptor: "كارت الأختام الرقمي",
     short: "كارت أختام رقمي في محفظة موبايل زبونك، والمكافأة تتفتح لوحدها.",
     tagline: "كارت أختام في محفظة موبايل زبونك، ومن غير أي أبليكيشن.",
     intro:
@@ -271,6 +276,7 @@ export const services: Service[] = [
     category: "creative",
     nameAr: "Film",
     nameEn: "Film",
+    descriptor: "إعلانات الفيديو بالذكاء الاصطناعي",
     short: "فيديوهات إعلانية ومشاهد سينمائية للمنتجات بتتصنع بأحدث تقنيات الذكاء الاصطناعي.",
     tagline: "فكرتك تتحول لإعلان يتشاف.",
     intro:
@@ -328,6 +334,7 @@ export const services: Service[] = [
     category: "creative",
     nameAr: "Motion",
     nameEn: "Motion",
+    descriptor: "موشن جرافيك بالذكاء الاصطناعي",
     short: "محتوى متحرك ورسومات موشن وأنيميشن ترويجي بمساعدة الذكاء الاصطناعي.",
     tagline: "هويتك بتتحرك.",
     intro:
