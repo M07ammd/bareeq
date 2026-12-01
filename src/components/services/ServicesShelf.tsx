@@ -47,6 +47,12 @@ const mix = (a: Pose, b: Pose, t: number): Pose => ({
   o: a.o + (b.o - a.o) * t,
 });
 const deg = (rad: number) => (rad * 180) / Math.PI;
+/** 0 → steps, holding on each whole step for half its share of the scroll and easing between them. */
+const steppedTurn = (t: number, steps: number) => {
+  const x = t * steps;
+  const k = Math.min(steps - 1, Math.floor(x));
+  return k + eInOut(clamp01((x - k - 0.25) / 0.5));
+};
 
 /** Stage geometry for the current size. Laid out left-to-right, then mirrored for RTL. */
 function layout(W: number, H: number) {
@@ -72,9 +78,10 @@ function target(i: number, p: number, W: number, H: number): Pose {
   let fan: Pose;
   if (i < 6) {
     const R = mobile ? W * 1.6 : (1250 * W) / 1440;
-    const th = (i - 2.5) * step(R);
+    // phones fit about two cards: centre the fan on the first two so the deck opens on service 01 (right edge in RTL)
+    const th = (i - (mobile ? 0.5 : 2.5)) * step(R);
     const cx = mobile ? W * 0.5 : W * 0.55;
-    const cy = H * (mobile ? 0.9 : 0.7) + R;
+    const cy = H * 0.7 + R;
     fan = { x: cx + R * Math.sin(th) - (mobile ? 0 : W * 0.02), y: cy - R * Math.cos(th) + (mobile ? cw * 0.2 : 0), r: deg(th), s: 1, o: 1 };
   } else {
     fan = { x: W * 0.5, y: H * 1.4, r: 0, s: 1, o: 0 };
@@ -96,7 +103,9 @@ function target(i: number, p: number, W: number, H: number): Pose {
   // 4. wheel: twelve slots on a wide arc along the bottom, turning with the scroll
   // phones: a flatter, larger arc with one card resting dead centre
   const R = mobile ? W * 1.7 : (900 * W) / 1440;
-  const turn = eInOut(range(p, 0.46, 0.94)) * 6; // six slots: every service passes the centre
+  // desktop: one smooth turn of six slots, every service passes the centre.
+  // phones show about one card at a time, so step 01 → 06, resting on each card before moving to the next.
+  const turn = mobile ? steppedTurn(range(p, 0.44, 0.96), services.length - 1) : eInOut(range(p, 0.46, 0.94)) * 6;
   const slot = ((((i - turn) % CARDS) + CARDS) % CARDS) - (mobile ? 6 : 5.5);
   const ang = slot * step(R);
   const cx = W * 0.5;
@@ -138,7 +147,7 @@ function Card({ service, dup, index }: { service: Service; dup: boolean; index: 
           <span aria-hidden className="label block text-right !text-[0.5em] !tracking-[0.12em] !text-ice">
             {practice[service.category]}
           </span>
-          <span className="mt-[0.4em] block font-display text-[0.92em] font-bold leading-[1.45] text-text">{service.nameAr}</span>
+          <span className="mt-[0.4em] block font-display text-[max(0.92em,13px)] font-bold leading-[1.45] text-text">{service.nameAr}</span>
         </span>
       </span>
     </Link>

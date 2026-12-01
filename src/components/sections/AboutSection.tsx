@@ -10,6 +10,8 @@ export const pillars = [
 
 /** Who we are: the statement in chrome, then the three pillars as three Y2K windows. */
 export function AboutSection({ asPage = false }: { asPage?: boolean }) {
+  // on /about the section title is the page's h1, so the pillars step down to h2, not h3
+  const PillarTitle = asPage ? "h2" : "h3";
   return (
     <section aria-labelledby="about-title" className={`section overflow-hidden ${asPage ? "!pt-40" : ""}`}>
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
@@ -38,7 +40,7 @@ export function AboutSection({ asPage = false }: { asPage?: boolean }) {
                   <p className="font-latin chrome-text text-[1.7rem] tracking-[0.12em] md:text-[1.9rem]" dir="ltr" style={{ textAlign: "start" }}>
                     {p.word}
                   </p>
-                  <h3 className="mt-5 text-2xl font-extrabold text-text">{p.title}</h3>
+                  <PillarTitle className="mt-5 text-2xl font-extrabold text-text">{p.title}</PillarTitle>
                   <p className="mt-2 leading-[1.9] text-text-muted">{p.body}</p>
                 </div>
               </article>
