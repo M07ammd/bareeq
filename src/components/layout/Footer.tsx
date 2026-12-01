@@ -116,6 +116,16 @@ export function Footer() {
                   أرسل لنا رسالة
                 </Link>
               </li>
+              {services.map((s) => {
+                const url = siteConfig.apps[s.slug];
+                return url ? (
+                  <li key={`app-${s.slug}`}>
+                    <a href={`${url}/login`} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                      دخول {s.nameAr}
+                    </a>
+                  </li>
+                ) : null;
+              })}
             </ul>
 
             {socials.length > 0 && (

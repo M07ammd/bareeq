@@ -9,6 +9,13 @@ const nextConfig: NextConfig = {
   },
   // three ships ESM that must be transpiled for the App Router bundler
   transpilePackages: ["three"],
+  // the queue and loyalty services were renamed; keep the old links working
+  async redirects() {
+    return [
+      { source: "/services/nobtak", destination: "/services/nedaa", permanent: true },
+      { source: "/services/raseed", destination: "/services/loyalty", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;
