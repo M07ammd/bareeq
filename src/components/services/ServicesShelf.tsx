@@ -157,10 +157,10 @@ function Card({ service, dup, index }: { service: Service; dup: boolean; index: 
 function Headline({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`mx-auto max-w-3xl px-5 text-center ${compact ? "" : "pointer-events-auto"}`}>
-      <p aria-hidden className="label mx-auto mb-5 flex w-fit items-center gap-3">
-        <span className="hidden h-px w-8 bg-chrome/50 sm:inline-block" />
-        Services · 06
-        <span className="hidden h-px w-8 bg-chrome/50 sm:inline-block" />
+      <p aria-hidden className="label mx-auto mb-5 flex w-fit items-center gap-3 !text-ice">
+        <span className="hidden h-px w-8 bg-ice/50 sm:inline-block" />
+        Services
+        <span className="hidden h-px w-8 bg-ice/50 sm:inline-block" />
       </p>
       <h2 id="services-title" className="text-[clamp(1.9rem,3.3vw,3.3rem)] font-extrabold leading-[1.3]">
         <span className="glint">كل اللي مشروعك محتاجه</span>
