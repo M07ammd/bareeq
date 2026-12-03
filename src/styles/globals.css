@@ -932,4 +932,79 @@ label {
   text-shadow: 0 1px 6px rgb(7 9 15 / 0.9);
 }
 
+/* =====================================================================================================
+   MENU SERVICE (/services/menu): the chrome phone, its moving reflection, and the light trails
+   ===================================================================================================== */
+.menu-phone-body {
+  background: linear-gradient(145deg, #ffffff 0%, #c8cdd4 18%, #6f7a8c 34%, #e9edf3 52%, #8a94a6 70%, #66c7ff 88%, #c8cdd4 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 -2px 6px rgb(7 9 15 / 0.5),
+    0 50px 90px -40px rgb(0 0 0 / 0.95),
+    0 0 60px -20px rgb(102 199 255 / 0.55);
+}
+.menu-phone-screen {
+  box-shadow: inset 0 0 0 1px rgb(7 9 15 / 0.9);
+}
+/* a slow chrome reflection sweeping across the glass */
+.menu-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 0.16) 46%, rgb(214 240 255 / 0.08) 50%, transparent 58%);
+  background-size: 260% 100%;
+  animation: menu-glare 7s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+@keyframes menu-glare {
+  0%, 20% { background-position: 130% 0; }
+  60%, 100% { background-position: -40% 0; }
+}
+/* a thin beam of light between sections, with a spark running down it */
+.menu-trail {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 6rem;
+  margin-inline: auto;
+  overflow: hidden;
+  background: linear-gradient(180deg, transparent, rgb(102 199 255 / 0.45), transparent);
+}
+.menu-trail::after {
+  content: "";
+  position: absolute;
+  inset-inline: -1px;
+  height: 2.2rem;
+  background: linear-gradient(180deg, transparent, #f4f6fa, transparent);
+  box-shadow: 0 0 12px rgb(102 199 255 / 0.9);
+  animation: menu-trail 2.8s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+@keyframes menu-trail {
+  from { transform: translateY(-2.2rem); }
+  to { transform: translateY(6rem); }
+}
+/* the tap marker inside the demo phone */
+.menu-tap {
+  position: absolute;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin: -1.1rem 0 0 -1.1rem;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgb(244 246 250 / 0.55), rgb(102 199 255 / 0.25) 55%, transparent 70%);
+  box-shadow: 0 0 0 1px rgb(244 246 250 / 0.6);
+  animation: menu-tap 1.6s ease-out infinite;
+}
+@keyframes menu-tap {
+  0% { transform: scale(0.6); opacity: 0; }
+  25% { opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-glare,
+  .menu-trail::after,
+  .menu-tap { animation: none !important; }
+  .menu-tap { opacity: 1; }
+}
+
 } /* end @layer components */

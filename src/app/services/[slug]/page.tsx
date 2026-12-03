@@ -3,6 +3,12 @@ import { notFound } from "next/navigation";
 import { getService, services } from "@/data/services";
 import { buildMetadata } from "@/lib/metadata";
 import { ServicePageTemplate } from "@/components/services/ServicePageTemplate";
+import { MenuServicePage } from "@/components/services/menu/MenuServicePage";
+
+/** services with a page of their own; every other slug uses the shared template */
+const customPages: Record<string, typeof MenuServicePage> = {
+  menu: MenuServicePage,
+};
 
 type Params = { slug: string };
 
@@ -27,5 +33,6 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
   const { slug } = await params;
   const service = getService(slug);
   if (!service) notFound();
-  return <ServicePageTemplate service={service} />;
+  const Custom = customPages[service.slug];
+  return Custom ? <Custom service={service} /> : <ServicePageTemplate service={service} />;
 }

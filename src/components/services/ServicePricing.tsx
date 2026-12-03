@@ -106,6 +106,10 @@ export function ServicePricing({ service }: { service: Service }) {
           })}
         </ul>
 
+        {service.plansNote && (
+          <p className="mx-auto mt-10 max-w-2xl text-center leading-[1.9] text-text-muted">{service.plansNote}</p>
+        )}
+
         {!siteConfig.paymentProvider && (
           <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-text-faint">
             الدفع الإلكتروني غير مفعّل حاليًا. الضغط على أي خطة بيفتح نموذج التواصل لتأكيد التفاصيل معاك.

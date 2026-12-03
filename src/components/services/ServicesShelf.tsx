@@ -171,7 +171,7 @@ function Headline({ compact = false }: { compact?: boolean }) {
         <br />
         <span className="ice-text">في مكان واحد.</span>
       </h2>
-      <p className="mx-auto mt-4 max-w-md text-base text-text-muted max-sm:hidden [@media(max-height:700px)]:hidden">خمس خدمات في تلات مجالات. اختار اللي يناسبك وادخل على تفاصيله.</p>
+      <p className="mx-auto mt-4 max-w-md text-base text-text-muted max-sm:hidden [@media(max-height:700px)]:hidden">ست خدمات في تلات مجالات. اختار اللي يناسبك وادخل على تفاصيله.</p>
       <div className="mt-5 [@media(max-height:700px)]:mt-3">
         <Button href="/contact" variant="chrome">
           خلّينا نبدأ مشروعك
