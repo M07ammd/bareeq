@@ -118,7 +118,7 @@ export function MenuFeatures({ service }: { service: Service }) {
               <Reveal as="li" key={f.title} delay={(i % 4) * 0.08} className={`list-none ${wide ? "sm:col-span-2" : ""}`}>
                 <article className="win lift group relative h-full overflow-hidden p-7">
                   <span aria-hidden className="absolute -end-10 -top-10 h-32 w-32 rounded-full bg-electric/0 blur-2xl transition-colors duration-500 group-hover:bg-electric/30" />
-                  <span aria-hidden className="label absolute end-6 top-6">{`F.${String(i + 1).padStart(2, "0")}`}</span>
+                  <span aria-hidden className="label absolute left-6 top-6">{`F.${String(i + 1).padStart(2, "0")}`}</span>
                   <span className="icon-disc relative mb-6 h-12 w-12">
                     <Icon aria-hidden className="service-icon h-6 w-6" strokeWidth={1.75} />
                   </span>
