@@ -52,9 +52,9 @@ export function MenuHero() {
         <div>
           <p className="hero-fade flex flex-wrap items-center gap-3 text-sm text-text-muted">
             <ChromeSparkle idSuffix="mh-label" className="twinkle h-4 w-4" />
-            <span className="label !text-ice">Hospitality / Digital experience</span>
+            <span className="label !text-ice max-[380px]:!tracking-[0.06em]">Hospitality / Digital experience</span>
           </p>
-          <p className="hero-fade mt-5 flex items-center gap-3" style={{ animationDelay: "0.05s" }}>
+          <p className="hero-fade mt-5 flex flex-wrap items-center gap-x-3 gap-y-1" style={{ animationDelay: "0.05s" }}>
             <span className="font-latin chrome-text text-xl">Menu</span>
             <span className="h-px w-8 bg-chrome/40" aria-hidden />
             <span className="text-text-muted">المنيو الرقمي والطلب الذكي</span>

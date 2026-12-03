@@ -51,6 +51,7 @@ function Screen({ step, sub }: { step: number; sub: number }) {
 export function MenuShowcase() {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLOListElement>(null);
   const inView = useInView(ref, { margin: "-20% 0px" });
   const [step, setStep] = useState(0);
   const [sub, setSub] = useState(0);
@@ -74,6 +75,16 @@ export function MenuShowcase() {
     return () => clearInterval(t);
   }, [reduced, inView, step]);
 
+  // phones: keep the active chip in view inside its row (horizontal only, never scrolls the page)
+  useEffect(() => {
+    const ol = listRef.current;
+    const li = ol?.children[step] as HTMLElement | undefined;
+    if (!ol || !li || ol.scrollWidth <= ol.clientWidth) return;
+    const a = li.getBoundingClientRect();
+    const b = ol.getBoundingClientRect();
+    ol.scrollBy({ left: a.left + a.width / 2 - (b.left + b.width / 2), behavior: reduced ? "auto" : "smooth" });
+  }, [step, reduced]);
+
   const choose = (i: number) => {
     setStep(i);
     setSub(0);
@@ -83,7 +94,7 @@ export function MenuShowcase() {
   const [tx, ty] = taps[step];
 
   return (
-    <section id="experience" aria-labelledby="experience-title" className="section scroll-mt-4">
+    <section id="experience" aria-labelledby="experience-title" className="section scroll-mt-4 overflow-x-clip">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           id="experience-title"
@@ -92,30 +103,30 @@ export function MenuShowcase() {
           description="رحلة العميل من أول ما يفتح المنيو لحد ما يختار طريقة الدفع. ده عرض توضيحي للتجربة، مفيش طلب حقيقي بيتبعت."
         />
 
-        <div ref={ref} className="mt-14 grid items-center gap-12 lg:grid-cols-[1fr_0.9fr]">
-          <ol className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1" aria-label="خطوات تجربة العميل">
+        <div ref={ref} className="mt-14 grid min-w-0 items-center gap-8 sm:gap-12 lg:grid-cols-[1fr_0.9fr]">
+          <ol ref={listRef} className="no-scrollbar -mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-2.5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-1" aria-label="خطوات تجربة العميل">
             {steps.map((s, i) => {
               const on = i === step;
               const Icon = s.icon;
               return (
-                <li key={s.title} className="list-none">
+                <li key={s.title} className="shrink-0 snap-start list-none sm:shrink">
                   <button
                     type="button"
                     onClick={() => choose(i)}
                     aria-current={on ? "step" : undefined}
-                    className={`win relative flex w-full items-start gap-4 overflow-hidden !rounded-2xl p-4 text-start transition-[background,box-shadow] duration-300 ${
+                    className={`win relative flex w-full items-center gap-3 overflow-hidden !rounded-2xl px-3 py-2.5 text-start sm:items-start sm:gap-4 sm:p-4 transition-[background,box-shadow] duration-300 ${
                       on ? "!bg-electric/15 shadow-[0_0_0_1px_rgb(102_199_255/0.5),0_20px_50px_-25px_rgb(22_119_255/0.8)]" : "opacity-80 hover:opacity-100"
                     }`}
                   >
-                    <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${on ? "chrome-disc" : "bg-white/[0.06] text-text-muted"}`}>
+                    <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl sm:h-10 sm:w-10 ${on ? "chrome-disc" : "bg-white/[0.06] text-text-muted"}`}>
                       <Icon className="h-[1.1rem] w-[1.1rem]" />
                     </span>
                     <span className="min-w-0">
                       <span className="flex items-center gap-2">
                         <span aria-hidden className="label !text-ice">{String(i + 1).padStart(2, "0")}</span>
-                        <span className="font-display text-[1.05rem] font-bold text-text">{s.title}</span>
+                        <span className="whitespace-nowrap font-display text-[0.95rem] font-bold text-text sm:whitespace-normal sm:text-[1.05rem]">{s.title}</span>
                       </span>
-                      <span className="mt-1 block text-[0.95rem] leading-[1.8] text-text-muted">{s.body}</span>
+                      <span className="sr-only text-[0.95rem] leading-[1.8] text-text-muted sm:not-sr-only sm:mt-1 sm:block">{s.body}</span>
                     </span>
                     {on && playing && (
                       <motion.span
@@ -156,6 +167,8 @@ export function MenuShowcase() {
             <p className="label mt-6 text-center !text-ice">
               STEP {String(step + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}
             </p>
+            {/* phones: the chips are short, so the current step's line sits under the phone */}
+            <p className="mx-auto mt-2 max-w-[18rem] text-center text-[0.95rem] leading-[1.8] text-text-muted sm:hidden">{steps[step].body}</p>
           </div>
         </div>
       </div>

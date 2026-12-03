@@ -110,12 +110,12 @@ export function MenuFeatures({ service }: { service: Service }) {
           title="كل اللي منيو مطعمك محتاجه"
           description="من أول الـ QR على الترابيزة لحد آخر خطوة في الطلب."
         />
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {service.features.map((f, i) => {
             const Icon = featureIcons[i] ?? Sparkles;
             const wide = i === 0;
             return (
-              <Reveal as="li" key={f.title} delay={(i % 4) * 0.08} className={`list-none ${wide ? "sm:col-span-2" : ""}`}>
+              <Reveal as="li" key={f.title} delay={(i % 4) * 0.08} className={`min-w-0 list-none ${wide ? "sm:col-span-2" : ""}`}>
                 <article className="win lift group relative h-full overflow-hidden p-7">
                   <span aria-hidden className="absolute -end-10 -top-10 h-32 w-32 rounded-full bg-electric/0 blur-2xl transition-colors duration-500 group-hover:bg-electric/30" />
                   <span aria-hidden className="label absolute left-6 top-6">{`F.${String(i + 1).padStart(2, "0")}`}</span>
@@ -125,7 +125,7 @@ export function MenuFeatures({ service }: { service: Service }) {
                   <h3 className="relative text-xl font-extrabold text-text">{f.title}</h3>
                   <p className="relative mt-3 leading-[1.9] text-text-muted">{f.body}</p>
                   {wide && (
-                    <div aria-hidden className="relative mt-6 flex items-center gap-2">
+                    <div aria-hidden className="relative mt-6 flex flex-wrap items-center gap-2">
                       {["#ff7a2f", "#5b6b3a", "#66c7ff", "#f4f6fa", "#1677ff"].map((c) => (
                         <span key={c} className="h-7 w-7 rounded-full shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_6px_16px_-6px_rgb(0_0_0/0.8)] transition-transform duration-500 group-hover:-translate-y-1" style={{ background: c }} />
                       ))}
@@ -193,11 +193,12 @@ export function MenuCustomization() {
         />
 
         {/* three directions, side by side (a swipeable row on phones) */}
+        <Reveal>
         <ul className="no-scrollbar -mx-5 mt-14 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-6 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
           {menuThemes.map((t, i) => (
-            <Reveal as="li" key={t.id} delay={i * 0.12} className="w-[16rem] shrink-0 snap-center list-none md:w-auto">
+            <li key={t.id} className="w-[13.5rem] shrink-0 snap-center list-none sm:w-[15rem] md:w-auto">
               <figure className={i === 1 ? "md:-translate-y-8" : ""}>
-                <PhoneFrame className="mx-auto w-[14.5rem]" glow={i === 2}>
+                <PhoneFrame className="mx-auto w-[12.5rem] sm:w-[14rem] md:w-full md:max-w-[14.5rem]" glow={i === 2}>
                   <ThemedScreen theme={t} />
                 </PhoneFrame>
                 <figcaption className="mt-6 text-center">
@@ -206,10 +207,12 @@ export function MenuCustomization() {
                   <span className="mt-1 block text-sm text-text-muted">{t.style}</span>
                 </figcaption>
               </figure>
-            </Reveal>
+            </li>
           ))}
         </ul>
-        <p className="text-center text-sm text-text-faint">أمثلة توضيحية لمطاعم افتراضية.</p>
+        </Reveal>
+        <p aria-hidden className="label text-center !text-ice md:hidden">← Swipe →</p>
+        <p className="mt-2 text-center text-sm text-text-faint">أمثلة توضيحية لمطاعم افتراضية.</p>
 
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {customizationPoints.map((p, i) => {
