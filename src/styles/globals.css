@@ -1008,3 +1008,348 @@ label {
 }
 
 } /* end @layer components */
+
+/* =====================================================================================================
+   SERVICES UNIVERSE (homepage #services, ServicesUniverse + UniverseVisuals)
+   Six link tiles, each with a live stage. Loops are CSS; they pause when the grid is off screen
+   (data-play="off") and stop under reduced motion. Hover / keyboard focus turns everything up a notch.
+   ===================================================================================================== */
+.un-tile {
+  --accent: 102 199 255;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.75rem;
+  border-radius: 1.75rem;
+  background: linear-gradient(180deg, rgb(17 28 51 / 0.72), rgb(7 9 15 / 0.9));
+  box-shadow: 0 30px 60px -40px rgb(0 0 0 / 0.9);
+  transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
+}
+/* chrome edge */
+.un-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--chrome-edge);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.55;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+/* light that follows the pointer */
+.un-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgb(var(--accent) / 0.16), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.un-tile:hover,
+.un-tile:focus-visible {
+  transform: translateY(-6px);
+  box-shadow:
+    0 40px 80px -40px rgb(0 0 0 / 0.95),
+    0 0 70px -24px rgb(var(--accent) / 0.75);
+}
+.un-tile:hover::before,
+.un-tile:focus-visible::before,
+.un-tile:hover::after,
+.un-tile:focus-visible::after {
+  opacity: 1;
+}
+.un-tile:focus-visible {
+  outline: 2px solid var(--color-ice);
+  outline-offset: 4px;
+}
+
+.un-stage {
+  position: relative;
+  display: block;
+  height: 13.5rem;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid rgb(255 255 255 / 0.06);
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgb(var(--accent) / 0.16), transparent 60%),
+    var(--color-midnight);
+  transition: border-color 0.4s;
+}
+@media (min-width: 1024px) {
+  .un-stage { height: 15rem; }
+}
+.un-tile:hover .un-stage,
+.un-tile:focus-visible .un-stage {
+  border-color: rgb(var(--accent) / 0.35);
+}
+/* a bar of light crossing the stage on hover (right → left, the reading direction) */
+.un-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.14) 48%, rgb(214 240 255 / 0.1) 52%, transparent 65%);
+  transform: translateX(110%);
+  pointer-events: none;
+}
+.un-tile:hover .un-sheen,
+.un-tile:focus-visible .un-sheen {
+  transform: translateX(-110%);
+  transition: transform 1.1s var(--ease-out-expo);
+}
+
+.un-name {
+  transition: letter-spacing 0.5s var(--ease-out-expo), filter 0.4s;
+}
+.un-tile:hover .un-name,
+.un-tile:focus-visible .un-name {
+  letter-spacing: 0.06em;
+  filter: drop-shadow(0 0 10px rgb(var(--accent) / 0.6));
+}
+/* "اكتشف الخدمة" cue: appears on hover / focus; always shown where there is no hover */
+.un-cue {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s, transform 0.35s var(--ease-out-expo);
+}
+.un-tile:hover .un-cue,
+.un-tile:focus-visible .un-cue {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: none) {
+  .un-cue { opacity: 1; transform: none; }
+}
+
+/* pause every loop while the grid is off screen */
+.un-grid[data-play="off"] *,
+.un-grid[data-play="off"] *::before,
+.un-grid[data-play="off"] *::after {
+  animation-play-state: paused !important;
+}
+
+/* --- 01 Flow ------------------------------------------------------------------------------------------- */
+.uf-wire {
+  stroke-dasharray: 5 70;
+  animation: uf-flow 2.4s linear infinite;
+  filter: drop-shadow(0 0 4px #36dfff);
+}
+.un-tile:hover .uf-wire,
+.un-tile:focus-visible .uf-wire {
+  stroke-dasharray: 7 30;
+  animation-duration: 1.1s;
+}
+@keyframes uf-flow {
+  from { stroke-dashoffset: 75; }
+  to { stroke-dashoffset: 0; }
+}
+.uf-halo {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.4s;
+}
+.uf-node.is-on .uf-halo {
+  opacity: 1;
+  animation: uf-halo 0.75s var(--ease-out-expo);
+}
+@keyframes uf-halo {
+  from { transform: scale(0.4); }
+}
+
+/* --- 02 Nedaa ------------------------------------------------------------------------------------------ */
+.un-scan {
+  position: absolute;
+  inset-inline: -4px;
+  top: 0;
+  height: 2px;
+  background: #36dfff;
+  box-shadow: 0 0 12px 2px rgb(54 223 255 / 0.8);
+  animation: un-scan 1.2s ease-in-out infinite alternate;
+}
+@keyframes un-scan {
+  from { top: 4%; }
+  to { top: 94%; }
+}
+.un-pop { animation: un-pop 0.45s var(--ease-out-expo); }
+@keyframes un-pop {
+  from { opacity: 0; transform: translateY(6px) scale(0.92); }
+}
+.un-dots { display: inline-flex; gap: 2px; }
+.un-dots i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: un-dot 0.9s ease-in-out infinite;
+}
+.un-dots i:nth-child(2) { animation-delay: 0.15s; }
+.un-dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes un-dot {
+  50% { transform: translateY(-3px); opacity: 0.4; }
+}
+.un-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #66c7ff;
+  animation: un-ring 1.2s ease-out infinite;
+}
+@keyframes un-ring {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(2.1); opacity: 0; }
+}
+.un-bell { animation: un-bell 1.2s ease-in-out infinite; transform-origin: 50% 10%; }
+@keyframes un-bell {
+  0%, 60%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(14deg); }
+  20%, 40% { transform: rotate(-14deg); }
+}
+
+/* --- 03 Loyalty ---------------------------------------------------------------------------------------- */
+.un-card {
+  background:
+    linear-gradient(150deg, rgb(244 246 250 / 0.12), transparent 40%),
+    linear-gradient(180deg, #16233f, #0b1220);
+  box-shadow:
+    inset 0 0 0 1px rgb(244 246 250 / 0.14),
+    0 24px 50px -20px rgb(var(--accent) / 0.6);
+  transition: transform 0.6s var(--ease-out-expo);
+}
+.un-tile:hover .un-card,
+.un-tile:focus-visible .un-card {
+  transform: rotate(-3deg) scale(1.04);
+}
+.un-stamp {
+  border: 1px dashed rgb(200 205 212 / 0.3);
+  color: var(--color-void);
+  transition: background 0.3s, border-color 0.3s;
+}
+.un-stamp.is-on {
+  border: 0;
+  background: var(--chrome-type);
+  box-shadow: 0 0 14px rgb(var(--accent) / 0.6);
+  animation: un-stamp 0.5s var(--ease-out-expo);
+}
+@keyframes un-stamp {
+  from { transform: scale(1.6) rotate(-20deg); opacity: 0; }
+}
+.un-reward {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgb(22 119 255 / 0.55), rgb(11 18 32 / 0.92) 70%);
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.45s, transform 0.45s var(--ease-out-expo);
+}
+.un-reward.is-on { opacity: 1; transform: none; }
+
+/* --- 04 Menu ------------------------------------------------------------------------------------------- */
+.un-slide { animation: un-slide 0.45s var(--ease-out-expo); }
+@keyframes un-slide {
+  from { opacity: 0; transform: translateX(-14px); }
+}
+.un-food { translate: 0 -50%; transition: transform 0.6s var(--ease-out-expo); }
+.un-tile:hover .un-food:first-of-type { transform: translateX(10px) rotate(-6deg); }
+.un-tile:hover .un-food:nth-of-type(2) { transform: translateX(-10px) rotate(6deg); }
+
+/* --- 05 Film ------------------------------------------------------------------------------------------- */
+.un-camera {
+  /* studio light behind the shot: the frame still reads as lit while the photo loads */
+  background:
+    radial-gradient(45% 55% at 62% 42%, rgb(102 199 255 / 0.28), transparent 70%),
+    radial-gradient(35% 30% at 30% 72%, rgb(200 205 212 / 0.16), transparent 70%),
+    linear-gradient(180deg, #111c33, #07090f);
+  animation: un-camera 14s ease-in-out infinite alternate;
+}
+@keyframes un-camera {
+  from { transform: scale(1.08) translate(2%, 1%); }
+  to { transform: scale(1.22) translate(-3%, -2%); }
+}
+.un-tile:hover .un-camera,
+.un-tile:focus-visible .un-camera { animation-duration: 5s; }
+.un-lightsweep {
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(115deg, transparent 40%, rgb(214 240 255 / 0.16) 50%, transparent 60%);
+  animation: un-lightsweep 6s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+@keyframes un-lightsweep {
+  from { transform: translateX(-40%); }
+  to { transform: translateX(40%); }
+}
+.un-bar {
+  position: absolute;
+  inset-inline: 0;
+  height: 9%;
+  background: #000;
+  transition: height 0.6s var(--ease-out-expo);
+}
+.un-tile:hover .un-bar,
+.un-tile:focus-visible .un-bar { height: 13%; }
+.un-focus i {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: rgb(244 246 250 / 0.8);
+  border-style: solid;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+.un-focus i:nth-child(1) { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
+.un-focus i:nth-child(2) { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
+.un-focus i:nth-child(3) { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
+.un-focus i:nth-child(4) { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
+.un-tile:hover .un-focus i:nth-child(1), .un-tile:focus-visible .un-focus i:nth-child(1) { transform: translate(8px, 6px); }
+.un-tile:hover .un-focus i:nth-child(2), .un-tile:focus-visible .un-focus i:nth-child(2) { transform: translate(-8px, 6px); }
+.un-tile:hover .un-focus i:nth-child(3), .un-tile:focus-visible .un-focus i:nth-child(3) { transform: translate(8px, -6px); }
+.un-tile:hover .un-focus i:nth-child(4), .un-tile:focus-visible .un-focus i:nth-child(4) { transform: translate(-8px, -6px); }
+.un-rec { animation: un-rec 1s steps(2) infinite; }
+@keyframes un-rec { 50% { opacity: 0.15; } }
+
+/* --- 06 Motion ----------------------------------------------------------------------------------------- */
+.un-ring-geo {
+  background: conic-gradient(from 0deg, transparent, rgb(102 199 255 / 0.7), rgb(244 246 250 / 0.9), transparent 60%);
+  -webkit-mask: radial-gradient(closest-side, transparent 88%, #000 90%);
+  mask: radial-gradient(closest-side, transparent 88%, #000 90%);
+  animation: spin-slow 9s linear infinite;
+}
+.un-tile:hover .un-ring-geo,
+.un-tile:focus-visible .un-ring-geo { animation-duration: 2.5s; }
+.un-tri { animation: spin-slow 14s linear infinite reverse; }
+.un-morph { animation: un-morph 4s ease-in-out infinite; }
+@keyframes un-morph {
+  0%, 100% { border-radius: 4px; transform: rotate(0); }
+  50% { border-radius: 50%; transform: rotate(135deg); }
+}
+.un-orb { animation: float-y 3s ease-in-out infinite; }
+.un-word > span { animation: un-letter 0.6s var(--ease-out-expo) both; }
+@keyframes un-letter {
+  from { opacity: 0; transform: translateY(70%) rotateX(80deg); filter: blur(4px); }
+}
+.un-word { gap: 0.02em; transition: gap 0.5s var(--ease-out-expo); }
+.un-tile:hover .un-word,
+.un-tile:focus-visible .un-word { gap: 0.18em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .un-tile,
+  .un-tile:hover,
+  .un-tile:focus-visible { transform: none; }
+  .un-tile:hover .un-card,
+  .un-tile:hover .un-food { transform: none; }
+  .un-sheen { display: none; }
+  .un-camera { transform: scale(1.12); }
+}
