@@ -105,7 +105,7 @@ export function NedaaStage({ t }: StageProps) {
   const phase = Math.floor(t / 3) % 3;
   const ready = phase === 2;
   return (
-    <div className="absolute inset-0 flex items-center justify-center gap-4 px-4 @md:gap-7">
+    <div className="un-fit absolute inset-0 flex items-center justify-center gap-4 px-4 @md:gap-7">
       {/* QR with a scan line */}
       <div className={`relative grid shrink-0 grid-cols-7 gap-[2px] rounded-xl bg-platinum p-2 transition-opacity duration-500 ${phase === 0 ? "opacity-100" : "opacity-45"}`}>
         {qr.join("").split("").map((c, i) => (
@@ -149,7 +149,7 @@ export function LoyaltyStage({ t }: StageProps) {
   const filled = Math.min(t % (STAMPS + 3), STAMPS);
   const reward = filled === STAMPS;
   return (
-    <div className="absolute inset-0 grid place-items-center px-4">
+    <div className="un-fit absolute inset-0 grid place-items-center px-4">
       <div className="float-slow w-[min(16.5rem,88%)]">
       <div className="un-card relative overflow-hidden rounded-2xl p-3.5">
         <span className="flex items-center justify-between">
@@ -197,7 +197,7 @@ export function MenuStage({ t }: StageProps) {
   const items = menuItems.filter((m) => m.category === cat).slice(0, 2);
   const previews = menuItems.filter((m) => m.category !== cat).slice(0, 2);
   return (
-    <div className="absolute inset-0 flex items-center justify-center gap-5">
+    <div className="un-fit absolute inset-0 flex items-center justify-center gap-5">
       {/* food previews floating beside the phone on wide stages */}
       {previews.map((p, i) => (
         <span
@@ -283,13 +283,13 @@ export function FilmStage({ t }: StageProps) {
       <span className="absolute left-4 top-[15%] flex items-center gap-1.5 font-latin text-[0.55rem] tracking-[0.2em] text-platinum" dir="ltr">
         <span className="un-rec h-1.5 w-1.5 rounded-full bg-[#ff4d5e]" /> REC
       </span>
-      <span className="absolute right-4 top-[15%] font-latin text-[0.55rem] tracking-[0.2em] text-platinum/80" dir="ltr">
+      <span className="absolute right-4 top-[15%] hidden font-latin text-[0.55rem] tracking-[0.2em] text-platinum/80 @[16rem]:block" dir="ltr">
         4K · 2.39:1
       </span>
       <span className="absolute bottom-[15%] left-4 font-latin text-[0.6rem] tracking-[0.18em] text-ice" dir="ltr">
         00:00:{secs}:{frames}
       </span>
-      <span className="absolute bottom-[15%] right-4 font-latin text-[0.55rem] tracking-[0.2em] text-platinum/70" dir="ltr">
+      <span className="absolute bottom-[15%] right-4 hidden font-latin text-[0.55rem] tracking-[0.2em] text-platinum/70 @[16rem]:block" dir="ltr">
         SCENE 04 · TAKE 02
       </span>
     </div>
@@ -303,7 +303,7 @@ const motionWords = ["MOTION", "KINETIC", "LIQUID"];
 export function MotionStage({ t }: StageProps) {
   const word = motionWords[Math.floor(t / 3) % motionWords.length];
   return (
-    <div className="absolute inset-0 grid place-items-center overflow-hidden">
+    <div className="un-fit absolute inset-0 grid place-items-center overflow-hidden">
       {/* abstract geometry */}
       <span className="un-ring-geo absolute h-40 w-40 rounded-full" />
       <svg viewBox="0 0 60 60" className="un-tri absolute left-[14%] top-[18%] h-10 w-10">
@@ -319,7 +319,7 @@ export function MotionStage({ t }: StageProps) {
           </span>
         ))}
       </span>
-      <span className="label absolute bottom-[12%] left-1/2 -translate-x-1/2 !text-[0.5rem]">Frame {String((t % 48) + 1).padStart(2, "0")} / 48</span>
+      <span className="label absolute bottom-[12%] left-1/2 hidden -translate-x-1/2 !text-[0.5rem] @[16rem]:block">Frame {String((t % 48) + 1).padStart(2, "0")} / 48</span>
     </div>
   );
 }

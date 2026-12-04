@@ -88,7 +88,7 @@ export function ServicesUniverse() {
           </div>
 
           {/* the three practices at a glance */}
-          <Reveal delay={0.3} className="shrink-0">
+          <Reveal delay={0.3} className="hidden shrink-0 min-[560px]:block">
             <ul aria-hidden className="flex flex-wrap gap-2 lg:flex-col lg:items-end">
               {groups.map((g) => (
                 <li key={g.name} className="chip list-none" dir="ltr">
@@ -104,7 +104,7 @@ export function ServicesUniverse() {
           ref={gridRef}
           data-play={playing ? "on" : "off"}
           onPointerMove={onPointerMove}
-          className="un-grid mt-12 grid gap-4 min-[560px]:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-5"
+          className="un-grid mt-10 grid grid-cols-2 gap-2.5 min-[560px]:mt-12 min-[560px]:gap-4 lg:mt-16 lg:grid-cols-3 lg:gap-5"
         >
           {tiles.map((tile, i) => {
             const service = getService(tile.slug);
@@ -143,17 +143,17 @@ function ServiceTile({ service, tile, index, t }: { service: Service; tile: Tile
         <span className="un-sheen" />
       </span>
 
-      <span className="flex flex-1 flex-col px-2 pb-2 pt-5 sm:px-3">
+      <span className="flex min-w-0 flex-1 flex-col px-1 pb-1 pt-2.5 min-[560px]:px-2 min-[560px]:pb-2 min-[560px]:pt-5 sm:px-3">
         <span aria-hidden className="flex items-center justify-between gap-3" dir="ltr">
-          <span className="label !text-[0.6rem] !text-ice">{tile.group}</span>
-          <span className="label !text-[0.6rem]">{num} / 06</span>
+          <span className="label min-w-0 truncate !text-[0.45rem] !text-ice min-[560px]:!text-[0.6rem]">{tile.group}</span>
+          <span className="label hidden !text-[0.6rem] min-[560px]:inline">{num} / 06</span>
         </span>
-        <span className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className="un-name font-latin chrome-text text-2xl">{service.nameEn}</span>
-          <span className="font-display text-lg font-bold text-text">{service.descriptor}</span>
+        <span className="mt-1.5 flex flex-col gap-0.5 min-[560px]:mt-3 min-[560px]:flex-row min-[560px]:flex-wrap min-[560px]:items-baseline min-[560px]:gap-x-3 min-[560px]:gap-y-1">
+          <span className="un-name font-latin chrome-text text-base min-[560px]:text-2xl">{service.nameEn}</span>
+          <span className="font-display text-[0.82rem] font-bold leading-snug text-text min-[560px]:text-lg">{service.descriptor}</span>
         </span>
-        <span className="mt-2 block max-w-xl leading-[1.85] text-text-muted">{service.short}</span>
-        <span className="un-cue mt-auto flex items-center gap-1.5 pt-5 font-bold text-ice">
+        <span className="mt-2 hidden max-w-xl leading-[1.85] text-text-muted min-[560px]:block">{service.short}</span>
+        <span className="un-cue mt-auto flex items-center gap-1 pt-2 text-xs font-bold text-ice min-[560px]:pt-5 min-[560px]:text-base">
           اكتشف الخدمة
           <ArrowUpLeft aria-hidden className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
