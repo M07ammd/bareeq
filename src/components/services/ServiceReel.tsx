@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { reels } from "@/data/reels";
+import { PLAY_REEL_EVENT, reels } from "@/data/reels";
 import type { Service } from "@/data/services";
 
 /**
@@ -20,12 +20,25 @@ export function ServiceReel({ service }: { service: Service }) {
   useEffect(() => {
     const video = videoRef.current;
     if (!started || !video) return;
+    // only after it has been on screen: when played from the hero cover it starts off screen and scrolls in
+    let seen = false;
     const io = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting && !video.paused) video.pause();
+      if (entry.isIntersecting) seen = true;
+      else if (seen && !video.paused) video.pause();
     }, { threshold: 0.25 });
     io.observe(video);
     return () => io.disconnect();
   }, [started]);
+
+  // the hero cover asks to play (still inside the visitor's click, so the browser allows sound)
+  useEffect(() => {
+    const onPlay = () => {
+      setStarted(true);
+      void videoRef.current?.play();
+    };
+    window.addEventListener(PLAY_REEL_EVENT, onPlay);
+    return () => window.removeEventListener(PLAY_REEL_EVENT, onPlay);
+  }, []);
 
   if (!reel) return null;
 
@@ -35,7 +48,7 @@ export function ServiceReel({ service }: { service: Service }) {
   };
 
   return (
-    <section aria-labelledby="reel-title" className="section">
+    <section id="reel" aria-labelledby="reel-title" className="section scroll-mt-4">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 md:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div>
           <SectionHeading id="reel-title" label="The reel" title={reel.title} description={reel.body} />
