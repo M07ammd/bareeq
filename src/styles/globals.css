@@ -1088,15 +1088,15 @@ label {
 @media (min-width: 1024px) {
   .un-stage { height: 15rem; }
 }
-/* phones: compact tiles so the six don't turn into a long scroll; the busier stages shrink to fit */
+/* phones: the tiles are cards in a swipe row; the busier stages lay out at their unscaled size (1 / scale)
+   and scale back into the box, so nothing clips */
 @media (max-width: 559px) {
-  .un-tile { padding: 0.4rem; border-radius: 1.2rem; }
-  .un-stage { height: 8.5rem; border-radius: 0.9rem; }
-  /* lay the stage out at its unscaled size (1 / scale), then scale it back into the box */
-  .un-fit { scale: 0.56; inset: -39%; }
+  .un-tile { padding: 0.6rem; border-radius: 1.5rem; }
+  .un-stage { height: 11rem; border-radius: 1.1rem; }
+  .un-fit { scale: 0.82; inset: -11%; }
 }
 @media (max-width: 399px) {
-  .un-fit { scale: 0.46; inset: -59%; }
+  .un-fit { scale: 0.72; inset: -19.5%; }
 }
 .un-tile:hover .un-stage,
 .un-tile:focus-visible .un-stage {

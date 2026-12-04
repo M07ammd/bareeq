@@ -65,6 +65,31 @@ export function ServicesUniverse() {
     tile.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
   };
 
+  // phones: which card is centred in the swipe row
+  const [active, setActive] = useState(0);
+  const cardCenters = () => {
+    const ul = gridRef.current;
+    if (!ul) return null;
+    const box = ul.getBoundingClientRect();
+    const mid = box.left + box.width / 2;
+    return { ul, mid, items: [...ul.children].map((li) => li.getBoundingClientRect()) };
+  };
+  const onSwipe = () => {
+    const c = cardCenters();
+    if (!c || c.ul.scrollWidth <= c.ul.clientWidth) return;
+    let best = 0;
+    c.items.forEach((r, i) => {
+      if (Math.abs(r.left + r.width / 2 - c.mid) < Math.abs(c.items[best].left + c.items[best].width / 2 - c.mid)) best = i;
+    });
+    setActive(best);
+  };
+  const goTo = (i: number) => {
+    const c = cardCenters();
+    const r = c?.items[i];
+    if (!c || !r) return;
+    c.ul.scrollBy({ left: r.left + r.width / 2 - c.mid, behavior: reduced ? "auto" : "smooth" });
+  };
+
   const frame = reduced ? STILL_FRAME : t;
 
   return (
@@ -100,22 +125,42 @@ export function ServicesUniverse() {
           </Reveal>
         </div>
 
-        <ul
-          ref={gridRef}
-          data-play={playing ? "on" : "off"}
-          onPointerMove={onPointerMove}
-          className="un-grid mt-10 grid grid-cols-2 gap-2.5 min-[560px]:mt-12 min-[560px]:gap-4 lg:mt-16 lg:grid-cols-3 lg:gap-5"
-        >
-          {tiles.map((tile, i) => {
-            const service = getService(tile.slug);
-            if (!service) return null;
-            return (
-              <Reveal as="li" key={tile.slug} delay={(i % 3) * 0.08} className={`list-none ${tile.span}`}>
-                <ServiceTile service={service} tile={tile} index={i} t={frame} />
-              </Reveal>
-            );
-          })}
-        </ul>
+        {/* phones: a row of cards you swipe through; from 560px: the zig-zag grid */}
+        <Reveal>
+          <ul
+            ref={gridRef}
+            data-play={playing ? "on" : "off"}
+            onPointerMove={onPointerMove}
+            onScroll={onSwipe}
+            aria-label="خدمات بريق"
+            className="un-grid no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 min-[560px]:mx-0 min-[560px]:mt-12 min-[560px]:grid min-[560px]:grid-cols-2 min-[560px]:gap-4 min-[560px]:overflow-visible min-[560px]:px-0 min-[560px]:pb-0 lg:mt-16 lg:grid-cols-3 lg:gap-5"
+          >
+            {tiles.map((tile, i) => {
+              const service = getService(tile.slug);
+              if (!service) return null;
+              return (
+                <li key={tile.slug} className={`w-[82%] max-w-[21rem] shrink-0 snap-center list-none min-[560px]:w-auto min-[560px]:max-w-none ${tile.span}`}>
+                  <ServiceTile service={service} tile={tile} index={i} t={frame} />
+                </li>
+              );
+            })}
+          </ul>
+        </Reveal>
+
+        {/* phones: where you are in the row; each dot jumps to its card */}
+        <div className="mt-5 flex items-center justify-center gap-2 min-[560px]:hidden">
+          {tiles.map((tile, i) => (
+            <button
+              key={tile.slug}
+              type="button"
+              onClick={() => goTo(i)}
+              aria-label={`الخدمة ${i + 1} من ${tiles.length}`}
+              aria-current={i === active ? "true" : undefined}
+              className={`h-2 rounded-full transition-all duration-300 ${i === active ? "w-6 bg-ice" : "w-2 bg-white/25"}`}
+            />
+          ))}
+        </div>
+        <p aria-hidden className="label mt-3 text-center !text-[0.55rem] min-[560px]:hidden">← Swipe →</p>
 
         <Reveal className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-8">
           <p className="text-text-muted">مش متأكد أنهي حل يناسبك؟ احكيلنا عن مشروعك ونقترح عليك.</p>
@@ -143,17 +188,17 @@ function ServiceTile({ service, tile, index, t }: { service: Service; tile: Tile
         <span className="un-sheen" />
       </span>
 
-      <span className="flex min-w-0 flex-1 flex-col px-1 pb-1 pt-2.5 min-[560px]:px-2 min-[560px]:pb-2 min-[560px]:pt-5 sm:px-3">
+      <span className="flex min-w-0 flex-1 flex-col px-2 pb-2 pt-4 min-[560px]:pt-5 sm:px-3">
         <span aria-hidden className="flex items-center justify-between gap-3" dir="ltr">
-          <span className="label min-w-0 truncate !text-[0.45rem] !text-ice min-[560px]:!text-[0.6rem]">{tile.group}</span>
-          <span className="label hidden !text-[0.6rem] min-[560px]:inline">{num} / 06</span>
+          <span className="label min-w-0 truncate !text-[0.55rem] !text-ice min-[560px]:!text-[0.6rem]">{tile.group}</span>
+          <span className="label !text-[0.55rem] min-[560px]:!text-[0.6rem]">{num} / 06</span>
         </span>
-        <span className="mt-1.5 flex flex-col gap-0.5 min-[560px]:mt-3 min-[560px]:flex-row min-[560px]:flex-wrap min-[560px]:items-baseline min-[560px]:gap-x-3 min-[560px]:gap-y-1">
-          <span className="un-name font-latin chrome-text text-base min-[560px]:text-2xl">{service.nameEn}</span>
-          <span className="font-display text-[0.82rem] font-bold leading-snug text-text min-[560px]:text-lg">{service.descriptor}</span>
+        <span className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="un-name font-latin chrome-text text-xl min-[560px]:text-2xl">{service.nameEn}</span>
+          <span className="font-display text-base font-bold text-text min-[560px]:text-lg">{service.descriptor}</span>
         </span>
-        <span className="mt-2 hidden max-w-xl leading-[1.85] text-text-muted min-[560px]:block">{service.short}</span>
-        <span className="un-cue mt-auto flex items-center gap-1 pt-2 text-xs font-bold text-ice min-[560px]:pt-5 min-[560px]:text-base">
+        <span className="mt-2 block max-w-xl text-[0.95rem] leading-[1.8] text-text-muted min-[560px]:text-base min-[560px]:leading-[1.85]">{service.short}</span>
+        <span className="un-cue mt-auto flex items-center gap-1.5 pt-4 text-sm font-bold text-ice min-[560px]:pt-5 min-[560px]:text-base">
           اكتشف الخدمة
           <ArrowUpLeft aria-hidden className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
