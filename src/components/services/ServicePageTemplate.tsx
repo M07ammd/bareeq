@@ -10,6 +10,7 @@ import {
 } from "./ServiceSections";
 import { ServicePricing } from "./ServicePricing";
 import { ServiceProduct } from "./ServiceProduct";
+import { ServiceReel } from "./ServiceReel";
 import { siteConfig } from "@/data/site-config";
 
 /** The one shared template behind every /services/[slug] page. All content comes from src/data/services.ts. */
@@ -19,6 +20,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
     <>
       <ServiceHero service={service} />
       <ServiceWhatIs service={service} />
+      <ServiceReel service={service} />
       <ServiceProduct service={service} />
       <ServiceFeatures service={service} />
       <ServiceSteps service={service} />
