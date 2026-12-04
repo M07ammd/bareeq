@@ -48,6 +48,8 @@ yarn-error.log*
 # Media / Raw Design Assets / Reference files
 *.mp4
 *.mov
+# ...except the service reels the site itself serves (src/data/reels.ts)
+!public/videos/services/*.mp4
 Reference/
 Assets/
 
