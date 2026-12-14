@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { BellRing, Check, Coffee, Gift, Plus, QrCode, ShoppingBag } from "lucide-react";
+import { BellRing, Check, Coffee, Gift, Headphones, Package, Plus, QrCode, Shirt, ShoppingBag, Watch } from "lucide-react";
 import { menuCategories, menuItems } from "@/data/menu";
 import { unsplash } from "@/lib/images";
 
 /**
- * The six animated "stages" of the services universe. Each one is decorative (aria-hidden on the parent) and
+ * The seven animated "stages" of the services universe. Each one is decorative (aria-hidden on the parent) and
  * driven by `t`, a shared tick from ServicesUniverse that only runs while the section is on screen.
  * Continuous motion (particles, scan lines, camera drift) is CSS in globals.css under "SERVICES UNIVERSE",
  * so the global reduced-motion rule stops it.
@@ -320,6 +320,95 @@ export function MotionStage({ t }: StageProps) {
         ))}
       </span>
       <span className="label absolute bottom-[12%] left-1/2 hidden -translate-x-1/2 !text-[0.5rem] @[16rem]:block">Frame {String((t % 48) + 1).padStart(2, "0")} / 48</span>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ 07 · Store: browse → cart → order ---- */
+
+const storeProducts = [
+  { name: "سماعة لاسلكي", price: 1450, Icon: Headphones },
+  { name: "ساعة سمارت", price: 2200, Icon: Watch },
+  { name: "تيشيرت قطن", price: 450, Icon: Shirt },
+];
+const STORE_CYCLE = 8;
+const storeSteps = ["السلة", "الدفع", "اتطلب"];
+
+export function StoreStage({ t }: StageProps) {
+  const product = storeProducts[Math.floor(t / STORE_CYCLE) % storeProducts.length];
+  const beat = t % STORE_CYCLE;
+  const added = beat >= 3;
+  const step = beat >= 6 ? 2 : beat >= 5 ? 1 : added ? 0 : -1;
+  const ordered = step === 2;
+  const orderNo = 1040 + Math.floor(t / STORE_CYCLE);
+  return (
+    <div className="un-fit absolute inset-0 flex items-center justify-center px-4">
+      <div className="relative w-[13.5rem] rounded-2xl border border-white/15 bg-void/90 p-2 shadow-[0_24px_50px_-22px_rgb(22_119_255/0.8)]">
+        {/* browser bar */}
+        <span className="flex items-center gap-1.5 px-1" dir="ltr">
+          <i className="h-1.5 w-1.5 rounded-full bg-white/20" />
+          <i className="h-1.5 w-1.5 rounded-full bg-white/20" />
+          <i className="h-1.5 w-1.5 rounded-full bg-white/20" />
+          <span className="label ms-1 flex-1 truncate rounded-full bg-white/[0.06] px-2 py-0.5 !text-[0.45rem]">yourbrand.store</span>
+          <span className="relative grid h-5 w-5 place-items-center rounded-full bg-white/10 text-text">
+            <ShoppingBag className="h-3 w-3" />
+            {added && (
+              <span key={`${orderNo}-badge`} className="un-pop absolute -right-1 -top-1 grid h-3 w-3 place-items-center rounded-full bg-ice font-latin text-[0.45rem] font-bold text-void">
+                1
+              </span>
+            )}
+          </span>
+        </span>
+
+        <div className="mt-2 rounded-xl bg-midnight p-2">
+          {/* product grid: the one being bought is lit */}
+          <span className="grid grid-cols-3 gap-1.5">
+            {storeProducts.map((p) => {
+              const on = p === product;
+              return (
+                <span
+                  key={p.name}
+                  className={`grid aspect-square place-items-center rounded-lg transition-[background,box-shadow,color] duration-300 ${on ? "bg-electric/25 text-ice shadow-[0_0_0_1px_rgb(102_199_255/0.6)]" : "bg-white/[0.05] text-text-faint"}`}
+                >
+                  <p.Icon className="h-5 w-5" />
+                </span>
+              );
+            })}
+          </span>
+
+          {ordered ? (
+            <span key={orderNo} className="un-pop mt-2 flex items-center gap-2 rounded-lg bg-electric/20 px-1.5 py-1 shadow-[0_0_0_1px_rgb(102_199_255/0.5)]">
+              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-electric text-platinum">
+                <Package className="h-3 w-3" />
+              </span>
+              <span className="min-w-0">
+                <span className="block truncate text-[0.6rem] font-bold text-text">طلب جديد #{orderNo.toLocaleString("ar-EG", { useGrouping: false })}</span>
+                <span className="block text-[0.54rem] text-ice">{product.price.toLocaleString("ar-EG")} ج.م · اتدفع</span>
+              </span>
+            </span>
+          ) : (
+            <span key={product.name} className="un-slide mt-2 flex items-center justify-between gap-2 px-0.5">
+              <span className="min-w-0">
+                <span className="block truncate text-[0.62rem] font-bold text-text">{product.name}</span>
+                <span className="block text-[0.56rem] text-ice">{product.price.toLocaleString("ar-EG")} ج.م</span>
+              </span>
+              <span className={`flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[0.56rem] font-bold transition-colors duration-300 ${added ? "bg-ice text-void" : "bg-electric text-platinum"}`}>
+                {added ? <Check className="h-2.5 w-2.5" /> : <Plus className="h-2.5 w-2.5" />}
+                {added ? "اتضاف" : "أضف للسلة"}
+              </span>
+            </span>
+          )}
+
+          {/* checkout progress */}
+          <span className="mt-2 flex items-center gap-1 text-[0.5rem]">
+            {storeSteps.map((s, i) => (
+              <span key={s} className={`flex-1 rounded-full py-0.5 text-center transition-colors duration-500 ${i <= step ? "bg-ice/20 text-ice" : "bg-white/[0.04] text-text-faint"}`}>
+                {s}
+              </span>
+            ))}
+          </span>
+        </div>
+      </div>
     </div>
   );
 }
