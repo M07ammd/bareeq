@@ -9,7 +9,7 @@ import { Reveal } from "@/components/animations/Reveal";
 import { SplitReveal } from "@/components/animations/SplitReveal";
 import { Button } from "@/components/ui/Button";
 import { ChromeSparkle } from "@/components/ui/ChromeSparkle";
-import { FilmStage, FlowStage, LoyaltyStage, MenuStage, MotionStage, NedaaStage, type StageProps } from "./UniverseVisuals";
+import { FilmStage, FlowStage, LoyaltyStage, MenuStage, MotionStage, NedaaStage, StoreStage, type StageProps } from "./UniverseVisuals";
 
 type Tile = {
   slug: string;
@@ -17,31 +17,33 @@ type Tile = {
   Stage: ComponentType<StageProps>;
   /** subtle per-service light, all from the same blue/chrome family */
   accent: string;
-  /** grid placement: 1 col on phones, 2 from 560px, 3 on desktop (zig-zag wide / narrow) */
+  /** grid placement: 1 col on phones, 2 from 560px, 3 on desktop (two zig-zag rows, then a row of three) */
   span: string;
 };
 
-/** display order 01 → 06 (independent of the data order the footer and sitemap use) */
+/** display order 01 → 07 (independent of the data order the footer and sitemap use) */
 const tiles: Tile[] = [
   { slug: "ai-automation", group: "AI & Automation", Stage: FlowStage, accent: "54 223 255", span: "min-[560px]:col-span-2" },
   { slug: "nedaa", group: "Smart Hospitality", Stage: NedaaStage, accent: "22 119 255", span: "" },
   { slug: "loyalty", group: "Smart Hospitality", Stage: LoyaltyStage, accent: "142 162 255", span: "" },
   { slug: "menu", group: "Smart Hospitality", Stage: MenuStage, accent: "102 199 255", span: "min-[560px]:col-span-2" },
-  { slug: "ai-video-ads", group: "AI Creative", Stage: FilmStage, accent: "200 205 212", span: "lg:col-span-2" },
+  { slug: "ai-video-ads", group: "AI Creative", Stage: FilmStage, accent: "200 205 212", span: "" },
   { slug: "ai-motion-graphics", group: "AI Creative", Stage: MotionStage, accent: "123 140 255", span: "" },
+  { slug: "shopify-store", group: "E-commerce", Stage: StoreStage, accent: "70 170 255", span: "min-[560px]:col-span-2 lg:col-span-1" },
 ];
 
 const groups = [
   { name: "AI & Automation", count: 1 },
   { name: "Smart Hospitality", count: 3 },
   { name: "AI Creative", count: 2 },
+  { name: "E-commerce", count: 1 },
 ];
 
 const TICK_MS = 750;
 /** the frame every stage rests on when motion is reduced: a "finished" moment for each */
 const STILL_FRAME = 7;
 
-/** The homepage services section: six clickable service experiences, each with its own live visual. */
+/** The homepage services section: seven clickable service experiences, each with its own live visual. */
 export function ServicesUniverse() {
   const reduced = useReducedMotion();
   const gridRef = useRef<HTMLUListElement>(null);
@@ -140,7 +142,7 @@ export function ServicesUniverse() {
               if (!service) return null;
               return (
                 <li key={tile.slug} className={`w-[82%] max-w-[21rem] shrink-0 snap-center list-none min-[560px]:w-auto min-[560px]:max-w-none ${tile.span}`}>
-                  <ServiceTile service={service} tile={tile} index={i} t={frame} />
+                  <ServiceTile service={service} tile={tile} index={i} total={tiles.length} t={frame} />
                 </li>
               );
             })}
@@ -173,7 +175,7 @@ export function ServicesUniverse() {
   );
 }
 
-function ServiceTile({ service, tile, index, t }: { service: Service; tile: Tile; index: number; t: number }) {
+function ServiceTile({ service, tile, index, total, t }: { service: Service; tile: Tile; index: number; total: number; t: number }) {
   const { Stage } = tile;
   const num = String(index + 1).padStart(2, "0");
   return (
@@ -191,7 +193,7 @@ function ServiceTile({ service, tile, index, t }: { service: Service; tile: Tile
       <span className="flex min-w-0 flex-1 flex-col px-2 pb-2 pt-4 min-[560px]:pt-5 sm:px-3">
         <span aria-hidden className="flex items-center justify-between gap-3" dir="ltr">
           <span className="label min-w-0 truncate !text-[0.55rem] !text-ice min-[560px]:!text-[0.6rem]">{tile.group}</span>
-          <span className="label !text-[0.55rem] min-[560px]:!text-[0.6rem]">{num} / 06</span>
+          <span className="label !text-[0.55rem] min-[560px]:!text-[0.6rem]">{num} / {String(total).padStart(2, "0")}</span>
         </span>
         <span className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <span className="un-name font-latin chrome-text text-xl min-[560px]:text-2xl">{service.nameEn}</span>
