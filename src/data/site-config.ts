@@ -12,16 +12,17 @@ function appUrl(value: string | undefined, production: string, local: string): s
 export const siteConfig = {
   name: "BAREEQ",
   nameAr: "بريق",
-  tagline: "AI-Powered Growth Agency",
+  tagline: "Systems & Creative Studio",
   description:
-    "بنساعد البيزنس يشتغل بذكاء، يطوّر تجربة عملائه، ويخلق حضور أقوى باستخدام الذكاء الاصطناعي والأتمتة والإبداع.",
+    "بنعمل أدوات بتسهّل يومك في الكافيه والمطعم، ومحتوى يخلّي براندك يتشاف، وأتمتة تريّح فريقك.",
 
   /** Production domain, e.g. "https://bareeq.example". Enables canonical URLs + sitemap. */
   siteUrl: null as string | null,
 
   contact: {
     email: null as string | null,
-    phone: "01093637469" as string | null,
+    /** the number shows only as the WhatsApp button, not as a phone number */
+    phone: null as string | null,
     whatsapp: "+201093637469" as string | null,
     /**
      * REQUIRED to make the contact form deliver messages.
@@ -33,10 +34,10 @@ export const siteConfig = {
   },
 
   social: {
-    instagram: null as string | null,
+    instagram: "https://www.instagram.com/bareeq.io/" as string | null,
     facebook: null as string | null,
-    tiktok: null as string | null,
-    linkedin: null as string | null,
+    tiktok: "https://www.tiktok.com/@bareeq.ai" as string | null,
+    linkedin: "https://www.linkedin.com/company/b3reeq/" as string | null,
     x: null as string | null,
     youtube: null as string | null,
   },

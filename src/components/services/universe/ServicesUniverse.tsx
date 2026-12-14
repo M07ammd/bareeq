@@ -9,7 +9,7 @@ import { Reveal } from "@/components/animations/Reveal";
 import { SplitReveal } from "@/components/animations/SplitReveal";
 import { Button } from "@/components/ui/Button";
 import { ChromeSparkle } from "@/components/ui/ChromeSparkle";
-import { FilmStage, FlowStage, LoyaltyStage, MenuStage, MotionStage, NedaaStage, StoreStage, type StageProps } from "./UniverseVisuals";
+import { CashierStage, FilmStage, FlowStage, LoyaltyStage, MenuStage, MotionStage, NedaaStage, StoreStage, type StageProps } from "./UniverseVisuals";
 
 type Tile = {
   slug: string;
@@ -21,21 +21,22 @@ type Tile = {
   span: string;
 };
 
-/** display order 01 → 07 (independent of the data order the footer and sitemap use) */
+/** display order 01 → 08 (the services data uses the same order for the footer and sitemap) */
 const tiles: Tile[] = [
-  { slug: "ai-automation", group: "AI & Automation", Stage: FlowStage, accent: "54 223 255", span: "min-[560px]:col-span-2" },
-  { slug: "nedaa", group: "Smart Hospitality", Stage: NedaaStage, accent: "22 119 255", span: "" },
-  { slug: "loyalty", group: "Smart Hospitality", Stage: LoyaltyStage, accent: "142 162 255", span: "" },
-  { slug: "menu", group: "Smart Hospitality", Stage: MenuStage, accent: "102 199 255", span: "min-[560px]:col-span-2" },
-  { slug: "ai-video-ads", group: "AI Creative", Stage: FilmStage, accent: "200 205 212", span: "" },
-  { slug: "ai-motion-graphics", group: "AI Creative", Stage: MotionStage, accent: "123 140 255", span: "" },
-  { slug: "shopify-store", group: "E-commerce", Stage: StoreStage, accent: "70 170 255", span: "min-[560px]:col-span-2 lg:col-span-1" },
+  { slug: "nedaa", group: "Hospitality", Stage: NedaaStage, accent: "22 119 255", span: "min-[560px]:col-span-2" },
+  { slug: "loyalty", group: "Hospitality", Stage: LoyaltyStage, accent: "142 162 255", span: "" },
+  { slug: "menu", group: "Hospitality", Stage: MenuStage, accent: "102 199 255", span: "" },
+  { slug: "cashier", group: "Hospitality", Stage: CashierStage, accent: "54 223 255", span: "min-[560px]:col-span-2" },
+  { slug: "ai-video-ads", group: "Creative", Stage: FilmStage, accent: "200 205 212", span: "" },
+  { slug: "ai-motion-graphics", group: "Creative", Stage: MotionStage, accent: "123 140 255", span: "" },
+  { slug: "ai-automation", group: "Automation", Stage: FlowStage, accent: "54 223 255", span: "min-[560px]:col-span-2 lg:col-span-1" },
+  { slug: "shopify-store", group: "E-commerce", Stage: StoreStage, accent: "70 170 255", span: "min-[560px]:col-span-2 lg:col-span-3" },
 ];
 
 const groups = [
-  { name: "AI & Automation", count: 1 },
-  { name: "Smart Hospitality", count: 3 },
-  { name: "AI Creative", count: 2 },
+  { name: "Hospitality", count: 4 },
+  { name: "Creative", count: 2 },
+  { name: "Automation", count: 1 },
   { name: "E-commerce", count: 1 },
 ];
 
@@ -43,7 +44,7 @@ const TICK_MS = 750;
 /** the frame every stage rests on when motion is reduced: a "finished" moment for each */
 const STILL_FRAME = 7;
 
-/** The homepage services section: seven clickable service experiences, each with its own live visual. */
+/** The homepage services section: eight clickable service experiences, each with its own live visual. */
 export function ServicesUniverse() {
   const reduced = useReducedMotion();
   const gridRef = useRef<HTMLUListElement>(null);
@@ -101,15 +102,15 @@ export function ServicesUniverse() {
           <div className="max-w-3xl">
             <p className="mb-5 flex items-center gap-3">
               <ChromeSparkle idSuffix="su-label" className="twinkle h-4 w-4" />
-              <span className="font-display text-base font-bold text-ice">اكتشف حلول بريق</span>
+              <span className="font-display text-base font-bold text-ice">خدمات بريق</span>
               <span aria-hidden className="label hidden sm:inline">Service universe</span>
             </p>
             <h2 id="services-title" className="text-[2.1rem] font-extrabold leading-[1.3] text-text md:text-[3.4rem]">
-              <SplitReveal text="كل خدمة بتفتحلك إمكانية جديدة." wordClassName="chrome-text" />
+              <SplitReveal text="اختار اللي محتاجه، وسيب الباقي علينا." wordClassName="chrome-text" />
             </h2>
             <Reveal delay={0.25} y={16}>
               <p className="mt-5 max-w-2xl text-lg leading-[1.9] text-text-muted md:text-xl">
-                من الأنظمة الذكية لتجارب العملاء والإبداع البصري، اكتشف الحل اللي يناسب مشروعك.
+                للكافيهات والمطاعم الأول، وبعدين الفيديو والموشن والأتمتة. دوس على أي خدمة وشوف بتشتغل إزاي.
               </p>
             </Reveal>
           </div>
@@ -165,9 +166,9 @@ export function ServicesUniverse() {
         <p aria-hidden className="label mt-3 text-center !text-[0.55rem] min-[560px]:hidden">← Swipe →</p>
 
         <Reveal className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-8">
-          <p className="text-text-muted">مش متأكد أنهي حل يناسبك؟ احكيلنا عن مشروعك ونقترح عليك.</p>
+          <p className="text-text-muted">مش عارف تبدأ منين؟ احكيلنا عن شغلك ونقولك إيه اللي هيفرق معاك.</p>
           <Button href="/contact" variant="glass">
-            خلّينا نبدأ مشروعك
+            كلّمنا
           </Button>
         </Reveal>
       </div>

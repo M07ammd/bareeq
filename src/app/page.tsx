@@ -8,9 +8,9 @@ import { ContactCTA } from "@/components/sections/ContactCTA";
 import { Scene } from "@/components/animations/Scene";
 
 export const metadata = buildMetadata({
-  title: "BAREEQ | حلول ذكية وأتمتة وإبداع بالذكاء الاصطناعي للبيزنس",
+  title: "BAREEQ | كاشير ومنيو ونداء وولاء للكافيهات، وفيديو وموشن وأتمتة",
   description:
-    "BAREEQ وكالة نمو بالذكاء الاصطناعي: أتمتة وحلول ذكية، أنظمة للمطاعم والكافيهات، وإعلانات وموشن جرافيك بالذكاء الاصطناعي.",
+    "بريق بيعمل أدوات للكافيهات والمطاعم (كاشير، منيو رقمي، نداء للطلبات، كارت ولاء)، وإعلانات فيديو وموشن جرافيك، وأتمتة للشغل المتكرر.",
   path: "/",
 });
 

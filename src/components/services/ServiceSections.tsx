@@ -35,7 +35,7 @@ export function ServiceFeatures({ service }: { service: Service }) {
   return (
     <section aria-labelledby="features-title" className="section">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading id="features-title" label="Features" title="المميزات الأساسية" />
+        <SectionHeading id="features-title" label="Features" title="هتاخد إيه" />
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {service.features.map((f, i) => (
             <Reveal as="li" key={f.title} delay={(i % 3) * 0.08} className="list-none">
@@ -57,7 +57,7 @@ export function ServiceSteps({ service }: { service: Service }) {
   return (
     <section aria-labelledby="steps-title" className="section">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading id="steps-title" label="How it works" title="إزاي بتشتغل الخدمة؟" />
+        <SectionHeading id="steps-title" label="How it works" title="بتمشي إزاي؟" />
         <ol className="relative mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {service.steps.map((s, i) => (
             <Reveal as="li" key={s.title} delay={i * 0.1} className="relative list-none">
@@ -80,7 +80,7 @@ export function ServiceBenefits({ service }: { service: Service }) {
   return (
     <section aria-labelledby="benefits-title" className="section">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading id="benefits-title" label="Benefits" title="إيه الفايدة لبيزنسك؟" />
+        <SectionHeading id="benefits-title" label="Benefits" title="هتفرق معاك في إيه؟" />
         <ul className="mt-12 grid gap-5 md:grid-cols-3">
           {service.benefits.map((b, i) => (
             <Reveal as="li" key={b.title} delay={i * 0.1} className="list-none">
@@ -93,7 +93,7 @@ export function ServiceBenefits({ service }: { service: Service }) {
           ))}
         </ul>
         <p className="mt-8 text-sm text-text-faint">
-          النتائج الفعلية بتختلف من بيزنس لآخر، ومش بنقدّم أرقام أو وعود غير مضمونة.
+          النتيجة بتختلف من مكان للتاني، وإحنا مش بنوعد بأرقام مش متأكدين منها.
         </p>
       </div>
     </section>
@@ -105,7 +105,7 @@ export function ServiceFAQ({ service }: { service: Service }) {
   return (
     <section aria-labelledby="faq-title" className="section">
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
-        <SectionHeading id="faq-title" label="FAQ" title="أسئلة شائعة" align="center" />
+        <SectionHeading id="faq-title" label="FAQ" title="أسئلة بتتسأل كتير" align="center" />
         <div className="mt-12">
           <Accordion items={service.faqs} />
         </div>

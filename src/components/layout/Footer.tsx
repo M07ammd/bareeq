@@ -4,23 +4,13 @@ import { navLinks } from "@/data/navigation";
 import { services } from "@/data/services";
 import { siteConfig } from "@/data/site-config";
 import { ChromeSparkle } from "@/components/ui/ChromeSparkle";
-
-const socialLabels: Record<string, string> = {
-  instagram: "إنستجرام",
-  facebook: "فيسبوك",
-  tiktok: "تيك توك",
-  linkedin: "لينكدإن",
-  x: "إكس",
-  youtube: "يوتيوب",
-};
+import { SocialRow } from "@/components/ui/SocialIcons";
 
 const linkCls = "text-text-muted transition-colors hover:text-ice";
 
 /** Footer as one wide Y2K window: brand, site links, services and contact, with a chrome status strip. */
 export function Footer() {
-  const { contact, social } = siteConfig;
-  const socials = Object.entries(social).filter(([, url]) => !!url) as [string, string][];
-  const hasContact = contact.email || contact.phone || contact.whatsapp;
+  const { contact } = siteConfig;
 
   return (
     <footer className="relative px-3 pb-3 md:px-6 md:pb-6">
@@ -46,8 +36,8 @@ export function Footer() {
               className="h-11 w-auto drop-shadow-[0_8px_30px_rgb(22_119_255/0.45)] sm:h-16 lg:h-20"
             />
             <p className="mt-5 max-w-xs text-[0.95rem] leading-[1.9] text-text-muted max-sm:hidden">
-              وكالة تجمع بين الذكاء الاصطناعي والأتمتة وتطوير تجربة العملاء والإبداع البصري، لمساعدة
-              البيزنس على التطور والنمو.
+              فريق صغير بيعمل أدوات للكافيهات والمطاعم، وفيديو وموشن للبراندات، وأتمتة تريّح الفريق من
+              الشغل المتكرر.
             </p>
           </div>
 
@@ -79,7 +69,7 @@ export function Footer() {
           </nav>
 
           <div className="col-span-2 sm:col-span-1">
-            <h2 className="font-display text-base font-bold text-text">تواصل معنا</h2>
+            <h2 className="font-display text-base font-bold text-text">كلّمنا</h2>
             <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-text-muted sm:mt-4 sm:block sm:space-y-2.5">
               {contact.email && (
                 <li>
@@ -88,31 +78,9 @@ export function Footer() {
                   </a>
                 </li>
               )}
-              {contact.phone && (
-                <li>
-                  <a href={`tel:${contact.phone}`} className="hover:text-ice" dir="ltr">
-                    {contact.phone}
-                  </a>
-                </li>
-              )}
-              {contact.whatsapp && (
-                <li>
-                  <a
-                    href={`https://wa.me/${contact.whatsapp.replace(/\D/g, "")}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-ice"
-                  >
-                    واتساب
-                  </a>
-                </li>
-              )}
-              {!hasContact && (
-                <li className="text-sm">بيانات التواصل المباشر قيد الإضافة. استخدم نموذج التواصل.</li>
-              )}
               <li>
                 <Link href="/contact" className="font-bold text-text underline decoration-ice/40 underline-offset-[6px] hover:text-ice">
-                  أرسل لنا رسالة
+                  ابعتلنا رسالة
                 </Link>
               </li>
               {services.map((s) => {
@@ -127,22 +95,12 @@ export function Footer() {
               })}
             </ul>
 
-            {socials.length > 0 && (
-              <ul className="mt-5 flex flex-wrap gap-2" aria-label="حسابات التواصل الاجتماعي">
-                {socials.map(([key, url]) => (
-                  <li key={key}>
-                    <a href={url} target="_blank" rel="noopener noreferrer" className="chip hover:bg-electric/25">
-                      {socialLabels[key] ?? key}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <SocialRow className="mt-5" />
           </div>
         </div>
 
         <div className="flex items-center justify-between gap-4 border-t border-white/10 px-5 py-4 sm:px-6 sm:py-5 lg:px-10">
-          <p className="text-xs text-text-faint sm:text-sm">© {new Date().getFullYear()} BAREEQ. جميع الحقوق محفوظة.</p>
+          <p className="text-xs text-text-faint sm:text-sm">© {new Date().getFullYear()} BAREEQ. كل الحقوق محفوظة.</p>
           <ChromeSparkle idSuffix="footer-star" className="twinkle h-5 w-5" />
         </div>
       </div>

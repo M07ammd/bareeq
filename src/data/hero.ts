@@ -2,11 +2,11 @@
  * Hero copy (Arabic first). Edit freely.
  */
 export const heroCopy = {
-  label: "استوديو بريق للتقنية والإبداع",
+  label: "بريق، استوديو أدوات ومحتوى",
   /** desktop shows two lines; phones break the second line once more */
-  headline: ["نحوّل الأفكار", "إلى تجارب", "استثنائية."],
+  headline: ["بنسهّل شغلك،", "وبنخلّي براندك", "يتشاف."],
   description:
-    "نجمع بين الذكاء الاصطناعي، والأتمتة، والتصميم الإبداعي لبناء حلول رقمية تصنع فرقًا حقيقيًا.",
-  primary: { label: "اكتشف عالم بريق", href: "#services" },
-  secondary: { label: "خلّينا نبدأ مشروعك", href: "/contact" },
+    "كاشير ومنيو ونداء وولاء للكافيهات والمطاعم، وفيديو وموشن لبراندك، وأتمتة تريّح فريقك. كله من مكان واحد، ومعاك فريق بيرد عليك.",
+  primary: { label: "شوف خدماتنا", href: "#services" },
+  secondary: { label: "كلّمنا", href: "/contact" },
 } as const;

@@ -3,9 +3,9 @@ import { Reveal } from "@/components/animations/Reveal";
 import { ChromeSparkle } from "@/components/ui/ChromeSparkle";
 
 export const pillars = [
-  { word: "AUTOMATE", title: "أتمتة", body: "نبسّط التشغيل ونقلل الشغل المتكرر." },
-  { word: "INNOVATE", title: "ابتكار", body: "نبني تجارب رقمية أذكى لعملائك." },
-  { word: "CREATE", title: "إبداع", body: "نصنع محتوى بصري إبداعي بالذكاء الاصطناعي." },
+  { word: "AUTOMATE", title: "أتمتة", body: "نشيل عنك الشغل اللي بيتكرر كل يوم." },
+  { word: "INNOVATE", title: "ابتكار", body: "نعمل أدوات زبونك يحس بفرقها من أول زيارة." },
+  { word: "CREATE", title: "إبداع", body: "نعمل فيديو وموشن يخلّي الناس تقف عند براندك." },
 ] as const;
 
 /** Who we are: the statement in chrome, then the three pillars as three Y2K windows. */
@@ -20,8 +20,8 @@ export function AboutSection({ asPage = false }: { asPage?: boolean }) {
           as={asPage ? "h1" : "h2"}
           id="about-title"
           label="About BAREEQ"
-          title="بنصمّم مستقبل أذكى للبيزنس."
-          description="BAREEQ وكالة تجمع بين الذكاء الاصطناعي، الأتمتة الذكية، تطوير تجربة العملاء، والإبداع البصري لمساعدة البيزنس على التطور والنمو."
+          title="إحنا فريق صغير، وده بيفرق."
+          description="في بريق بنعمل الأدوات اللي إحنا نفسنا كنا عايزينها لو عندنا كافيه: كاشير سريع، ومنيو حلو، ونداء للطلبات، وكارت ولاء. وكمان بنعمل فيديو وموشن للبراندات، وأتمتة للشغل المتكرر. ولما تكلمنا، هتكلّم الناس اللي بنوا الحاجة بنفسهم."
         />
 
         <ul className="mt-14 grid gap-5 md:grid-cols-3">

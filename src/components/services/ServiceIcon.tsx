@@ -1,4 +1,4 @@
-import { BrainCircuit, Clapperboard, Gift, MapPin, Shapes, ShoppingBag, TicketCheck, UtensilsCrossed, Workflow, type LucideIcon } from "lucide-react";
+import { BrainCircuit, Clapperboard, Gift, MapPin, ReceiptText, Shapes, ShoppingBag, TicketCheck, UtensilsCrossed, Workflow, type LucideIcon } from "lucide-react";
 import type { IconKey } from "@/data/services";
 
 /** One Lucide icon per service. */
@@ -12,6 +12,7 @@ const icons: Record<IconKey, LucideIcon> = {
   motion: Shapes,
   menu: UtensilsCrossed,
   store: ShoppingBag,
+  pos: ReceiptText,
 };
 
 /**

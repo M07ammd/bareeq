@@ -29,8 +29,8 @@ export function ServicePricing({ service }: { service: Service }) {
           id="plans-title"
           align="center"
           label="Plans"
-          title="خطط الاشتراك"
-          description="اختار الخطة المناسبة، أو تواصل معنا لحل مخصص حسب احتياجك."
+          title="الباقات"
+          description="اختار الباقة اللي تناسبك، ولو مفيش واحدة مظبوطة عليك، كلّمنا ونعملك باقة على مقاسك."
         />
 
         <div
@@ -98,7 +98,7 @@ export function ServicePricing({ service }: { service: Service }) {
                     variant={plan.highlighted ? "chrome" : "glass"}
                     className="mt-8 w-full"
                   >
-                    {plan.custom ? "اطلب حل مخصص" : siteConfig.paymentProvider ? "اشترك الآن" : "اطلب هذه الخطة"}
+                    {plan.custom ? "كلّمنا نظبطها" : siteConfig.paymentProvider ? "اشترك الآن" : "عايز الباقة دي"}
                   </Button>
                 </article>
               </li>
@@ -112,7 +112,7 @@ export function ServicePricing({ service }: { service: Service }) {
 
         {!siteConfig.paymentProvider && (
           <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-text-faint">
-            الدفع الإلكتروني غير مفعّل حاليًا. الضغط على أي خطة بيفتح نموذج التواصل لتأكيد التفاصيل معاك.
+            لما تختار باقة، هيفتحلك فورم التواصل ونأكد معاك التفاصيل قبل أي دفع.
           </p>
         )}
       </div>

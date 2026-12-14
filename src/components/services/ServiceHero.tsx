@@ -41,7 +41,7 @@ export function ServiceHero({ service }: { service: Service }) {
                   ادخل لوحة التحكم
                 </Button>
                 <Button href={`/contact?service=${service.slug}`} size="lg" variant="glass">
-                  اشترك في الخدمة
+                  شوف الباقات
                 </Button>
                 {service.app?.demoYoutubeId && (
                   <Button href="#demo" size="lg" variant="glass">
@@ -52,10 +52,10 @@ export function ServiceHero({ service }: { service: Service }) {
             ) : (
               <>
                 <Button href={`/contact?service=${service.slug}`} size="lg">
-                  اشترك في الخدمة
+                  شوف الباقات
                 </Button>
                 <Button href="/contact" size="lg" variant="glass">
-                  تواصل معنا
+                  كلّمنا
                 </Button>
               </>
             )}

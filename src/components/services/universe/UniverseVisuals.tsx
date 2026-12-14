@@ -1,10 +1,10 @@
 import Image from "next/image";
-import { BellRing, Check, Coffee, Gift, Headphones, Package, Plus, QrCode, Shirt, ShoppingBag, Watch } from "lucide-react";
+import { BellRing, Check, Coffee, Gift, Headphones, MessageCircle, Package, Plus, QrCode, ReceiptText, Shirt, ShoppingBag, Watch } from "lucide-react";
 import { menuCategories, menuItems } from "@/data/menu";
 import { unsplash } from "@/lib/images";
 
 /**
- * The seven animated "stages" of the services universe. Each one is decorative (aria-hidden on the parent) and
+ * The eight animated "stages" of the services universe. Each one is decorative (aria-hidden on the parent) and
  * driven by `t`, a shared tick from ServicesUniverse that only runs while the section is on screen.
  * Continuous motion (particles, scan lines, camera drift) is CSS in globals.css under "SERVICES UNIVERSE",
  * so the global reduced-motion rule stops it.
@@ -251,6 +251,84 @@ export function MenuStage({ t }: StageProps) {
           </span>
         </div>
         <QrCode className="absolute -start-3 -top-3 h-7 w-7 rounded-md bg-platinum p-1 text-void shadow-lg" />
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ Cashier: a sale rings up ------------ */
+
+const posItems = [
+  { name: "لاتيه", price: 75 },
+  { name: "إسبريسو", price: 55 },
+  { name: "كرواسون", price: 65 },
+  { name: "موكا", price: 85 },
+  { name: "شاي", price: 30 },
+  { name: "تشيز كيك", price: 95 },
+];
+/** which items get tapped, in order, before the sale closes */
+const posTaps = [0, 2, 3];
+const POS_CYCLE = 8;
+
+export function CashierStage({ t }: StageProps) {
+  const beat = t % POS_CYCLE;
+  const tapped = posTaps.slice(0, Math.min(beat, posTaps.length));
+  const closed = beat >= 5;
+  const alert = beat >= 6;
+  const total = tapped.reduce((sum, i) => sum + posItems[i].price, 0);
+  const orderNo = 210 + Math.floor(t / POS_CYCLE);
+  return (
+    <div className="un-fit absolute inset-0 flex items-center justify-center px-4">
+      <div className="relative flex w-[15rem] gap-2 rounded-2xl border border-white/15 bg-void/90 p-2 shadow-[0_24px_50px_-22px_rgb(22_119_255/0.8)]">
+        {/* item buttons */}
+        <span className="grid flex-1 grid-cols-2 gap-1.5">
+          {posItems.map((item, i) => {
+            const on = tapped[tapped.length - 1] === i && !closed;
+            return (
+              <span
+                key={item.name}
+                className={`flex flex-col items-center justify-center rounded-lg px-1 py-1.5 transition-[background,box-shadow] duration-300 ${on ? "bg-electric/30 shadow-[0_0_0_1px_rgb(102_199_255/0.7)]" : "bg-white/[0.05]"}`}
+              >
+                <Coffee className={`h-3.5 w-3.5 ${on ? "text-ice" : "text-text-faint"}`} />
+                <span className="mt-0.5 text-[0.56rem] font-bold text-text">{item.name}</span>
+                <span className="text-[0.5rem] text-ice">{item.price.toLocaleString("ar-EG")}</span>
+              </span>
+            );
+          })}
+        </span>
+
+        {/* the ticket */}
+        <span className="flex w-[5.6rem] shrink-0 flex-col rounded-xl bg-midnight p-1.5">
+          <span className="flex items-center gap-1 text-[0.56rem] font-bold text-text">
+            <ReceiptText className="h-3 w-3 text-ice" />
+            طلب #{orderNo.toLocaleString("ar-EG", { useGrouping: false })}
+          </span>
+          <span className="mt-1 flex-1 space-y-0.5">
+            {tapped.map((i) => (
+              <span key={`${orderNo}-${i}`} className="un-slide flex justify-between text-[0.5rem] text-text-muted">
+                <span>{posItems[i].name}</span>
+                <span>{posItems[i].price.toLocaleString("ar-EG")}</span>
+              </span>
+            ))}
+          </span>
+          <span className="mt-1 flex justify-between border-t border-white/10 pt-1 text-[0.56rem] font-bold text-text">
+            <span>الإجمالي</span>
+            <span className="text-ice">{total.toLocaleString("ar-EG")}</span>
+          </span>
+          <span className={`mt-1 rounded-md py-0.5 text-center text-[0.52rem] font-bold transition-colors duration-300 ${closed ? "bg-ice text-void" : "bg-electric text-platinum"}`}>
+            {closed ? "اتقفل ✓" : "ادفع"}
+          </span>
+        </span>
+
+        {/* the owner's WhatsApp summary */}
+        {alert && (
+          <span key={`${orderNo}-wa`} className="un-pop absolute -bottom-4 -start-3 flex items-center gap-1.5 rounded-full border border-white/15 bg-deep/95 py-1 pe-2.5 ps-1 shadow-[0_10px_30px_-10px_rgb(0_0_0/0.9)]">
+            <span className="grid h-5 w-5 place-items-center rounded-full bg-[#25D366] text-void">
+              <MessageCircle className="h-3 w-3" />
+            </span>
+            <span className="text-[0.52rem] font-bold text-text">ملخص اليوم وصلك</span>
+          </span>
+        )}
       </div>
     </div>
   );
