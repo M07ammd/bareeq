@@ -1,8 +1,8 @@
 export const navLinks = [
   { label: "الرئيسية", href: "/" },
   { label: "خدماتنا", href: "/#services" },
-  { label: "من نحن", href: "/about" },
-  { label: "تواصل معنا", href: "/contact" },
+  { label: "مين إحنا", href: "/about" },
+  { label: "كلّمنا", href: "/contact" },
 ] as const;
 
-export const navCta = { label: "ابدأ مشروعك", href: "/contact" } as const;
+export const navCta = { label: "يلا نبدأ", href: "/contact" } as const;

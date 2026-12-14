@@ -11,11 +11,12 @@ import { PointerLight } from "@/components/animations/PointerLight";
 import { Preloader } from "@/components/layout/Preloader";
 import { OfflineNotice } from "@/components/layout/OfflineNotice";
 import { ServiceWorker } from "@/components/layout/ServiceWorker";
+import { WhatsAppFloat } from "@/components/ui/SocialIcons";
 
 export const metadata: Metadata = {
   metadataBase: siteConfig.siteUrl ? new URL(siteConfig.siteUrl) : undefined,
   title: {
-    default: "BAREEQ | وكالة نمو بالذكاء الاصطناعي والأتمتة والإبداع",
+    default: "BAREEQ | بريق: أدوات للكافيهات والمطاعم، وفيديو وموشن، وأتمتة",
     template: "%s",
   },
   description: siteConfig.description,
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Navbar />
           <main id="main">{children}</main>
           <Footer />
+          <WhatsAppFloat />
           <OfflineNotice />
           <ServiceWorker />
         </Providers>

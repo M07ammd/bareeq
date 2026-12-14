@@ -40,7 +40,7 @@ export const reels: Record<string, Reel> = {
     poster: "/videos/services/ai-video-ads-poster.webp",
     cover: "/images/services/ai-video-ads-cover.webp",
     title: "الإعلان ده… محدش صوّره.",
-    body: "لا كاميرا، ولا لوكيشن، ولا يوم تصوير. مع Film إعلان سينمائي لمنتجك بالذكاء الاصطناعي.",
+    body: "لا كاميرا، ولا لوكيشن، ولا يوم تصوير. مع Film منتجك ياخد إعلان سينمائي.",
   },
 };
 

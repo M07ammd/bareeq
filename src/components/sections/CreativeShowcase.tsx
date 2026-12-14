@@ -79,8 +79,8 @@ export function CreativeShowcase() {
         <SectionHeading
           id="showcase-title"
           label="Creative Lab"
-          title="الإبداع لما يقابل التكنولوجيا."
-          description="إعلانات فيديو، مشاهد منتجات، وموشن جرافيك بالذكاء الاصطناعي. المعروض هنا مفاهيم توضيحية لحد ما نضيف أعمالنا الفعلية."
+          title="فيديو وموشن يوقّفوا الصباع."
+          description="إعلانات فيديو، ومشاهد للمنتجات، وموشن جرافيك. اللي هنا أفكار للتوضيح لحد ما نضيف شغلنا مع العملاء."
         />
 
         <LayoutGroup>
@@ -120,14 +120,14 @@ export function CreativeShowcase() {
                   transition={{ duration: 0.4, ease }}
                   className="flex flex-col p-6 md:p-8"
                 >
-                  {active.concept && <span className="chip mb-4 w-fit !text-xs">معاينة مفهومية</span>}
+                  {active.concept && <span className="chip mb-4 w-fit !text-xs">فكرة للتوضيح</span>}
                   <p className="text-sm text-ice">{active.kind}</p>
                   <h3 className="mt-1 text-2xl font-extrabold md:text-3xl">
                     <span className="chrome-text">{active.title}</span>
                   </h3>
                   <p className="mt-4 leading-[1.9] text-text-muted">{active.description}</p>
                   {active.concept && (
-                    <p className="mt-4 text-sm text-text-faint">معاينة مفهومية توضيحية، وليست مشروعًا لعميل.</p>
+                    <p className="mt-4 text-sm text-text-faint">دي فكرة للتوضيح، مش شغل لعميل.</p>
                   )}
                   <div className="mt-auto pt-6">
                     <Button href={`/services/${active.serviceSlug}`} variant="glass">

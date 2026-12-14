@@ -4,9 +4,9 @@ import { ProcessSection } from "@/components/sections/ProcessSection";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 
 export const metadata = buildMetadata({
-  title: "من نحن | BAREEQ وكالة النمو بالذكاء الاصطناعي",
+  title: "مين إحنا | BAREEQ",
   description:
-    "BAREEQ وكالة تجمع بين الذكاء الاصطناعي والأتمتة الذكية وتطوير تجربة العملاء والإبداع البصري لمساعدة البيزنس على النمو.",
+    "بريق فريق صغير بيعمل أدوات للكافيهات والمطاعم، وفيديو وموشن للبراندات، وأتمتة للشغل المتكرر.",
   path: "/about",
 });
 

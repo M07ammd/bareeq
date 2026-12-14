@@ -65,7 +65,7 @@ export function HeroSection() {
 
           <div aria-hidden className="hero-fade mt-10 hidden items-center gap-4 md:flex" style={{ animationDelay: "0.9s" }}>
             <span className="barcode" />
-            <span className="label">AI · AUTOMATION · CREATIVE</span>
+            <span className="label">CAFÉS · CREATIVE · AUTOMATION</span>
           </div>
         </motion.div>
 

@@ -2,9 +2,9 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/animations/Reveal";
 
 export const processSteps = [
-  { n: "01", title: "نفهم احتياجك", body: "نتعرف على بيزنسك ومتطلباته وأهدافك." },
-  { n: "02", title: "نصمم الحل", body: "نطوّر حل أتمتة أو تكنولوجيا أو إبداع مناسب لك." },
-  { n: "03", title: "ننفذ ونطوّر", body: "نبني ونسلّم ونحسّن الحل حسب نطاق المشروع." },
+  { n: "01", title: "نفهم احتياجك", body: "نقعد معاك ونسمع: شغلك إيه، وإيه اللي تاعبك." },
+  { n: "02", title: "نقترح الحل", body: "نقولك بالظبط هنعمل إيه وهياخد قد إيه، من غير لف." },
+  { n: "03", title: "ننفذ ونفضل معاك", body: "نسلّمك الشغل، ونفضل موجودين لو احتجت أي حاجة." },
 ] as const;
 
 /**
@@ -19,7 +19,7 @@ export function ProcessSection() {
           id="process-title"
           label="Process"
           title="إزاي بنشتغل معاك؟"
-          description="ثلاث خطوات واضحة من أول فكرة لحد التنفيذ."
+          description="تلات خطوات، ومن غير مفاجآت."
         />
 
         <ol className="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-8">

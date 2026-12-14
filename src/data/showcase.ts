@@ -25,9 +25,9 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "video-ad",
     title: "إعلان فيديو لمنتج",
-    kind: "إعلانات الفيديو بالذكاء الاصطناعي",
+    kind: "إعلانات الفيديو",
     description:
-      "مفهوم لإعلان سينمائي يعرض منتج من زوايا وإضاءة صعب تصويرها تقليديًا، بسرد بصري يبرز تفاصيله.",
+      "فكرة إعلان سينمائي بيعرض المنتج من زوايا وإضاءة صعب تتصور بالطريقة العادية.",
     serviceSlug: "ai-video-ads",
     concept: true,
     media: { type: "image", src: unsplash("photo-1642266488300-1a57609d73aa"), alt: "كاميرا على حامل ثلاثي أمام خلفية بدرجات الأحمر والبنفسجي" },
@@ -38,7 +38,7 @@ export const showcaseItems: ShowcaseItem[] = [
     id: "product-visual",
     title: "مشهد تجاري للمنتج",
     kind: "مشاهد المنتجات",
-    description: "مفهوم لمشهد منتج معدني لامع داخل بيئة مستقبلية مع انعكاسات مدروسة.",
+    description: "فكرة لمشهد منتج معدني لامع في مكان مستقبلي، والانعكاسات محسوبة.",
     serviceSlug: "ai-video-ads",
     concept: true,
     media: { type: "image", src: unsplash("photo-1644318295821-12c4ddf2a36e"), alt: "حلقة زرقاء مضيئة على خلفية سوداء" },
@@ -48,8 +48,8 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "motion",
     title: "موشن جرافيك للهوية",
-    kind: "موشن جرافيك بالذكاء الاصطناعي",
-    description: "مفهوم لتحريك عناصر الهوية البصرية في محتوى ترويجي قصير.",
+    kind: "موشن جرافيك",
+    description: "فكرة لتحريك عناصر الهوية في فيديو ترويجي قصير.",
     serviceSlug: "ai-motion-graphics",
     concept: true,
     media: { type: "image", src: unsplash("photo-1693588312088-a37c2a329982"), alt: "تصميم تجريدي مولّد بالكمبيوتر" },
@@ -59,8 +59,8 @@ export const showcaseItems: ShowcaseItem[] = [
   {
     id: "social",
     title: "فكرة محتوى متحرك",
-    kind: "محتوى سوشيال إبداعي",
-    description: "مفهوم لسلسلة محتوى متحرك بستايل موحد لمنصات السوشيال.",
+    kind: "محتوى سوشيال",
+    description: "فكرة لسلسلة بوستات متحركة بستايل واحد للسوشيال.",
     serviceSlug: "ai-motion-graphics",
     concept: true,
     media: { type: "image", src: unsplash("photo-1676917995754-536530c4017a"), alt: "شكل ثلاثي الأبعاد مولّد بالكمبيوتر بألوان متعددة" },

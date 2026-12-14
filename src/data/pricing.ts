@@ -3,7 +3,7 @@
  * and per billing period to show it. While a price is null the UI shows CONTACT_FOR_PRICING.
  * No real prices, discounts or terms are invented here.
  */
-export const CONTACT_FOR_PRICING = "تواصل معنا لمعرفة تفاصيل الاشتراك";
+export const CONTACT_FOR_PRICING = "كلّمنا ونقولك السعر";
 
 export type BillingPeriod = "monthly" | "yearly";
 

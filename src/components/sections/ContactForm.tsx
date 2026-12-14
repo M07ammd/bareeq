@@ -20,14 +20,14 @@ const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function validate(v: Values): Errors {
   const e: Errors = {};
-  if (v.name.trim().length < 2) e.name = "اكتب اسمك (حرفين على الأقل).";
-  if (!v.email.trim()) e.email = "البريد الإلكتروني مطلوب.";
+  if (v.name.trim().length < 2) e.name = "اكتب اسمك.";
+  if (!v.email.trim()) e.email = "محتاجين إيميلك عشان نرد عليك.";
   else if (!emailRe.test(v.email.trim()))
-    e.email = "اكتب بريد إلكتروني صحيح، مثل name@example.com.";
-  if (v.business.trim().length < 2) e.business = "اكتب اسم البيزنس.";
-  if (!v.service) e.service = "اختار الخدمة المطلوبة.";
+    e.email = "الإيميل ده شكله ناقص حاجة، زي name@example.com.";
+  if (v.business.trim().length < 2) e.business = "اكتب اسم المكان أو البراند.";
+  if (!v.service) e.service = "اختار الخدمة.";
   if (v.message.trim().length < 10)
-    e.message = "اكتب تفاصيل المشروع (10 حروف على الأقل).";
+    e.message = "احكيلنا شوية أكتر (١٠ حروف على الأقل).";
   return e;
 }
 
@@ -81,22 +81,22 @@ export function ContactForm() {
     const serviceTitle = targetService
       ? `${targetService.nameAr} (${targetService.descriptor})`
       : values.service === "other"
-      ? "طلب مخصص / خدمة أخرى"
+      ? "باقة على المقاس / حاجة تانية"
       : values.service;
 
     const planInfo = plan
-      ? `\n📌 الخطة المطلوبة: ${plan} (${period === "yearly" ? "سنوي" : "شهري"})`
+      ? `\n📌 الباقة: ${plan} (${period === "yearly" ? "سنوي" : "شهري"})`
       : "";
 
     // Build structured WhatsApp message
-    const text = `مرحباً BAREEQ، لدي استفسار جديد عبر الموقع:
+    const text = `أهلًا بريق، عندي استفسار من الموقع:
 
 👤 الاسم: ${values.name}
-💼 اسم البيزنس: ${values.business}
-📧 البريد الإلكتروني: ${values.email}
-🎯 الخدمة المطلوبة: ${serviceTitle}${planInfo}
+💼 المكان / البراند: ${values.business}
+📧 الإيميل: ${values.email}
+🎯 الخدمة: ${serviceTitle}${planInfo}
 
-📝 تفاصيل المشروع:
+📝 التفاصيل:
 ${values.message}`;
 
     const phone =
@@ -147,10 +147,10 @@ ${values.message}`;
           </svg>
         </div>
         <h2 className="chrome-text text-2xl font-extrabold md:text-3xl">
-          تم تجهيز بيانات طلبك!
+          رسالتك جاهزة!
         </h2>
         <p className="mt-3 text-base text-text-muted">
-          تم توجيهك إلى واتساب لإرسال رسالتك مباشرة لفريق{" "}
+          فتحنالك واتساب عشان تبعت رسالتك على طول لفريق{" "}
           <strong className="text-text">BAREEQ</strong>.
         </p>
 
@@ -162,7 +162,7 @@ ${values.message}`;
               rel="noopener noreferrer"
               className="btn btn-chrome inline-flex items-center gap-2"
             >
-              <span>فتح المحادثة في واتساب</span>
+              <span>افتح واتساب</span>
               <span>💬</span>
             </a>
           )}
@@ -180,7 +180,7 @@ ${values.message}`;
             }}
             className="btn btn-glass"
           >
-            إرسال طلب جديد
+            ابعت رسالة تانية
           </button>
         </div>
       </div>
@@ -204,7 +204,7 @@ ${values.message}`;
           {...a11y("name")}
           type="text"
           autoComplete="name"
-          placeholder="اكتب اسمك الكريم"
+          placeholder="اسمك"
           value={values.name}
           onChange={set("name")}
         />
@@ -216,7 +216,7 @@ ${values.message}`;
           htmlFor="cf-email"
           className="mb-2 block font-display font-bold text-text"
         >
-          البريد الإلكتروني
+          الإيميل
         </label>
         <input
           {...a11y("email")}
@@ -238,13 +238,13 @@ ${values.message}`;
             htmlFor="cf-business"
             className="mb-2 block font-display font-bold text-text"
           >
-            اسم البيزنس
+            اسم المكان أو البراند
           </label>
           <input
             {...a11y("business")}
             type="text"
             autoComplete="organization"
-            placeholder="اسم شركتك أو مشروعك"
+            placeholder="مثلًا: كافيه نور"
             value={values.business}
             onChange={set("business")}
           />
@@ -255,7 +255,7 @@ ${values.message}`;
             htmlFor="cf-service"
             className="mb-2 block font-display font-bold text-text"
           >
-            الخدمة المطلوبة
+            محتاج إيه؟
           </label>
           <select
             {...a11y("service")}
@@ -279,12 +279,12 @@ ${values.message}`;
           htmlFor="cf-message"
           className="mb-2 block font-display font-bold text-text"
         >
-          تفاصيل المشروع
+          احكيلنا
         </label>
         <textarea
           {...a11y("message")}
           rows={5}
-          placeholder="احكيلنا باختصار عن أهدافك وما تحتاجه في هذا المشروع..."
+          placeholder="شغلك إيه، ومحتاج إيه بالظبط؟"
           value={values.message}
           onChange={set("message")}
         />
@@ -293,9 +293,9 @@ ${values.message}`;
 
       {(plan || period) && (
         <p className="chip !rounded-xl !px-4 !py-2.5">
-          طلب خطة{plan ? `: ${plan}` : ""}
-          {period ? ` (${period === "yearly" ? "سنوي" : "شهري"})` : ""} سيتم
-          إرفاقه مع رسالتك على واتساب.
+          الباقة{plan ? `: ${plan}` : ""}
+          {period ? ` (${period === "yearly" ? "سنوي" : "شهري"})` : ""} هتتبعت
+          مع رسالتك على واتساب.
         </p>
       )}
 
@@ -306,10 +306,10 @@ ${values.message}`;
           disabled={status === "sending"}
           className="w-full sm:w-auto"
         >
-          {status === "sending" ? "جاري التجهيز..." : "إرسال عبر واتساب 💬"}
+          {status === "sending" ? "ثانية واحدة..." : "ابعت على واتساب"}
         </Button>
         <span className="text-xs text-text-faint">
-          سيتم فتح محادثة مباشرة مع رقمنا على واتساب بالتفاصيل المكتوبة.
+          هيفتحلك واتساب والرسالة مكتوبة، وانت بس تدوس إرسال.
         </span>
       </div>
     </form>

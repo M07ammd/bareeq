@@ -8,9 +8,9 @@ type Props = { href?: string; title?: string; body?: string; label?: string; ext
 /** Closing call to action: one large chrome star turning slowly behind a chrome headline, inside HUD corners. */
 export function ContactCTA({
   href = "/contact",
-  title = "جاهز تطوّر البيزنس بتاعك؟",
-  body = "خلينا نبدأ ونبني مع بعض تجربة أذكى.",
-  label = "ابدأ دلوقتي",
+  title = "عندك فكرة أو مشكلة في الشغل؟",
+  body = "احكيلنا عنها، وهنقولك بصراحة نقدر نساعد إزاي.",
+  label = "كلّمنا",
   external = false,
   eyebrow = "Start a project",
 }: Props) {
