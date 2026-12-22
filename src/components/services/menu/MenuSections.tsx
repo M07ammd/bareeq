@@ -40,7 +40,7 @@ export function MenuOverview({ service }: { service: Service }) {
     <section aria-labelledby="what-title" className="section">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
         <div>
-          <SectionHeading id="what-title" label="Overview" title={whatIs.title} />
+          <SectionHeading id="what-title" label="الفكرة" title={whatIs.title} />
           <Reveal className="mt-8 space-y-5 text-lg leading-[1.95] text-text-muted">
             <p>{whatIs.body}</p>
             <p>{whatIs.problem}</p>
@@ -106,7 +106,7 @@ export function MenuFeatures({ service }: { service: Service }) {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           id="features-title"
-          label="Features"
+          label="المميزات"
           title="كل اللي منيو مطعمك محتاجه"
           description="من الـ QR على الترابيزة لحد آخر خطوة في الطلب."
         />
@@ -150,7 +150,7 @@ export function MenuBenefits({ service }: { service: Service }) {
   return (
     <section aria-labelledby="benefits-title" className="section">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading id="benefits-title" label="Benefits" title="إيه اللي هيتغير في مطعمك؟" />
+        <SectionHeading id="benefits-title" label="الفايدة" title="إيه اللي هيتغير في مطعمك؟" />
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {service.benefits.map((b, i) => {
             const Icon = benefitIcons[i] ?? Sparkles;
@@ -186,15 +186,14 @@ export function MenuCustomization() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           id="custom-title"
-          label="Customization"
+          label="على مقاسك"
           title="منيو بشخصية براندك."
           description="نفس الخدمة، بس كل مطعم ليه شكله: ألوانه، وخطوطه، والطريقة اللي بيعرض بيها أكله."
-          align="center"
         />
 
         {/* three directions, side by side (a swipeable row on phones) */}
         <Reveal>
-        <ul className="no-scrollbar -mx-5 mt-14 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-6 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
+        <ul className="no-scrollbar -mx-5 mt-12 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-6 md:mx-0 md:mt-20 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
           {menuThemes.map((t, i) => (
             <li key={t.id} className="w-[13.5rem] shrink-0 snap-center list-none sm:w-[15rem] md:w-auto">
               <figure className={i === 1 ? "md:-translate-y-8" : ""}>

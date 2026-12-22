@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/Button";
 import { ChromeSparkle } from "@/components/ui/ChromeSparkle";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 import { PhotoFill } from "@/components/ui/PhotoFill";
 import { categories, type Service } from "@/data/services";
 import { siteConfig } from "@/data/site-config";
@@ -18,23 +19,19 @@ export function ServiceHero({ service }: { service: Service }) {
       <div aria-hidden className="hud-frame" />
       <div className={`relative z-[2] mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 ${reel ? "lg:grid-cols-[1fr_1.05fr]" : "lg:grid-cols-[1.15fr_0.85fr]"}`}>
         <div>
-          <p className="flex items-center gap-3 text-sm text-text-muted">
-            <ChromeSparkle idSuffix="sh-label" className="twinkle h-4 w-4" />
-            {category.title}
-            <span aria-hidden className="label">/ {category.titleEn}</span>
-          </p>
-          <h1 id="service-title" className="mt-4 font-display text-[2.6rem] font-extrabold leading-[1.25] md:text-[4.2rem]">
+          <SectionLabel id="service">{category.title}</SectionLabel>
+          <h1 id="service-title" className="title-hero mt-4">
             <span className="chrome-text">{service.nameAr}</span>
-            <span className="mt-3 block font-body text-lg font-medium text-text-muted md:text-2xl">{service.descriptor}</span>
+            <span className="mt-2 block font-body text-lg font-medium text-text-muted md:text-xl">{service.descriptor}</span>
           </h1>
-          <p className="ice-text mt-5 text-2xl font-bold md:text-3xl">{service.tagline}</p>
-          <p className="mt-6 max-w-xl text-lg leading-[1.9] text-text-muted">{service.intro}</p>
+          <p className="ice-text mt-5 text-xl font-bold md:text-2xl">{service.tagline}</p>
+          <p className="lead mt-5 max-w-xl">{service.intro}</p>
 
           {service.notice && (
             <p className="chip mt-6 max-w-xl !items-start !rounded-xl !px-5 !py-4 text-[0.95rem] leading-[1.8]">{service.notice}</p>
           )}
 
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3">
             {appUrl ? (
               <>
                 <Button href={`${appUrl}/login`} size="lg" external>

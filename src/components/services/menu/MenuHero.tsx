@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, u
 import { QrCode, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { ChromeSparkle } from "@/components/ui/ChromeSparkle";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 import { egp, menuItems, type MenuItem } from "@/data/menu";
 import { BrowseScreen, PhoneFrame } from "./MenuPhone";
 
@@ -46,20 +47,14 @@ export function MenuHero() {
   };
 
   return (
-    <section aria-labelledby="service-title" className="grain relative isolate overflow-hidden pb-16 pt-32 md:pb-24 md:pt-40">
+    <section aria-labelledby="service-title" className="grain relative isolate overflow-hidden pb-20 pt-36 md:pb-28 md:pt-44">
       <div aria-hidden className="hud-frame" />
       <div className="relative z-[2] mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <p className="hero-fade flex flex-wrap items-center gap-3 text-sm text-text-muted">
-            <ChromeSparkle idSuffix="mh-label" className="twinkle h-4 w-4" />
-            <span className="label !text-ice max-[380px]:!tracking-[0.06em]">Hospitality / Digital experience</span>
-          </p>
-          <p className="hero-fade mt-5 flex flex-wrap items-center gap-x-3 gap-y-1" style={{ animationDelay: "0.05s" }}>
-            <span className="font-latin chrome-text text-xl">Menu</span>
-            <span className="h-px w-8 bg-chrome/40" aria-hidden />
-            <span className="text-text-muted">المنيو الرقمي والطلب من الترابيزة</span>
-          </p>
-          <h1 id="service-title" className="mt-4 font-display text-[2.5rem] font-extrabold leading-[1.3] md:text-[4rem]">
+          <SectionLabel id="menu" className="hero-fade">
+            المنيو الرقمي والطلب من الترابيزة
+          </SectionLabel>
+          <h1 id="service-title" className="title-hero mt-4">
             <span className="block overflow-hidden pb-1">
               <span className="hero-rise chrome-text block">منيو براندك..</span>
             </span>
@@ -69,10 +64,10 @@ export function MenuHero() {
               </span>
             </span>
           </h1>
-          <p className="hero-fade mt-6 max-w-xl text-lg leading-[1.95] text-text-muted" style={{ animationDelay: "0.3s" }}>
+          <p className="hero-fade lead mt-5 max-w-xl" style={{ animationDelay: "0.3s" }}>
             منيو مطعمك على موبايل الزبون، بشكلك وألوانك. يتفرج على الأكل، يختار الإضافات، ويطلب وهو قاعد مكانه.
           </p>
-          <div className="hero-fade mt-9 flex flex-wrap gap-3" style={{ animationDelay: "0.42s" }}>
+          <div className="hero-fade mt-8 flex flex-wrap gap-3" style={{ animationDelay: "0.42s" }}>
             <Button href="/contact?service=menu" size="lg">
               عايز منيو لبراندك
             </Button>

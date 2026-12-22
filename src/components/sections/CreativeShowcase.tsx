@@ -72,7 +72,7 @@ export function CreativeShowcase() {
           description="فيديوهات عملناها بنفسنا على منتجات تعرفها، عشان تشوف شغلنا قبل ما نتكلم."
         />
 
-        <div className="win mt-12 overflow-hidden md:mt-14">
+        <div className="win mt-12 overflow-hidden">
           <div className="win-bar" aria-hidden>
             <span className="label truncate">CREATIVE LAB / CONCEPT</span>
             <span className="win-dots">

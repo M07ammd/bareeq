@@ -6,7 +6,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { heroCopy } from "@/data/hero";
 import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/animations/Magnetic";
-import { ChromeSparkle } from "@/components/ui/ChromeSparkle";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 
 // the 3D mark loads after the page (three.js is not part of the first load)
 const ParticleB = dynamic(() => import("@/components/hero/ParticleB").then((m) => m.ParticleB), { ssr: false });
@@ -29,15 +29,14 @@ export function HeroSection() {
       <ParticleB reduced={reduced} />
 
       {/* phones: copy first, the B under the actions; portrait tablets: the B crowns the top, copy below; landscape: side by side */}
-      <div className="relative mx-auto grid min-h-[100svh] max-w-[1680px] items-center px-5 pb-12 pt-24 sm:px-8 md:px-12 md:pt-28 sm:portrait:items-end sm:portrait:pb-14 sm:portrait:pt-[44svh] max-sm:items-start max-sm:pt-28 max-sm:pb-[36svh]">
+      <div className="relative mx-auto grid min-h-[100svh] max-w-6xl items-center px-5 pb-12 pt-24 sm:px-8 md:pt-28 sm:portrait:items-end sm:portrait:pb-14 sm:portrait:pt-[44svh] max-sm:items-start max-sm:pt-28 max-sm:pb-[36svh]">
         {/* copy: the reading side (right in RTL) */}
         <motion.div style={{ opacity: fade, y: reduced ? 0 : textY }} className="relative z-[2] max-w-[46rem]">
-          <p className="hero-fade flex items-center gap-3 text-sm text-text-muted md:text-base">
-            <ChromeSparkle idSuffix="hero-label" className="twinkle h-4 w-4" />
+          <SectionLabel id="hero" className="hero-fade">
             {heroCopy.label}
-          </p>
+          </SectionLabel>
 
-          <h1 id="hero-title" className="mt-6 flex flex-col font-hero text-[clamp(2rem,3.6vw,3.8rem)] font-extrabold leading-[1.18] portrait:text-[clamp(2.3rem,7.2vw,4.5rem)] max-sm:portrait:text-[clamp(2.2rem,11.5vw,3.6rem)] max-sm:mt-4 portrait:[filter:drop-shadow(0_0_3px_rgb(7_9_15/0.9))_drop-shadow(0_2px_14px_rgb(7_9_15/0.9))]">
+          <h1 id="hero-title" className="title-hero mt-4 flex flex-col portrait:[filter:drop-shadow(0_0_3px_rgb(7_9_15/0.9))_drop-shadow(0_2px_14px_rgb(7_9_15/0.9))]">
             {heroCopy.headline.map((parts, i) => (
               <span key={parts[0]} className="-my-[0.3em] block overflow-hidden py-[0.3em]">
                 <span className="hero-rise block" style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
@@ -51,7 +50,7 @@ export function HeroSection() {
             ))}
           </h1>
 
-          <p className="hero-fade mt-6 max-w-[30rem] text-base leading-[1.95] text-text-muted md:text-lg" style={{ animationDelay: "0.6s" }}>
+          <p className="hero-fade lead mt-5 max-w-[30rem]" style={{ animationDelay: "0.6s" }}>
             {heroCopy.description}
           </p>
 

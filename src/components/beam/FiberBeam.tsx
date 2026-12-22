@@ -66,25 +66,17 @@ export function FiberBeam() {
     const phone = window.matchMedia("(max-width: 767px)").matches;
     // canvas pixels per CSS pixel
     let scale = 0.5;
-    let maxScroll = 1;
     const strands = phone ? 26 : 48;
 
-    // page length in screens; read here and on content changes, never per frame (it forces a layout)
-    const measure = () => {
-      maxScroll = Math.max(1, document.documentElement.scrollHeight / window.innerHeight - 1);
-    };
     const resize = () => {
       const w = Math.max(1, Math.round(window.innerWidth * scale));
       const h = Math.max(1, Math.round(window.innerHeight * scale));
       canvas.width = w;
       canvas.height = h;
-      measure();
       gl.viewport(0, 0, w, h);
     };
     resize();
     window.addEventListener("resize", resize);
-    const ro = new ResizeObserver(measure);
-    ro.observe(document.body);
 
     const onLost = (e: Event) => {
       e.preventDefault();
@@ -112,15 +104,14 @@ export function FiberBeam() {
       scroll = reduced ? target : approach(scroll, target, 6, dt);
       pointer.x = approach(pointer.x, pointer.tx, 2, dt);
       pointer.y = approach(pointer.y, pointer.ty, 2, dt);
-      // brightest in the opening screen, calmer behind reading content, lifting again at the very end
-      const nearEnd = Math.max(0, 1 - (maxScroll - scroll) / 1.2);
-      const intensity = Math.max(0.4, 1 - Math.min(1, scroll / 0.9) * 0.6) + nearEnd * 0.35;
+      // brightest in the opening screen, calmer behind reading content
+      const intensity = Math.max(0.4, 1 - Math.min(1, scroll / 0.9) * 0.6);
 
       gl.uniform1f(uTime, clock);
       gl.uniform2f(uRes, canvas.width, canvas.height);
       gl.uniform1f(uScroll, scroll);
       gl.uniform2f(uPointer, reduced ? 0 : pointer.x, reduced ? 0 : pointer.y);
-      gl.uniform1f(uIntensity, Math.min(1.15, intensity));
+      gl.uniform1f(uIntensity, intensity);
       gl.uniform1f(uStrands, strands);
       gl.uniform1f(uSoft, SOFT_PX / vh);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -164,7 +155,6 @@ export function FiberBeam() {
 
     return () => {
       cancelAnimationFrame(raf);
-      ro.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("scroll", still);

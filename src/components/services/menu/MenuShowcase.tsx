@@ -98,12 +98,12 @@ export function MenuShowcase() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           id="experience-title"
-          label="The experience"
+          label="التجربة"
           title="شوف المنيو من موبايل زبونك"
           description="من أول ما يفتح المنيو لحد ما يختار هيدفع إزاي. ده عرض للتوضيح، ومفيش طلب حقيقي بيتبعت."
         />
 
-        <div ref={ref} className="mt-14 grid min-w-0 items-center gap-8 sm:gap-12 lg:grid-cols-[1fr_0.9fr]">
+        <div ref={ref} className="mt-12 grid min-w-0 items-center gap-8 sm:gap-12 lg:grid-cols-[1fr_0.9fr]">
           <ol ref={listRef} className="no-scrollbar -mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-2.5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-1" aria-label="خطوات طلب الزبون">
             {steps.map((s, i) => {
               const on = i === step;

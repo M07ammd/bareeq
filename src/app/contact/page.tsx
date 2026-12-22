@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { buildMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/data/site-config";
 import { ContactForm } from "@/components/sections/ContactForm";
-import { ChromeSparkle } from "@/components/ui/ChromeSparkle";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SocialRow, WhatsAppIcon, whatsappHref } from "@/components/ui/SocialIcons";
 
 export const metadata = buildMetadata({
@@ -20,14 +20,11 @@ export default function ContactPage() {
       <div aria-hidden className="hud-frame" />
       <div className="relative mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
-          <p aria-hidden className="label mb-5 flex items-center gap-3">
-            <ChromeSparkle idSuffix="contact-a" className="twinkle h-4 w-4" />
-            Contact
-          </p>
-          <h1 id="contact-title" className="font-display text-[2.6rem] font-extrabold leading-[1.25] md:text-[4.2rem]">
+          <SectionLabel id="contact">كلّمنا</SectionLabel>
+          <h1 id="contact-title" className="title-hero mt-4">
             <span className="chrome-text">يلا نبدأ.</span>
           </h1>
-          <p className="mt-5 max-w-md text-lg leading-[1.9] text-text-muted">
+          <p className="lead mt-5 max-w-md">
             قولنا شغلك إيه ومحتاج إيه، وهنرد عليك بنفسنا.
           </p>
 

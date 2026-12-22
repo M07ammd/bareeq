@@ -10,7 +10,7 @@ export function ServiceWhatIs({ service }: { service: Service }) {
   return (
     <section aria-labelledby="what-title" className="section">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
-        <SectionHeading id="what-title" label="Overview" title={whatIs.title} />
+        <SectionHeading id="what-title" label="الفكرة" title={whatIs.title} />
         <Reveal className="space-y-6 text-lg leading-[1.9] text-text-muted">
           <p>{whatIs.body}</p>
           <div className="win">
@@ -35,7 +35,7 @@ export function ServiceFeatures({ service }: { service: Service }) {
   return (
     <section aria-labelledby="features-title" className="section">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading id="features-title" label="Features" title="هتاخد إيه" />
+        <SectionHeading id="features-title" label="المميزات" title="هتاخد إيه" />
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {service.features.map((f, i) => (
             <Reveal as="li" key={f.title} delay={(i % 3) * 0.08} className="list-none">
@@ -57,7 +57,7 @@ export function ServiceSteps({ service }: { service: Service }) {
   return (
     <section aria-labelledby="steps-title" className="section">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading id="steps-title" label="How it works" title="بتشتغل إزاي؟" />
+        <SectionHeading id="steps-title" label="الخطوات" title="بتشتغل إزاي؟" />
         <ol className="relative mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {service.steps.map((s, i) => (
             <Reveal as="li" key={s.title} delay={i * 0.1} className="relative list-none">
@@ -80,7 +80,7 @@ export function ServiceBenefits({ service }: { service: Service }) {
   return (
     <section aria-labelledby="benefits-title" className="section">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading id="benefits-title" label="Benefits" title="هتفرق معاك في إيه؟" />
+        <SectionHeading id="benefits-title" label="الفايدة" title="هتفرق معاك في إيه؟" />
         <ul className="mt-12 grid gap-5 md:grid-cols-3">
           {service.benefits.map((b, i) => (
             <Reveal as="li" key={b.title} delay={i * 0.1} className="list-none">
@@ -104,8 +104,8 @@ export function ServiceBenefits({ service }: { service: Service }) {
 export function ServiceFAQ({ service }: { service: Service }) {
   return (
     <section aria-labelledby="faq-title" className="section">
-      <div className="mx-auto max-w-3xl px-5 sm:px-8">
-        <SectionHeading id="faq-title" label="FAQ" title="أسئلة بتتسأل كتير" align="center" />
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <SectionHeading id="faq-title" label="أسئلة" title="أسئلة بتتسأل كتير" />
         <div className="mt-12">
           <Accordion items={service.faqs} />
         </div>
