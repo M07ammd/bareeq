@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import dynamic from "next/dynamic";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { heroCopy } from "@/data/hero";
@@ -29,7 +29,7 @@ export function HeroSection() {
       <ParticleB reduced={reduced} />
 
       {/* phones: copy first, the B under the actions; portrait tablets: the B crowns the top, copy below; landscape: side by side */}
-      <div className="relative mx-auto grid min-h-[100svh] max-w-[1400px] items-center px-5 pb-12 pt-24 sm:px-8 md:px-12 md:pt-28 sm:portrait:items-end sm:portrait:pb-14 sm:portrait:pt-[44svh] max-sm:items-start max-sm:pt-28 max-sm:pb-[36svh]">
+      <div className="relative mx-auto grid min-h-[100svh] max-w-[1680px] items-center px-5 pb-12 pt-24 sm:px-8 md:px-12 md:pt-28 sm:portrait:items-end sm:portrait:pb-14 sm:portrait:pt-[44svh] max-sm:items-start max-sm:pt-28 max-sm:pb-[36svh]">
         {/* copy: the reading side (right in RTL) */}
         <motion.div style={{ opacity: fade, y: reduced ? 0 : textY }} className="relative z-[2] max-w-[46rem]">
           <p className="hero-fade flex items-center gap-3 text-sm text-text-muted md:text-base">
@@ -37,12 +37,15 @@ export function HeroSection() {
             {heroCopy.label}
           </p>
 
-          <h1 id="hero-title" className="mt-6 flex flex-col font-hero text-[clamp(2.2rem,4.1vw,4.5rem)] font-extrabold leading-[1.18] portrait:text-[clamp(2.3rem,7.2vw,4.5rem)] max-sm:portrait:text-[clamp(2.2rem,11.5vw,3.6rem)] max-sm:mt-4 portrait:[filter:drop-shadow(0_0_3px_rgb(7_9_15/0.9))_drop-shadow(0_2px_14px_rgb(7_9_15/0.9))]">
+          <h1 id="hero-title" className="mt-6 flex flex-col font-hero text-[clamp(2rem,3.6vw,3.8rem)] font-extrabold leading-[1.18] portrait:text-[clamp(2.3rem,7.2vw,4.5rem)] max-sm:portrait:text-[clamp(2.2rem,11.5vw,3.6rem)] max-sm:mt-4 portrait:[filter:drop-shadow(0_0_3px_rgb(7_9_15/0.9))_drop-shadow(0_2px_14px_rgb(7_9_15/0.9))]">
             {heroCopy.headline.map((parts, i) => (
               <span key={parts[0]} className="-my-[0.3em] block overflow-hidden py-[0.3em]">
                 <span className="hero-rise block" style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
-                  <span className="chrome-text inline-block max-sm:block">{parts[0]}</span>{" "}
-                  <span className="chrome-text inline-block max-sm:block">{parts[1]}</span>
+                  {parts.map((part) => (
+                    <Fragment key={part}>
+                      <span className="chrome-text inline-block max-sm:block">{part}</span>{" "}
+                    </Fragment>
+                  ))}
                 </span>
               </span>
             ))}

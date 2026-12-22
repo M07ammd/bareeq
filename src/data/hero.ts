@@ -3,8 +3,8 @@
  */
 export const heroCopy = {
   label: "استوديو بريق للحلول التقنية",
-  /** two lines; on phones each line breaks into its two parts */
-  headline: [["مش بنواكب", "المستقبل،"], ["إحنا بنصمّم", "اللي جاي."]],
+  /** two lines; on phones a line breaks between its parts */
+  headline: [["مش بنواكب", "المستقبل،"], ["إحنا بنصمّمه."]],
   description:
     "بريق وكالة بتعمل سيستمات للكافيهات والمطاعم، وفيديو وموشن للبراندات، وأتمتة بالذكاء الاصطناعي.",
   /** the faint Latin line under the buttons */
