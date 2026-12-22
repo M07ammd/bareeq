@@ -17,7 +17,7 @@ type Tile = {
   Stage: ComponentType<StageProps>;
   /** subtle per-service light, all from the same blue/chrome family */
   accent: string;
-  /** grid placement: 1 col on phones, 2 from 560px, 3 on desktop (two zig-zag rows, then a row of three) */
+  /** grid placement: 1 col on phones, 2 from 560px, 3 on desktop (two zig-zag rows, a row of three, then Flow full width) */
   span: string;
 };
 
@@ -29,15 +29,15 @@ const tiles: Tile[] = [
   { slug: "cashier", group: "Hospitality", Stage: CashierStage, accent: "54 223 255", span: "min-[560px]:col-span-2" },
   { slug: "ai-video-ads", group: "Creative", Stage: FilmStage, accent: "200 205 212", span: "" },
   { slug: "ai-motion-graphics", group: "Creative", Stage: MotionStage, accent: "123 140 255", span: "" },
-  { slug: "ai-automation", group: "Automation", Stage: FlowStage, accent: "54 223 255", span: "min-[560px]:col-span-2 lg:col-span-1" },
-  { slug: "shopify-store", group: "E-commerce", Stage: StoreStage, accent: "70 170 255", span: "min-[560px]:col-span-2 lg:col-span-3" },
+  { slug: "shopify-store", group: "E-commerce", Stage: StoreStage, accent: "70 170 255", span: "min-[560px]:col-span-2 lg:col-span-1" },
+  { slug: "ai-automation", group: "Automation", Stage: FlowStage, accent: "54 223 255", span: "min-[560px]:col-span-2 lg:col-span-3" },
 ];
 
 const groups = [
   { name: "Hospitality", count: 4 },
   { name: "Creative", count: 2 },
-  { name: "Automation", count: 1 },
   { name: "E-commerce", count: 1 },
+  { name: "Automation", count: 1 },
 ];
 
 const TICK_MS = 750;
@@ -101,7 +101,7 @@ export function ServicesUniverse() {
             </h2>
             <Reveal delay={0.25} y={16}>
               <p className="mt-5 max-w-2xl text-lg leading-[1.9] text-text-muted md:text-xl">
-                أدوات للكافيهات والمطاعم، وفيديو وموشن، وأتمتة، ومتاجر أونلاين. دوس على أي خدمة وشوف بتشتغل إزاي.
+                أدوات للكافيهات والمطاعم، وفيديو وموشن، ومتاجر أونلاين، وأتمتة. دوس على أي خدمة وشوف بتشتغل إزاي.
               </p>
             </Reveal>
           </div>
