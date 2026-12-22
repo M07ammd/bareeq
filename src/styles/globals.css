@@ -7,6 +7,9 @@
    ===================================================================================================== */
 
 @theme {
+  /* the shared content width (max-w-6xl): a share of the window, so zooming out or a wide monitor
+     doesn't leave the content stranded between two big empty margins */
+  --container-6xl: max(72rem, min(82vw, 98rem));
   --color-void: #07090f;
   --color-midnight: #0b1220;
   --color-deep: #111c33;
@@ -64,6 +67,9 @@ html {
 }
 @media (min-width: 2400px) {
   html { font-size: 137.5%; }
+}
+@media (min-width: 3200px) {
+  html { font-size: 187.5%; }
 }
 
 body {
