@@ -53,7 +53,7 @@ export function ServiceReel({ service }: { service: Service }) {
         <div>
           <SectionHeading id="reel-title" label="The reel" title={reel.title} description={reel.body} />
           <Reveal delay={0.3}>
-            <p className="mt-6 text-sm text-text-faint">الفيديو مش بيشتغل لوحده، دوس تشغيل وقت ما تحب تتفرج.</p>
+            <p className="mt-6 text-sm text-text-faint">دوس تشغيل وقت ما تحب تتفرج.</p>
           </Reveal>
         </div>
 

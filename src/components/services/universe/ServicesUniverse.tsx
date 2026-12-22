@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type ComponentType } from "react";
+import { memo, useEffect, useRef, useState, type ComponentType } from "react";
 import { useInView, useReducedMotion } from "motion/react";
 import { ArrowUpLeft } from "lucide-react";
 import { getService, type Service } from "@/data/services";
@@ -49,14 +49,7 @@ export function ServicesUniverse() {
   const reduced = useReducedMotion();
   const gridRef = useRef<HTMLUListElement>(null);
   const inView = useInView(gridRef, { margin: "0px 0px -10% 0px" });
-  const [t, setT] = useState(0);
   const playing = inView && !reduced;
-
-  useEffect(() => {
-    if (!playing) return;
-    const id = setInterval(() => setT((v) => v + 1), TICK_MS);
-    return () => clearInterval(id);
-  }, [playing]);
 
   // light follows the pointer inside the tile under it (mouse only)
   const onPointerMove = (e: React.PointerEvent<HTMLUListElement>) => {
@@ -93,8 +86,6 @@ export function ServicesUniverse() {
     c.ul.scrollBy({ left: r.left + r.width / 2 - c.mid, behavior: reduced ? "auto" : "smooth" });
   };
 
-  const frame = reduced ? STILL_FRAME : t;
-
   return (
     <div className="section overflow-x-clip">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
@@ -110,7 +101,7 @@ export function ServicesUniverse() {
             </h2>
             <Reveal delay={0.25} y={16}>
               <p className="mt-5 max-w-2xl text-lg leading-[1.9] text-text-muted md:text-xl">
-                للكافيهات والمطاعم الأول، وبعدين الفيديو والموشن والأتمتة. دوس على أي خدمة وشوف بتشتغل إزاي.
+                أدوات للكافيهات والمطاعم، وفيديو وموشن، وأتمتة، ومتاجر أونلاين. دوس على أي خدمة وشوف بتشتغل إزاي.
               </p>
             </Reveal>
           </div>
@@ -143,7 +134,7 @@ export function ServicesUniverse() {
               if (!service) return null;
               return (
                 <li key={tile.slug} className={`w-[82%] max-w-[21rem] shrink-0 snap-center list-none min-[560px]:w-auto min-[560px]:max-w-none ${tile.span}`}>
-                  <ServiceTile service={service} tile={tile} index={i} total={tiles.length} t={frame} />
+                  <ServiceTile service={service} tile={tile} index={i} total={tiles.length} />
                 </li>
               );
             })}
@@ -166,7 +157,7 @@ export function ServicesUniverse() {
         <p aria-hidden className="label mt-3 text-center !text-[0.55rem] min-[560px]:hidden">← Swipe →</p>
 
         <Reveal className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-8">
-          <p className="text-text-muted">مش عارف تبدأ منين؟ احكيلنا عن شغلك ونقولك إيه اللي هيفرق معاك.</p>
+          <p className="text-text-muted">مش عارف تبدأ منين؟ احكيلنا عن شغلك، ونقولك إيه اللي هيفرق معاك.</p>
           <Button href="/contact" variant="glass">
             كلّمنا
           </Button>
@@ -176,8 +167,26 @@ export function ServicesUniverse() {
   );
 }
 
-function ServiceTile({ service, tile, index, total, t }: { service: Service; tile: Tile; index: number; total: number; t: number }) {
-  const { Stage } = tile;
+/** One service's live visual. It keeps its own clock, so a tick redraws this stage only, and only while it is on screen. */
+function LiveStage({ Stage }: { Stage: ComponentType<StageProps> }) {
+  const reduced = useReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref);
+  const [t, setT] = useState(0);
+  useEffect(() => {
+    if (!inView || reduced) return;
+    const id = setInterval(() => setT((v) => v + 1), TICK_MS);
+    return () => clearInterval(id);
+  }, [inView, reduced]);
+  return (
+    <span ref={ref} aria-hidden className="un-stage @container">
+      <Stage t={reduced ? STILL_FRAME : t} />
+      <span className="un-sheen" />
+    </span>
+  );
+}
+
+const ServiceTile = memo(function ServiceTile({ service, tile, index, total }: { service: Service; tile: Tile; index: number; total: number }) {
   const num = String(index + 1).padStart(2, "0");
   return (
     <Link
@@ -186,10 +195,7 @@ function ServiceTile({ service, tile, index, total, t }: { service: Service; til
       className="un-tile group"
       style={{ "--accent": tile.accent } as React.CSSProperties}
     >
-      <span aria-hidden className="un-stage @container">
-        <Stage t={t} />
-        <span className="un-sheen" />
-      </span>
+      <LiveStage Stage={tile.Stage} />
 
       <span className="flex min-w-0 flex-1 flex-col px-2 pb-2 pt-4 min-[560px]:pt-5 sm:px-3">
         <span aria-hidden className="flex items-center justify-between gap-3" dir="ltr">
@@ -208,4 +214,4 @@ function ServiceTile({ service, tile, index, total, t }: { service: Service; til
       </span>
     </Link>
   );
-}
+});

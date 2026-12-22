@@ -1,22 +1,10 @@
-import { Alexandria, IBM_Plex_Sans_Arabic, Kufam, Michroma, Outfit } from "next/font/google";
-
-export const alexandria = Alexandria({
-  subsets: ["arabic", "latin"],
-  variable: "--font-alexandria",
-  display: "swap",
-});
+import { IBM_Plex_Sans_Arabic, Kufam, Michroma } from "next/font/google";
 
 export const plex = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
   variable: "--font-plex",
   display: "swap",
-  weight: ["300", "400", "500", "600"],
-});
-
-export const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-outfit",
-  display: "swap",
+  weight: ["400", "500", "600"],
 });
 
 /** hero display face (DESIGN.md): architectural Kufi forms that echo the logo's blade strokes */

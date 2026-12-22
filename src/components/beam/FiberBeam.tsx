@@ -15,10 +15,16 @@ function compile(gl: WebGLRenderingContext, type: number, src: string) {
   return sh;
 }
 
+/** 30 frames a second (a little under, so 60/120/144 Hz screens land on it) */
+const FRAME_MS = 1000 / 30 - 3;
+/** softness of the light, in CSS pixels */
+const SOFT_PX = 4.2;
+
 /**
  * The site-wide background: a fixed full-screen canvas running the fiber-beam shader behind every page.
- * Plain WebGL (no three.js). Renders below native resolution (the beam is soft light), steps resolution down
- * if frames run slow, pauses when the tab is hidden, and freezes into a still frame with reduced motion.
+ * Plain WebGL (no three.js). The beam is soft, slow light, so it renders at half resolution and 30 frames a
+ * second whatever the screen, steps resolution down if frames still run slow, pauses when the tab is hidden, and
+ * freezes into a still frame with reduced motion.
  * Without WebGL the page keeps a static CSS version of the beam.
  */
 export function FiberBeam() {
@@ -29,7 +35,7 @@ export function FiberBeam() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "high-performance" });
+    const gl = canvas.getContext("webgl", { alpha: false, antialias: false, powerPreference: "low-power" });
     if (!gl) {
       setFailed(true);
       return;
@@ -55,23 +61,30 @@ export function FiberBeam() {
     gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
     const u = (n: string) => gl.getUniformLocation(program, n);
     const uTime = u("uTime"), uRes = u("uRes"), uScroll = u("uScroll"), uPointer = u("uPointer");
-    const uIntensity = u("uIntensity"), uStrands = u("uStrands");
+    const uIntensity = u("uIntensity"), uStrands = u("uStrands"), uSoft = u("uSoft");
 
     const phone = window.matchMedia("(max-width: 767px)").matches;
-    const lowPower = phone || (navigator.hardwareConcurrency ?? 8) <= 4;
-    // the beam is light, not detail: render below native resolution
-    let scale = Math.min(window.devicePixelRatio || 1, 1.5) * (lowPower ? 0.6 : 0.8);
+    // canvas pixels per CSS pixel
+    let scale = 0.5;
+    let maxScroll = 1;
     const strands = phone ? 26 : 48;
 
+    // page length in screens; read here and on content changes, never per frame (it forces a layout)
+    const measure = () => {
+      maxScroll = Math.max(1, document.documentElement.scrollHeight / window.innerHeight - 1);
+    };
     const resize = () => {
       const w = Math.max(1, Math.round(window.innerWidth * scale));
       const h = Math.max(1, Math.round(window.innerHeight * scale));
       canvas.width = w;
       canvas.height = h;
+      measure();
       gl.viewport(0, 0, w, h);
     };
     resize();
     window.addEventListener("resize", resize);
+    const ro = new ResizeObserver(measure);
+    ro.observe(document.body);
 
     const onLost = (e: Event) => {
       e.preventDefault();
@@ -100,7 +113,6 @@ export function FiberBeam() {
       pointer.x = approach(pointer.x, pointer.tx, 2, dt);
       pointer.y = approach(pointer.y, pointer.ty, 2, dt);
       // brightest in the opening screen, calmer behind reading content, lifting again at the very end
-      const maxScroll = Math.max(1, (document.documentElement.scrollHeight - vh) / vh);
       const nearEnd = Math.max(0, 1 - (maxScroll - scroll) / 1.2);
       const intensity = Math.max(0.4, 1 - Math.min(1, scroll / 0.9) * 0.6) + nearEnd * 0.35;
 
@@ -110,22 +122,25 @@ export function FiberBeam() {
       gl.uniform2f(uPointer, reduced ? 0 : pointer.x, reduced ? 0 : pointer.y);
       gl.uniform1f(uIntensity, Math.min(1.15, intensity));
       gl.uniform1f(uStrands, strands);
+      gl.uniform1f(uSoft, SOFT_PX / vh);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
     const frame = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
+      raf = requestAnimationFrame(frame);
+      if (now - last < FRAME_MS) return;
+      const elapsed = (now - last) / 1000;
+      const dt = Math.min(0.05, elapsed);
       last = now;
       clock += dt;
       draw(dt);
       // step resolution down on sustained slow frames
-      slow = dt > 0.028 ? slow + 1 : Math.max(0, slow - 1);
-      if (slow > 45 && scale > 0.4) {
-        scale = Math.max(0.4, scale - 0.15);
+      slow = elapsed > 0.05 ? slow + 1 : Math.max(0, slow - 1);
+      if (slow > 24 && scale > 0.25) {
+        scale = Math.max(0.25, scale - 0.125);
         slow = 0;
         resize();
       }
-      raf = requestAnimationFrame(frame);
     };
 
     // reduced motion: a still frame, redrawn only when the page scrolls or resizes
@@ -149,6 +164,7 @@ export function FiberBeam() {
 
     return () => {
       cancelAnimationFrame(raf);
+      ro.disconnect();
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("scroll", still);

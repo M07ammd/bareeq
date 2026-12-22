@@ -57,7 +57,7 @@ export function ServiceSteps({ service }: { service: Service }) {
   return (
     <section aria-labelledby="steps-title" className="section">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading id="steps-title" label="How it works" title="بتمشي إزاي؟" />
+        <SectionHeading id="steps-title" label="How it works" title="بتشتغل إزاي؟" />
         <ol className="relative mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {service.steps.map((s, i) => (
             <Reveal as="li" key={s.title} delay={i * 0.1} className="relative list-none">
@@ -93,7 +93,7 @@ export function ServiceBenefits({ service }: { service: Service }) {
           ))}
         </ul>
         <p className="mt-8 text-sm text-text-faint">
-          النتيجة بتختلف من مكان للتاني، وإحنا مش بنوعد بأرقام مش متأكدين منها.
+          النتيجة بتختلف من مكان للتاني، وإحنا ما بنوعدش بأرقام مش متأكدين منها.
         </p>
       </div>
     </section>

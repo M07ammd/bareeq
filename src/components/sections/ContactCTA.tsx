@@ -9,7 +9,7 @@ type Props = { href?: string; title?: string; body?: string; label?: string; ext
 export function ContactCTA({
   href = "/contact",
   title = "عندك فكرة أو مشكلة في الشغل؟",
-  body = "احكيلنا عنها، وهنقولك بصراحة نقدر نساعد إزاي.",
+  body = "احكيلنا، وهنقولك بصراحة نقدر نساعدك إزاي.",
   label = "كلّمنا",
   external = false,
   eyebrow = "Start a project",

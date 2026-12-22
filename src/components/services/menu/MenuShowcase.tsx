@@ -10,10 +10,10 @@ import { BrowseScreen, CartScreen, PaymentScreen, PhoneFrame, ProductScreen } fr
 type Step = { title: string; body: string; icon: LucideIcon };
 
 const steps: Step[] = [
-  { title: "يتصفح الأقسام", body: "برجر، بيتزا، حلو، مشروبات: كل قسم بلمسة.", icon: LayoutGrid },
+  { title: "يتنقّل بين الأقسام", body: "برجر، بيتزا، حلو، مشروبات: كل قسم بلمسة.", icon: LayoutGrid },
   { title: "يشوف الأصناف", body: "صورة ووصف وسعر لكل أكلة قبل ما يختار.", icon: MousePointerClick },
   { title: "يختار المقاس والإضافات", body: "سينجل ولا دبل، شيدر زيادة، بطاطس جانبية.", icon: ListChecks },
-  { title: "يضيف للسلة", body: "الصنف يتضاف والسلة تتحدث قدامه على طول.", icon: ShoppingBag },
+  { title: "يضيف للسلة", body: "الصنف يتضاف والإجمالي يتغيّر قدامه على طول.", icon: ShoppingBag },
   { title: "يراجع طلبه", body: "الأصناف والكميات والملاحظات والإجمالي في شاشة واحدة.", icon: ReceiptText },
   { title: "يختار طريقة الدفع", body: "عند الكاشير أو إلكتروني، حسب اللي متاح في مطعمك.", icon: CreditCard },
 ];
@@ -99,12 +99,12 @@ export function MenuShowcase() {
         <SectionHeading
           id="experience-title"
           label="The experience"
-          title="شوف التجربة من موبايل عميلك"
-          description="رحلة العميل من أول ما يفتح المنيو لحد ما يختار طريقة الدفع. ده عرض توضيحي للتجربة، مفيش طلب حقيقي بيتبعت."
+          title="شوف المنيو من موبايل زبونك"
+          description="من أول ما يفتح المنيو لحد ما يختار هيدفع إزاي. ده عرض للتوضيح، ومفيش طلب حقيقي بيتبعت."
         />
 
         <div ref={ref} className="mt-14 grid min-w-0 items-center gap-8 sm:gap-12 lg:grid-cols-[1fr_0.9fr]">
-          <ol ref={listRef} className="no-scrollbar -mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-2.5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-1" aria-label="خطوات تجربة العميل">
+          <ol ref={listRef} className="no-scrollbar -mx-5 flex snap-x gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-2.5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-1" aria-label="خطوات طلب الزبون">
             {steps.map((s, i) => {
               const on = i === step;
               const Icon = s.icon;

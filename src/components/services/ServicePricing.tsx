@@ -30,7 +30,7 @@ export function ServicePricing({ service }: { service: Service }) {
           align="center"
           label="Plans"
           title="الباقات"
-          description="اختار الباقة اللي تناسبك، ولو مفيش واحدة مظبوطة عليك، كلّمنا ونعملك باقة على مقاسك."
+          description="اختار اللي يناسبك، ولو مفيش باقة مظبوطة عليك كلّمنا ونعملك واحدة على مقاسك."
         />
 
         <div
@@ -112,7 +112,7 @@ export function ServicePricing({ service }: { service: Service }) {
 
         {!siteConfig.paymentProvider && (
           <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-text-faint">
-            لما تختار باقة، هيفتحلك فورم التواصل ونأكد معاك التفاصيل قبل أي دفع.
+            لما تختار باقة هيفتحلك فورم التواصل، ونأكد معاك التفاصيل قبل أي دفع.
           </p>
         )}
       </div>

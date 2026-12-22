@@ -6,7 +6,7 @@ export const heroCopy = {
   /** desktop shows two lines; phones break the second line once more */
   headline: ["بنسهّل شغلك،", "وبنخلّي براندك", "يتشاف."],
   description:
-    "كاشير ومنيو ونداء وولاء للكافيهات والمطاعم، وفيديو وموشن لبراندك، وأتمتة تريّح فريقك. كله من مكان واحد، ومعاك فريق بيرد عليك.",
+    "كاشير ومنيو ونداء وكارت ولاء للكافيهات والمطاعم، وفيديو وموشن لبراندك، وأتمتة تريّح فريقك. كله من مكان واحد، ومع ناس بترد عليك.",
   primary: { label: "شوف خدماتنا", href: "#services" },
   secondary: { label: "كلّمنا", href: "/contact" },
 } as const;

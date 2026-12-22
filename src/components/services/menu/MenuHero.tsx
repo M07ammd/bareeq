@@ -57,7 +57,7 @@ export function MenuHero() {
           <p className="hero-fade mt-5 flex flex-wrap items-center gap-x-3 gap-y-1" style={{ animationDelay: "0.05s" }}>
             <span className="font-latin chrome-text text-xl">Menu</span>
             <span className="h-px w-8 bg-chrome/40" aria-hidden />
-            <span className="text-text-muted">المنيو الرقمي والطلب الذكي</span>
+            <span className="text-text-muted">المنيو الرقمي والطلب من الترابيزة</span>
           </p>
           <h1 id="service-title" className="mt-4 font-display text-[2.5rem] font-extrabold leading-[1.3] md:text-[4rem]">
             <span className="block overflow-hidden pb-1">
@@ -65,23 +65,23 @@ export function MenuHero() {
             </span>
             <span className="block overflow-hidden pb-2">
               <span className="hero-rise ice-text block" style={{ animationDelay: "0.12s" }}>
-                وتجربة طلب أسهل.
+                والطلب أسهل.
               </span>
             </span>
           </h1>
           <p className="hero-fade mt-6 max-w-xl text-lg leading-[1.95] text-text-muted" style={{ animationDelay: "0.3s" }}>
-            حوّل منيو مطعمك لتجربة رقمية تليق بهويته. خلّي عميلك يتصفح الأكلات، يختار إضافاته، ويطلب من مكانه بكل سهولة.
+            منيو مطعمك على موبايل الزبون، بشكلك وألوانك. يتفرج على الأكل، يختار الإضافات، ويطلب وهو قاعد مكانه.
           </p>
           <div className="hero-fade mt-9 flex flex-wrap gap-3" style={{ animationDelay: "0.42s" }}>
             <Button href="/contact?service=menu" size="lg">
-              اطلب منيو لبراندك
+              عايز منيو لبراندك
             </Button>
             <Button href="#experience" size="lg" variant="glass">
-              اكتشف التجربة
+              شوف بيشتغل إزاي
             </Button>
           </div>
           <p className="hero-fade mt-6 text-sm text-text-faint" style={{ animationDelay: "0.5s" }}>
-            جرّب: غيّر القسم وزوّد أصناف للسلة من الموبايل.
+            جرّبه بنفسك: غيّر القسم وضيف أصناف للسلة.
           </p>
         </div>
 

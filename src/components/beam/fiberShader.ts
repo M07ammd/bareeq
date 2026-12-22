@@ -11,6 +11,8 @@
  *   uPointer    -1..1, the beam leans gently toward the cursor
  *   uIntensity  overall brightness: full in the hero, calmer behind reading content
  *   uStrands    how many strands to draw (fewer on phones)
+ *   uSoft       softness of the light, in screen heights: widens every fine line inside the shader, which looks
+ *               like a blur over the canvas but costs nothing and lets the canvas be small
  */
 
 export const FIBER_VERTEX = /* glsl */ `
@@ -31,6 +33,7 @@ uniform float uScroll;
 uniform vec2 uPointer;
 uniform float uIntensity;
 uniform float uStrands;
+uniform float uSoft;
 
 const vec3 VOID = vec3(0.027, 0.035, 0.059);      // #07090F
 const vec3 NAVY = vec3(0.043, 0.071, 0.125);      // #0B1220
@@ -78,6 +81,7 @@ void main() {
 
   // the strands: only evaluated near the ribbon
   if (ad < w * 2.2) {
+    float edge = 1.0 - smoothstep(w * 1.4, w * 2.2, ad); // no visible border where the strands stop
     for (int i = 0; i < 56; i++) {
       float fi = float(i);
       if (fi >= uStrands) break;
@@ -86,12 +90,13 @@ void main() {
       float off = w * (0.95 * sin(r1 * 6.2831 + y * (2.0 + r2 * 5.0) + uTime * (0.08 + r3 * 0.18)) + 0.25 * (r2 - 0.5));
       float d = abs(dx - off);
       float thick = 0.0011 + 0.0022 * r3;
-      float core = exp(-(d * d) / (thick * thick));
+      float t2 = thick * thick + uSoft * uSoft;
+      float core = exp(-(d * d) / t2) * thick / sqrt(t2);
       float halo = exp(-d / (thick * 8.0)) * 0.09;
       // strands fade in and out along their length, like the fibres in the reference
       float along = 0.45 + 0.55 * smoothstep(0.15, 0.95, sin(y * (1.3 + r1 * 3.0) + r2 * 6.2831) * 0.5 + 0.5);
       vec3 tint = r3 > 0.9 ? CYAN : mix(ICE, PLATINUM, r1 * 0.7);
-      light += tint * (core + halo) * along * (0.35 + 0.55 * r2);
+      light += tint * (core + halo) * along * edge * (0.35 + 0.55 * r2);
     }
   }
 
@@ -104,7 +109,8 @@ void main() {
   float rnd = hash2(cell);
   vec2 f = fract(g) - 0.5 - (vec2(hash2(cell + 3.1), hash2(cell + 5.7)) - 0.5) * 0.6;
   float tw = 0.5 + 0.5 * sin(uTime * 2.3 + rnd * 40.0);
-  float spark = step(0.9, rnd) * exp(-dot(f, f) * 140.0) * tw * exp(-ad / (w * 1.4));
+  float s2 = 1.0 / 140.0 + uSoft * uSoft * 676.0;
+  float spark = step(0.9, rnd) * exp(-dot(f, f) / s2) / (140.0 * s2) * tw * exp(-ad / (w * 1.4));
   light += ICE * spark * 1.4;
 
   col += light * uIntensity;

@@ -28,9 +28,9 @@ export function MenuServicePage({ service }: { service: Service }) {
       <ServiceFAQ service={service} />
       <ContactCTA
         href={`/contact?service=${service.slug}`}
-        title="جاهز تقدّم لعملائك تجربة مختلفة؟"
-        body="خلّي منيو مطعمك جزء من هويته، وابدأ تجربة رقمية أذكى مع BAREEQ."
-        label="ابدأ مشروعك"
+        title="جاهز تغيّر المنيو الورق؟"
+        body="احكيلنا عن مطعمك، ونوريك المنيو هيبقى شكله إيه."
+        label="كلّمنا"
       />
     </>
   );
