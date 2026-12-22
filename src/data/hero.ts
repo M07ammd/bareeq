@@ -3,10 +3,10 @@
  */
 export const heroCopy = {
   label: "بريق، استوديو أدوات ومحتوى",
-  /** desktop shows two lines; phones break the second line once more */
-  headline: ["بنسهّل شغلك،", "وبنخلّي براندك", "يتشاف."],
+  /** one entry per line, kept short so both lines stay whole on phones */
+  headline: ["شغلك يمشي،", "وبراندك يلمع."],
   description:
-    "كاشير ومنيو ونداء وكارت ولاء للكافيهات والمطاعم، وفيديو وموشن لبراندك، وأتمتة تريّح فريقك. كله من مكان واحد، ومع ناس بترد عليك.",
+    "كاشير ومنيو وولاء للكافيهات والمطاعم، وفيديو وموشن للبراندات. كله من مكان واحد.",
   primary: { label: "شوف خدماتنا", href: "#services" },
   secondary: { label: "كلّمنا", href: "/contact" },
 } as const;

@@ -22,7 +22,6 @@ export function HeroSection() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const fade = useTransform(scrollYProgress, [0, 0.55], [1, 0]);
   const textY = useTransform(scrollYProgress, [0, 1], [0, -90]);
-  const [l1, l2, l3] = heroCopy.headline;
 
   return (
     <section ref={ref} aria-labelledby="hero-title" className="grain relative isolate min-h-[100svh] overflow-hidden">
@@ -38,8 +37,8 @@ export function HeroSection() {
             {heroCopy.label}
           </p>
 
-          <h1 id="hero-title" className="mt-6 flex flex-col font-hero text-[clamp(2.4rem,4.8vw,5.2rem)] font-extrabold leading-[1.18] portrait:text-[clamp(2.3rem,8.4vw,4.8rem)] max-sm:mt-4">
-            {[l1, l2, l3].map((line, i) => (
+          <h1 id="hero-title" className="mt-6 flex flex-col font-hero text-[clamp(2.6rem,5.9vw,6.4rem)] font-extrabold leading-[1.18] portrait:text-[clamp(2.3rem,11vw,5.6rem)] max-sm:mt-4 portrait:[filter:drop-shadow(0_0_3px_rgb(7_9_15/0.9))_drop-shadow(0_2px_14px_rgb(7_9_15/0.9))]">
+            {heroCopy.headline.map((line, i) => (
               <span key={line} className="-my-[0.3em] block overflow-hidden py-[0.3em]">
                 <span className="hero-rise chrome-text block" style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
                   {line}
