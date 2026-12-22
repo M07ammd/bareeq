@@ -37,11 +37,12 @@ export function HeroSection() {
             {heroCopy.label}
           </p>
 
-          <h1 id="hero-title" className="mt-6 flex flex-col font-hero text-[clamp(2.6rem,5.9vw,6.4rem)] font-extrabold leading-[1.18] portrait:text-[clamp(2.3rem,11vw,5.6rem)] max-sm:mt-4 portrait:[filter:drop-shadow(0_0_3px_rgb(7_9_15/0.9))_drop-shadow(0_2px_14px_rgb(7_9_15/0.9))]">
-            {heroCopy.headline.map((line, i) => (
-              <span key={line} className="-my-[0.3em] block overflow-hidden py-[0.3em]">
-                <span className="hero-rise chrome-text block" style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
-                  {line}
+          <h1 id="hero-title" className="mt-6 flex flex-col font-hero text-[clamp(2.2rem,4.1vw,4.5rem)] font-extrabold leading-[1.18] portrait:text-[clamp(2.3rem,7.2vw,4.5rem)] max-sm:portrait:text-[clamp(2.2rem,11.5vw,3.6rem)] max-sm:mt-4 portrait:[filter:drop-shadow(0_0_3px_rgb(7_9_15/0.9))_drop-shadow(0_2px_14px_rgb(7_9_15/0.9))]">
+            {heroCopy.headline.map((parts, i) => (
+              <span key={parts[0]} className="-my-[0.3em] block overflow-hidden py-[0.3em]">
+                <span className="hero-rise block" style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
+                  <span className="chrome-text inline-block max-sm:block">{parts[0]}</span>{" "}
+                  <span className="chrome-text inline-block max-sm:block">{parts[1]}</span>
                 </span>
               </span>
             ))}
@@ -64,7 +65,7 @@ export function HeroSection() {
 
           <div aria-hidden className="hero-fade mt-10 hidden items-center gap-4 md:flex" style={{ animationDelay: "0.9s" }}>
             <span className="barcode" />
-            <span className="label">CAFÉS · CREATIVE · AUTOMATION</span>
+            <span className="label">{heroCopy.tags}</span>
           </div>
         </motion.div>
 
