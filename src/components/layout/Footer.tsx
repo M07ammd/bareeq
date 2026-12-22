@@ -25,7 +25,7 @@ export function Footer() {
           </span>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-6 gap-y-8 px-5 py-8 text-sm sm:gap-10 sm:px-6 sm:py-12 sm:text-base lg:grid-cols-[1.4fr_1fr_1.2fr_1fr] lg:gap-8 lg:px-10 lg:py-14">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 px-5 py-8 text-sm sm:gap-10 sm:px-6 sm:py-12 sm:text-base lg:grid-cols-[1.2fr_0.65fr_1.3fr_1.25fr] lg:gap-8 lg:px-10 lg:py-14">
           {/* phones: brand and contact span the row, the two link lists sit side by side */}
           <div className="col-span-2 sm:col-span-1">
             <Image

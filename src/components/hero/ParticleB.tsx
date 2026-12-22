@@ -172,12 +172,12 @@ export function ParticleB({ className = "", reduced = false }: Props) {
           ? Math.min(1.15, (visW * 0.86) / W, (visH * 0.27) / H)
           : portrait
             ? Math.min(1.15, (visW * 0.84) / W, (visH * 0.34) / H)
-            : Math.min(1.15, (visW * 0.42) / W, (visH * 0.66) / H);
+            : Math.min(1.15, (visW * 0.38) / W, (visH * 0.66) / H);
         place.scale = scale;
         // points don't shrink with the object's scale: size them with the figure so the B stays crisp when small
         place.size = 0.04 * Math.max(0.55, Math.min(1, scale)) * (small ? 1.1 : 1) * canvas.height * 0.5;
         // phones: under the actions (lower part of the hero); portrait tablets: top third; landscape: left
-        place.x = phone || portrait ? 0 : -visW * 0.24;
+        place.x = phone || portrait ? 0 : -visW * 0.22;
         place.y = phone ? -visH * 0.32 : portrait ? visH * 0.25 : 0;
       };
       layout();

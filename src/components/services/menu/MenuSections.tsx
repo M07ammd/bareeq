@@ -110,22 +110,22 @@ export function MenuFeatures({ service }: { service: Service }) {
           title="كل اللي منيو مطعمك محتاجه"
           description="من الـ QR على الترابيزة لحد آخر خطوة في الطلب."
         />
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {service.features.map((f, i) => {
             const Icon = featureIcons[i] ?? Sparkles;
             const wide = i === 0;
             return (
               <Reveal as="li" key={f.title} delay={(i % 4) * 0.08} className={`min-w-0 list-none ${wide ? "sm:col-span-2" : ""}`}>
-                <article className="win lift group relative h-full overflow-hidden p-7">
+                <article className="win lift group relative grid h-full grid-cols-[auto_1fr] items-center gap-x-4 overflow-hidden p-5 sm:block sm:p-6 lg:p-7">
                   <span aria-hidden className="absolute -end-10 -top-10 h-32 w-32 rounded-full bg-electric/0 blur-2xl transition-colors duration-500 group-hover:bg-electric/30" />
-                  <span aria-hidden className="label absolute left-6 top-6">{`F.${String(i + 1).padStart(2, "0")}`}</span>
-                  <span className="icon-disc relative mb-6 h-12 w-12">
+                  <span aria-hidden className="label absolute left-6 top-6 hidden sm:block">{`F.${String(i + 1).padStart(2, "0")}`}</span>
+                  <span className="icon-disc relative h-11 w-11 sm:mb-6 sm:h-12 sm:w-12">
                     <Icon aria-hidden className="service-icon h-6 w-6" strokeWidth={1.75} />
                   </span>
                   <h3 className="relative text-xl font-extrabold text-text">{f.title}</h3>
-                  <p className="relative mt-3 leading-[1.9] text-text-muted">{f.body}</p>
+                  <p className="relative col-span-2 mt-3 leading-[1.9] text-text-muted">{f.body}</p>
                   {wide && (
-                    <div aria-hidden className="relative mt-6 flex flex-wrap items-center gap-2">
+                    <div aria-hidden className="relative col-span-2 mt-4 flex flex-wrap sm:mt-6 items-center gap-2">
                       {["#ff7a2f", "#5b6b3a", "#66c7ff", "#f4f6fa", "#1677ff"].map((c) => (
                         <span key={c} className="h-7 w-7 rounded-full shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_6px_16px_-6px_rgb(0_0_0/0.8)] transition-transform duration-500 group-hover:-translate-y-1" style={{ background: c }} />
                       ))}
@@ -151,17 +151,17 @@ export function MenuBenefits({ service }: { service: Service }) {
     <section aria-labelledby="benefits-title" className="section">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading id="benefits-title" label="الفايدة" title="إيه اللي هيتغير في مطعمك؟" />
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {service.benefits.map((b, i) => {
             const Icon = benefitIcons[i] ?? Sparkles;
             return (
               <Reveal as="li" key={b.title} delay={(i % 3) * 0.1} className="list-none">
-                <div className="win lift h-full p-7">
+                <div className="win lift h-full p-5 sm:p-6 lg:p-7">
                   <span className="flex items-center justify-between">
                     <Icon aria-hidden className="service-icon h-6 w-6" strokeWidth={1.75} />
                     <span aria-hidden className="label !text-ice">{`0${i + 1}`}</span>
                   </span>
-                  <h3 className="mt-5 text-xl font-extrabold text-text">{b.title}</h3>
+                  <h3 className="mt-3 text-xl font-extrabold sm:mt-5 text-text">{b.title}</h3>
                   <p className="mt-3 leading-[1.9] text-text-muted">{b.body}</p>
                 </div>
               </Reveal>
@@ -213,12 +213,12 @@ export function MenuCustomization() {
         <p aria-hidden className="label text-center !text-ice md:hidden">← Swipe →</p>
         <p className="mt-2 text-center text-sm text-text-faint">المطاعم دي مش حقيقية، دي أمثلة بس.</p>
 
-        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {customizationPoints.map((p, i) => {
             const Icon = pointIcons[i] ?? Sparkles;
             return (
               <Reveal as="li" key={p.title} delay={(i % 3) * 0.08} className="list-none">
-                <div className="flex h-full items-start gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-5 transition-colors hover:border-ice/40 hover:bg-electric/10">
+                <div className="flex h-full items-start gap-4 rounded-2xl border border-white/[0.08] bg-white/[0.03] p-4 sm:p-5 transition-colors hover:border-ice/40 hover:bg-electric/10">
                   <Icon aria-hidden className="service-icon mt-1 h-5 w-5 shrink-0" strokeWidth={1.75} />
                   <span>
                     <span className="block font-display font-bold text-text">{p.title}</span>

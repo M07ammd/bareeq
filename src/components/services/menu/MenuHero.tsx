@@ -47,9 +47,9 @@ export function MenuHero() {
   };
 
   return (
-    <section aria-labelledby="service-title" className="grain relative isolate overflow-hidden pb-20 pt-36 md:pb-28 md:pt-44">
+    <section aria-labelledby="service-title" className="grain relative isolate page-hero overflow-hidden">
       <div aria-hidden className="hud-frame" />
-      <div className="relative z-[2] mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="relative z-[2] mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 md:grid-cols-[1.1fr_0.9fr]">
         <div>
           <SectionLabel id="menu" className="hero-fade">
             المنيو الرقمي والطلب من الترابيزة
@@ -105,7 +105,7 @@ export function MenuHero() {
           </motion.div>
 
           {/* QR tag */}
-          <div aria-hidden className="float-slower win absolute -start-2 top-10 hidden items-center gap-2 !rounded-2xl px-3 py-2 sm:flex lg:-start-14">
+          <div aria-hidden className="float-slower win absolute -start-2 top-10 hidden items-center gap-2 !rounded-2xl px-3 py-2 sm:flex xl:-start-14">
             <QrCode className="h-7 w-7 rounded-md bg-platinum p-1 text-void" />
             <span>
               <span className="label block !text-[0.5rem]">Table 12</span>
@@ -114,7 +114,7 @@ export function MenuHero() {
           </div>
 
           {/* cart preview */}
-          <div className="win absolute -end-1 bottom-6 hidden w-48 !rounded-2xl sm:-end-8 sm:block lg:-end-24" aria-live="polite">
+          <div className="win absolute -end-1 bottom-6 hidden w-48 !rounded-2xl sm:-end-8 sm:block md:max-xl:hidden xl:-end-24" aria-live="polite">
             <div className="win-bar !px-3 !py-1.5" aria-hidden>
               <span className="label !text-[0.5rem]">Cart.preview</span>
               <ShoppingBag className="h-3 w-3 text-ice" />

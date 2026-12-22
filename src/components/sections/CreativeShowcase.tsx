@@ -97,7 +97,7 @@ export function CreativeShowcase() {
                     src={`/showcase/${active.id}.webp`}
                     alt={active.coverAlt}
                     fill
-                    sizes="(min-width:1024px) 680px, 100vw"
+                    sizes="(min-width:1024px) 52vw, 100vw"
                     className="object-cover"
                   />
                   <span className="absolute inset-0 grid place-items-center">
@@ -159,7 +159,7 @@ export function CreativeShowcase() {
                     src={`/showcase/${item.id}.webp`}
                     alt=""
                     fill
-                    sizes="(min-width:1152px) 350px, (min-width:640px) 31vw, 72vw"
+                    sizes="(min-width:640px) 31vw, 72vw"
                     className="object-cover"
                   />
                   <span className="icon-disc !absolute bottom-3 end-3 h-10 w-10 transition-transform duration-300 group-hover:scale-110">

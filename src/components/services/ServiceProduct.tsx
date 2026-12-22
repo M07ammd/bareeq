@@ -120,10 +120,10 @@ export function ServiceProduct({ service }: { service: Service }) {
   const hasVideo = Boolean(app.demoYoutubeId);
 
   return (
-    <section id="demo" aria-labelledby="product-title" className="section scroll-mt-4">
+    <section id="demo" aria-labelledby="product-title" className="section scroll-mt-4 overflow-x-clip">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading id="product-title" label="المنتج" title={app.demoTitle} description={app.demoSub} />
-        <div className={`mt-12 grid items-center gap-12 ${hasVideo ? "lg:grid-cols-[0.8fr_1.2fr]" : ""}`}>
+        <div className={`mt-12 grid items-center gap-12 ${hasVideo ? "md:grid-cols-[0.8fr_1.2fr]" : ""}`}>
           <Reveal>
             <PhoneMock kind={app.kind} />
           </Reveal>

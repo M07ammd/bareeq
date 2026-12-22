@@ -15,9 +15,9 @@ export function ServiceHero({ service }: { service: Service }) {
   const reel = reels[service.slug];
 
   return (
-    <section aria-labelledby="service-title" className="grain relative isolate overflow-hidden pb-20 pt-36 md:pb-28 md:pt-44">
+    <section aria-labelledby="service-title" className="grain relative isolate page-hero overflow-hidden">
       <div aria-hidden className="hud-frame" />
-      <div className={`relative z-[2] mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 ${reel ? "lg:grid-cols-[1fr_1.05fr]" : "lg:grid-cols-[1.15fr_0.85fr]"}`}>
+      <div className={`relative z-[2] mx-auto grid max-w-6xl items-center gap-10 px-5 lg:gap-12 sm:px-8 ${reel ? "md:grid-cols-[1fr_1.05fr]" : "md:grid-cols-[1.15fr_0.85fr]"}`}>
         <div>
           <SectionLabel id="service">{category.title}</SectionLabel>
           <h1 id="service-title" className="title-hero mt-4">

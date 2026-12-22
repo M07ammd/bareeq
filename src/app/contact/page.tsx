@@ -16,9 +16,9 @@ export default function ContactPage() {
   const hasDirect = contact.email || contact.whatsapp;
 
   return (
-    <section aria-labelledby="contact-title" className="section relative overflow-hidden !pt-40">
+    <section aria-labelledby="contact-title" className="page-hero relative overflow-hidden">
       <div aria-hidden className="hud-frame" />
-      <div className="relative mx-auto grid max-w-6xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
           <SectionLabel id="contact">كلّمنا</SectionLabel>
           <h1 id="contact-title" className="title-hero mt-4">
