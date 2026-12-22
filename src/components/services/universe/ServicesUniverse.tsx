@@ -6,9 +6,8 @@ import { useInView, useReducedMotion } from "motion/react";
 import { ArrowUpLeft } from "lucide-react";
 import { getService, type Service } from "@/data/services";
 import { Reveal } from "@/components/animations/Reveal";
-import { SplitReveal } from "@/components/animations/SplitReveal";
 import { Button } from "@/components/ui/Button";
-import { ChromeSparkle } from "@/components/ui/ChromeSparkle";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CashierStage, FilmStage, FlowStage, LoyaltyStage, MenuStage, MotionStage, NedaaStage, StoreStage, type StageProps } from "./UniverseVisuals";
 
 type Tile = {
@@ -31,13 +30,6 @@ const tiles: Tile[] = [
   { slug: "ai-motion-graphics", group: "Creative", Stage: MotionStage, accent: "123 140 255", span: "" },
   { slug: "shopify-store", group: "E-commerce", Stage: StoreStage, accent: "70 170 255", span: "min-[560px]:col-span-2 lg:col-span-1" },
   { slug: "ai-automation", group: "Automation", Stage: FlowStage, accent: "54 223 255", span: "min-[560px]:col-span-2 lg:col-span-3" },
-];
-
-const groups = [
-  { name: "Hospitality", count: 4 },
-  { name: "Creative", count: 2 },
-  { name: "E-commerce", count: 1 },
-  { name: "Automation", count: 1 },
 ];
 
 const TICK_MS = 750;
@@ -89,35 +81,12 @@ export function ServicesUniverse() {
   return (
     <div className="section overflow-x-clip">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl">
-            <p className="mb-5 flex items-center gap-3">
-              <ChromeSparkle idSuffix="su-label" className="twinkle h-4 w-4" />
-              <span className="font-display text-base font-bold text-ice">خدمات بريق</span>
-              <span aria-hidden className="label hidden sm:inline">Service universe</span>
-            </p>
-            <h2 id="services-title" className="text-[2.1rem] font-extrabold leading-[1.3] text-text md:text-[3.4rem]">
-              <SplitReveal text="اختار اللي محتاجه، وسيب الباقي علينا." wordClassName="chrome-text" />
-            </h2>
-            <Reveal delay={0.25} y={16}>
-              <p className="mt-5 max-w-2xl text-lg leading-[1.9] text-text-muted md:text-xl">
-                أدوات للكافيهات والمطاعم، وفيديو وموشن، ومتاجر أونلاين، وأتمتة. دوس على أي خدمة وشوف بتشتغل إزاي.
-              </p>
-            </Reveal>
-          </div>
-
-          {/* the three practices at a glance */}
-          <Reveal delay={0.3} className="hidden shrink-0 min-[560px]:block">
-            <ul aria-hidden className="flex flex-wrap gap-2 lg:flex-col lg:items-end">
-              {groups.map((g) => (
-                <li key={g.name} className="chip list-none" dir="ltr">
-                  <span className="label !text-[0.55rem] !text-ice">{String(g.count).padStart(2, "0")}</span>
-                  <span className="label !text-[0.55rem]">{g.name}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
+        <SectionHeading
+          id="services-title"
+          label="خدمات بريق"
+          title="اختار اللي محتاجه، وسيب الباقي علينا."
+          description="أدوات للكافيهات والمطاعم، وفيديو وموشن، ومتاجر أونلاين، وأتمتة. دوس على أي خدمة وشوف بتشتغل إزاي."
+        />
 
         {/* phones: a row of cards you swipe through; from 560px: the zig-zag grid */}
         <Reveal>
@@ -127,7 +96,7 @@ export function ServicesUniverse() {
             onPointerMove={onPointerMove}
             onScroll={onSwipe}
             aria-label="خدمات بريق"
-            className="un-grid no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 min-[560px]:mx-0 min-[560px]:mt-12 min-[560px]:grid min-[560px]:grid-cols-2 min-[560px]:gap-4 min-[560px]:overflow-visible min-[560px]:px-0 min-[560px]:pb-0 lg:mt-16 lg:grid-cols-3 lg:gap-5"
+            className="un-grid no-scrollbar -mx-5 mt-12 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 min-[560px]:mx-0 min-[560px]:grid min-[560px]:grid-cols-2 min-[560px]:gap-4 min-[560px]:overflow-visible min-[560px]:px-0 min-[560px]:pb-0 lg:grid-cols-3 lg:gap-5"
           >
             {tiles.map((tile, i) => {
               const service = getService(tile.slug);

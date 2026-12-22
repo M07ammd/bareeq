@@ -17,12 +17,12 @@ export function ProcessSection() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           id="process-title"
-          label="Process"
+          label="طريقة الشغل"
           title="إزاي بنشتغل معاك؟"
           description="تلات خطوات، ومن غير مفاجآت."
         />
 
-        <ol className="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-8">
+        <ol className="relative mt-12 grid gap-12 md:grid-cols-3 md:gap-8">
           <span aria-hidden className="process-line" />
           {processSteps.map((s, i) => (
             <Reveal as="li" key={s.n} delay={i * 0.12} className="relative list-none ps-20 md:ps-0">

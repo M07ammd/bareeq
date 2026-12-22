@@ -113,6 +113,10 @@ void main() {
   float spark = step(0.9, rnd) * exp(-dot(f, f) / s2) / (140.0 * s2) * tw * exp(-ad / (w * 1.4));
   light += ICE * spark * 1.4;
 
+  // past the opening screen every title and text sits on the right: on wide screens the beam goes quiet there
+  float reading = smoothstep(0.42, 0.68, uv.x) * smoothstep(0.25, 0.9, uScroll) * step(1.0, aspect);
+  light *= 1.0 - 0.68 * reading;
+
   col += light * uIntensity;
   // soft highlight roll-off so overlaps glow instead of clipping
   col = 1.0 - exp(-col * 1.35);

@@ -51,7 +51,7 @@ export function ServiceReel({ service }: { service: Service }) {
     <section id="reel" aria-labelledby="reel-title" className="section scroll-mt-4">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 md:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div>
-          <SectionHeading id="reel-title" label="The reel" title={reel.title} description={reel.body} />
+          <SectionHeading id="reel-title" label="الفيديو" title={reel.title} description={reel.body} />
           <Reveal delay={0.3}>
             <p className="mt-6 text-sm text-text-faint">دوس تشغيل وقت ما تحب تتفرج.</p>
           </Reveal>

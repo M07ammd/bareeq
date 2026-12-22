@@ -31,7 +31,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
         <ContactCTA
           href={`${appUrl}/login`}
           external
-          eyebrow="Dashboard"
+          eyebrow="لوحة التحكم"
           title={service.app.band.title}
           body={service.app.band.sub}
           label="ادخل لوحة التحكم"

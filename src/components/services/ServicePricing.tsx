@@ -27,8 +27,7 @@ export function ServicePricing({ service }: { service: Service }) {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           id="plans-title"
-          align="center"
-          label="Plans"
+          label="الأسعار"
           title="الباقات"
           description="اختار اللي يناسبك، ولو مفيش باقة مظبوطة عليك كلّمنا ونعملك واحدة على مقاسك."
         />
@@ -36,7 +35,7 @@ export function ServicePricing({ service }: { service: Service }) {
         <div
           role="radiogroup"
           aria-label="فترة الاشتراك"
-          className="nav-glass chrome-ring relative isolate mx-auto mt-10 flex w-fit rounded-full p-1.5"
+          className="nav-glass chrome-ring relative isolate mt-8 flex w-fit rounded-full p-1.5"
         >
           {periods.map((p) => {
             const selected = period === p.id;
@@ -107,11 +106,11 @@ export function ServicePricing({ service }: { service: Service }) {
         </ul>
 
         {service.plansNote && (
-          <p className="mx-auto mt-10 max-w-2xl text-center leading-[1.9] text-text-muted">{service.plansNote}</p>
+          <p className="mt-10 max-w-2xl leading-[1.9] text-text-muted">{service.plansNote}</p>
         )}
 
         {!siteConfig.paymentProvider && (
-          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-text-faint">
+          <p className="mt-8 max-w-2xl text-sm text-text-faint">
             لما تختار باقة هيفتحلك فورم التواصل، ونأكد معاك التفاصيل قبل أي دفع.
           </p>
         )}

@@ -19,12 +19,12 @@ export function AboutSection({ asPage = false }: { asPage?: boolean }) {
         <SectionHeading
           as={asPage ? "h1" : "h2"}
           id="about-title"
-          label="About BAREEQ"
+          label="مين إحنا"
           title="إحنا فريق صغير، وده بيفرق."
           description="بنعمل الأدوات اللي كنا هنحتاجها لو عندنا كافيه: كاشير سريع، ومنيو حلو، ونداء للطلبات، وكارت ولاء. وبنعمل كمان فيديو وموشن للبراندات، وأتمتة للشغل المتكرر. ولما تكلّمنا، هتكلّم اللي عمل الشغل بنفسه."
         />
 
-        <ul className="mt-14 grid gap-5 md:grid-cols-3">
+        <ul className="mt-12 grid gap-5 md:grid-cols-3">
           {pillars.map((p, i) => (
             <Reveal as="li" key={p.word} delay={i * 0.1} className="list-none">
               <article className="win lift h-full">

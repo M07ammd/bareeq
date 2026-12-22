@@ -20,9 +20,9 @@ export function MenuSteps({ service }: { service: Service }) {
   return (
     <section aria-labelledby="steps-title" className="section">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading id="steps-title" label="How it works" title="بتشتغل إزاي؟" align="center" />
+        <SectionHeading id="steps-title" label="الخطوات" title="بتشتغل إزاي؟" />
 
-        <ol ref={ref} className="relative mt-16 grid gap-12 lg:grid-cols-4 lg:gap-6">
+        <ol ref={ref} className="relative mt-12 grid gap-12 lg:grid-cols-4 lg:gap-6">
           {/* the beam: vertical on phones, horizontal on desktop */}
           <span aria-hidden className="absolute bottom-6 start-7 top-6 w-px bg-white/10 lg:inset-x-[12.5%] lg:bottom-auto lg:top-7 lg:h-px lg:w-auto" />
           <motion.span
