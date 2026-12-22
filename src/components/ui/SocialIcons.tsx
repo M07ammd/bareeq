@@ -81,21 +81,3 @@ export function SocialRow({ className = "" }: { className?: string }) {
     </ul>
   );
 }
-
-/** The floating WhatsApp button, bottom-left on every page. */
-export function WhatsAppFloat() {
-  const number = siteConfig.contact.whatsapp;
-  if (!number) return null;
-  return (
-    <a
-      href={whatsappHref(number)}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="كلّمنا على واتساب"
-      title="كلّمنا على واتساب"
-      className="fixed bottom-5 left-5 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_-8px_rgb(37_211_102/0.7)] transition-transform hover:scale-105 focus-visible:scale-105"
-    >
-      <WhatsAppIcon className="h-7 w-7" />
-    </a>
-  );
-}

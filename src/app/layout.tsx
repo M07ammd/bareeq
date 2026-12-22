@@ -11,7 +11,7 @@ import { PointerLight } from "@/components/animations/PointerLight";
 import { Preloader } from "@/components/layout/Preloader";
 import { OfflineNotice } from "@/components/layout/OfflineNotice";
 import { ServiceWorker } from "@/components/layout/ServiceWorker";
-import { WhatsAppFloat } from "@/components/ui/SocialIcons";
+import { ContactDock } from "@/components/layout/ContactDock";
 
 export const metadata: Metadata = {
   metadataBase: siteConfig.siteUrl ? new URL(siteConfig.siteUrl) : undefined,
@@ -52,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Navbar />
           <main id="main">{children}</main>
           <Footer />
-          <WhatsAppFloat />
+          <ContactDock />
           <OfflineNotice />
           <ServiceWorker />
         </Providers>
