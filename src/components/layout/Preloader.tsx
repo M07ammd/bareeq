@@ -3,9 +3,8 @@
  *
  * Server-rendered and finished by a tiny inline script, so it is on screen from the very first paint (before
  * React loads) and never waits on hydration. The logo's B sits in the dark with a glint of light crossing it,
- * a hair of ice-blue light fills underneath, and when the page has loaded the B lifts out of focus and the
- * screen opens. It stays at least ~1.1s (so it never flashes) and at most ~4s (so a slow asset never traps
- * anyone). Later pages in the same visit skip it. Reduced motion: no glint, a plain fade.
+ * a hair of ice-blue light fills underneath, and as soon as the page is readable the B lifts and the screen
+ * opens. It stays ~0.6s (so it never flashes) and at most ~1.8s, and never waits for images or fonts. Later pages in the same visit skip it. Reduced motion: no glint, a plain fade.
  */
 const script = `(function(){
   var el = document.getElementById("bq-preloader");
@@ -15,14 +14,14 @@ const script = `(function(){
     if (done) return; done = true;
     el.setAttribute("data-state","done");
     try { sessionStorage.setItem("bq-loaded","1"); } catch(e) {}
-    setTimeout(function(){ el.setAttribute("data-state","gone"); }, 900);
+    setTimeout(function(){ el.setAttribute("data-state","gone"); }, 600);
   }
   try { if (sessionStorage.getItem("bq-loaded")) { el.setAttribute("data-state","gone"); return; } } catch(e) {}
   el.setAttribute("data-state","on");
   var start = Date.now();
-  function ready(){ setTimeout(finish, Math.max(0, 1100 - (Date.now() - start))); }
-  if (document.readyState === "complete") ready(); else window.addEventListener("load", ready, { once: true });
-  setTimeout(finish, 4000);
+  function ready(){ setTimeout(finish, Math.max(0, 600 - (Date.now() - start))); }
+  if (document.readyState !== "loading") ready(); else document.addEventListener("DOMContentLoaded", ready, { once: true });
+  setTimeout(finish, 1800);
 })();`;
 
 export function Preloader() {

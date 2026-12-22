@@ -1,76 +1,65 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { Play } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ChromeSparkle } from "@/components/ui/ChromeSparkle";
 import { Button } from "@/components/ui/Button";
-import { PhotoFill } from "@/components/ui/PhotoFill";
 import { showcaseItems, type ShowcaseItem } from "@/data/showcase";
 
-const ease = [0.16, 1, 0.3, 1] as const;
+/** The film itself. Mounted only after a click, so the browser allows sound and nothing loads before that. */
+function Film({ item }: { item: ShowcaseItem }) {
+  const ref = useRef<HTMLVideoElement>(null);
 
-/** The visual of one item: a playing video, a photo, or abstract art when no media exists yet. */
-function Art({ item, featured = false }: { item: ShowcaseItem; featured?: boolean }) {
-  const style = {
-    "--ax": item.art.ax,
-    "--ay": item.art.ay,
-    "--bx": item.art.bx,
-    "--by": item.art.by,
-    "--cx": item.art.cx,
-    "--cy": item.art.cy,
-  } as React.CSSProperties;
+  // pause when it leaves the screen
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    let seen = false; // on phones it may start below the fold and scroll in
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) seen = true;
+        else if (seen) video.pause();
+      },
+      { threshold: 0.2 },
+    );
+    io.observe(video);
+    return () => io.disconnect();
+  }, []);
 
-  if (item.media?.type === "video") {
-    return (
-      <video
-        key={item.media.src}
-        src={item.media.src}
-        poster={item.media.poster}
-        aria-label={item.media.alt}
-        className="absolute inset-0 h-full w-full object-cover"
-        controls={featured}
-        autoPlay
-        muted
-        loop
-        playsInline
-      />
-    );
-  }
-  if (item.media?.type === "image") {
-    return (
-      <PhotoFill
-        src={item.media.src}
-        alt={item.media.alt}
-        sizes={featured ? "(min-width:1024px) 60vw, 100vw" : "(min-width:640px) 33vw, 70vw"}
-      />
-    );
-  }
   return (
-    <div className="holo-art absolute inset-0" style={style} aria-hidden>
-      <ChromeSparkle idSuffix={`show-${item.id}${featured ? "-f" : ""}`} className="float-slow absolute start-[14%] top-[16%] w-[22%] max-w-28" />
-    </div>
+    <video
+      ref={ref}
+      className="absolute inset-0 h-full w-full bg-void object-contain"
+      poster={`/showcase/${item.id}.webp`}
+      aria-label={`فيديو ${item.title}`}
+      controls
+      autoPlay
+      playsInline
+    >
+      <source src={`/showcase/${item.id}-sm.mp4`} type="video/mp4" media="(max-width: 767px)" />
+      <source src={`/showcase/${item.id}.mp4`} type="video/mp4" />
+    </video>
   );
 }
 
 /**
- * Creative showcase: the selected piece plays large on top with its details, the other three sit below.
- * Picking one of the three moves it up to the top (and the previous one takes its place below).
- * A WAI-ARIA tab list, so it works with keyboard and screen readers.
+ * Creative Lab: one film large with its details, the other three below. Pressing one of the three brings it up
+ * and plays it. Until then the section is four small covers: no video is requested.
  */
 export function CreativeShowcase() {
-  const reduced = useReducedMotion();
   const [activeId, setActiveId] = useState(showcaseItems[0].id);
-  const tabs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const [playing, setPlaying] = useState(false);
+  const stage = useRef<HTMLDivElement>(null);
   const active = showcaseItems.find((i) => i.id === activeId) ?? showcaseItems[0];
   const others = showcaseItems.filter((i) => i.id !== active.id);
 
-  const onKeyDown = (e: React.KeyboardEvent, index: number) => {
-    const step = e.key === "ArrowLeft" ? 1 : e.key === "ArrowRight" ? -1 : 0;
-    if (!step) return;
-    e.preventDefault();
-    const next = others[(index + step + others.length) % others.length];
-    tabs.current[next.id]?.focus();
+  const open = (id: string) => {
+    setActiveId(id);
+    setPlaying(true);
+    // the pressed cover leaves the row: hand focus to the player, and bring it into view if it is off screen
+    stage.current?.focus({ preventScroll: true });
+    stage.current?.scrollIntoView({ block: "nearest" });
   };
 
   return (
@@ -80,105 +69,113 @@ export function CreativeShowcase() {
           id="showcase-title"
           label="Creative Lab"
           title="فيديو وموشن يوقّفوا الصباع."
-          description="إعلانات فيديو، ومشاهد للمنتجات، وموشن جرافيك. اللي هنا أفكار للتوضيح لحد ما نضيف شغلنا مع العملاء."
+          description="فيديوهات عملناها بنفسنا على منتجات تعرفها، عشان تشوف شغلنا قبل ما نتكلم."
         />
 
-        <LayoutGroup>
-          {/* row 1: the playing piece, large, with its details */}
-          <motion.div layout={!reduced} transition={{ duration: 0.6, ease }} className="win mt-12 overflow-hidden md:mt-14">
-            <div className="win-bar" aria-hidden>
-              <span className="label truncate">NOW PLAYING / {active.kind}</span>
-              <span className="win-dots">
-                <i />
-                <i />
-                <i />
-              </span>
+        <div className="win mt-12 overflow-hidden md:mt-14">
+          <div className="win-bar" aria-hidden>
+            <span className="label truncate">CREATIVE LAB / CONCEPT</span>
+            <span className="win-dots">
+              <i />
+              <i />
+              <i />
+            </span>
+          </div>
+          <div className="grid lg:grid-cols-[1.75fr_1fr]">
+            <div
+              ref={stage}
+              tabIndex={-1}
+              role="group"
+              aria-label={active.title}
+              className="relative aspect-video scroll-mt-28 self-center overflow-hidden bg-void outline-none"
+            >
+              {playing ? (
+                <Film key={active.id} item={active} />
+              ) : (
+                <button type="button" onClick={() => open(active.id)} className="group absolute inset-0" aria-label={`شغّل فيديو ${active.title}`}>
+                  <Image
+                    src={`/showcase/${active.id}.webp`}
+                    alt={active.coverAlt}
+                    fill
+                    sizes="(min-width:1024px) 680px, 100vw"
+                    className="object-cover"
+                  />
+                  <span className="absolute inset-0 grid place-items-center">
+                    <span className="icon-disc h-20 w-20 transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
+                      <Play aria-hidden className="h-8 w-8 translate-x-0.5" />
+                    </span>
+                  </span>
+                </button>
+              )}
             </div>
-            <div id="showcase-panel" role="tabpanel" aria-live="polite" className="grid lg:grid-cols-[1.55fr_1fr]">
-              <div className="relative aspect-video overflow-hidden lg:aspect-auto lg:min-h-[26rem]">
-                <AnimatePresence mode="popLayout" initial={false}>
-                  <motion.div
-                    key={active.id}
-                    className="absolute inset-0"
-                    initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 1.04 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.6, ease }}
-                  >
-                    <Art item={active} featured />
-                  </motion.div>
-                </AnimatePresence>
-                <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-void/60 to-transparent lg:bg-gradient-to-l" />
+
+            <div aria-live="polite" className="flex flex-col p-6 md:p-8">
+              <p className="text-sm text-ice">{active.kind}</p>
+              <h3 className="mt-1 text-2xl font-extrabold md:text-3xl">
+                <span className="chrome-text">{active.title}</span>
+              </h3>
+              <p className="mt-4 leading-[1.9] text-text-muted">{active.description}</p>
+              <p className="mt-4 text-sm leading-[1.8] text-text-faint">
+                فيديو تجريبي (Concept) من بريق، ومش تابع لـ <bdi>{active.brand}</bdi>.
+              </p>
+              {active.music && (
+                <p className="mt-2 text-xs leading-[1.8] text-text-faint">
+                  المزيكا:{" "}
+                  <bdi>
+                    <a className="underline underline-offset-4 hover:text-ice" href={active.music.href} target="_blank" rel="noopener noreferrer">
+                      {active.music.text}
+                    </a>
+                    {", "}
+                    <a className="underline underline-offset-4 hover:text-ice" href={active.music.licenceHref} target="_blank" rel="noopener noreferrer">
+                      {active.music.licence}
+                    </a>
+                  </bdi>
+                </p>
+              )}
+              <div className="mt-auto pt-6">
+                <Button href={`/services/${active.serviceSlug}`} variant="glass">
+                  تفاصيل الخدمة
+                </Button>
               </div>
-
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.div
-                  key={active.id}
-                  initial={reduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.4, ease }}
-                  className="flex flex-col p-6 md:p-8"
-                >
-                  {active.concept && <span className="chip mb-4 w-fit !text-xs">فكرة للتوضيح</span>}
-                  <p className="text-sm text-ice">{active.kind}</p>
-                  <h3 className="mt-1 text-2xl font-extrabold md:text-3xl">
-                    <span className="chrome-text">{active.title}</span>
-                  </h3>
-                  <p className="mt-4 leading-[1.9] text-text-muted">{active.description}</p>
-                  {active.concept && (
-                    <p className="mt-4 text-sm text-text-faint">دي فكرة للتوضيح، مش شغل لعميل.</p>
-                  )}
-                  <div className="mt-auto pt-6">
-                    <Button href={`/services/${active.serviceSlug}`} variant="glass">
-                      تفاصيل الخدمة
-                    </Button>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
             </div>
-          </motion.div>
+          </div>
+        </div>
 
-          {/* row 2: the other three; a swipeable strip on phones */}
-          <div
-            role="tablist"
-            aria-label="أعمال أخرى"
-            className="no-scrollbar -mx-5 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0"
-          >
-            {others.map((item, i) => (
-              <motion.button
-                layout={!reduced}
-                layoutId={reduced ? undefined : `show-${item.id}`}
-                transition={{ duration: 0.6, ease }}
-                key={item.id}
-                ref={(el) => void (tabs.current[item.id] = el)}
+        {/* the other three; a swipeable strip on phones */}
+        <ul
+          aria-label="باقي الفيديوهات"
+          className="no-scrollbar -mx-5 mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0"
+        >
+          {others.map((item) => (
+            <li key={item.id} className="w-[72%] shrink-0 snap-start list-none sm:w-auto">
+              <button
                 type="button"
-                role="tab"
-                aria-selected={false}
-                aria-controls="showcase-panel"
-                onClick={() => setActiveId(item.id)}
-                onKeyDown={(e) => onKeyDown(e, i)}
-                className="win lift group relative block aspect-[4/3] w-[72%] shrink-0 snap-start overflow-hidden text-start sm:w-auto"
+                onClick={() => open(item.id)}
+                aria-label={`شغّل فيديو ${item.title}`}
+                className="win lift group block h-full w-full overflow-hidden text-start"
               >
-                <Art item={item} />
-                <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-void/95 via-void/40 to-transparent" />
-                <span className="absolute inset-x-0 bottom-0 p-4 md:p-5">
+                <span className="relative block aspect-video overflow-hidden">
+                  <Image
+                    src={`/showcase/${item.id}.webp`}
+                    alt=""
+                    fill
+                    sizes="(min-width:1152px) 350px, (min-width:640px) 31vw, 72vw"
+                    className="object-cover"
+                  />
+                  <span className="icon-disc !absolute bottom-3 end-3 h-10 w-10 transition-transform duration-300 group-hover:scale-110">
+                    <Play aria-hidden className="h-4 w-4 translate-x-px" />
+                  </span>
+                </span>
+                <span className="block p-4 md:p-5">
                   <span className="block text-xs text-ice">{item.kind}</span>
                   <span className="mt-1 block text-base font-extrabold leading-snug md:text-lg">
                     <span className="chrome-text">{item.title}</span>
                   </span>
                 </span>
-                <span
-                  aria-hidden
-                  className="chrome-disc absolute end-3 top-3 h-10 w-10 text-sm opacity-80 transition-all duration-300 group-hover:scale-110 group-hover:opacity-100"
-                >
-                  ▶
-                </span>
-                <span className="sr-only">اعرض في الأعلى</span>
-              </motion.button>
-            ))}
-          </div>
-        </LayoutGroup>
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

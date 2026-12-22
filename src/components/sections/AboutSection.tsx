@@ -4,8 +4,8 @@ import { ChromeSparkle } from "@/components/ui/ChromeSparkle";
 
 export const pillars = [
   { word: "AUTOMATE", title: "أتمتة", body: "نشيل عنك الشغل اللي بيتكرر كل يوم." },
-  { word: "INNOVATE", title: "ابتكار", body: "نعمل أدوات زبونك يحس بفرقها من أول زيارة." },
-  { word: "CREATE", title: "إبداع", body: "نعمل فيديو وموشن يخلّي الناس تقف عند براندك." },
+  { word: "INNOVATE", title: "ابتكار", body: "نعمل أدوات يحس زبونك بفرقها من أول زيارة." },
+  { word: "CREATE", title: "إبداع", body: "نعمل فيديو وموشن يوقّف الناس عند براندك." },
 ] as const;
 
 /** Who we are: the statement in chrome, then the three pillars as three Y2K windows. */
@@ -21,7 +21,7 @@ export function AboutSection({ asPage = false }: { asPage?: boolean }) {
           id="about-title"
           label="About BAREEQ"
           title="إحنا فريق صغير، وده بيفرق."
-          description="في بريق بنعمل الأدوات اللي إحنا نفسنا كنا عايزينها لو عندنا كافيه: كاشير سريع، ومنيو حلو، ونداء للطلبات، وكارت ولاء. وكمان بنعمل فيديو وموشن للبراندات، وأتمتة للشغل المتكرر. ولما تكلمنا، هتكلّم الناس اللي بنوا الحاجة بنفسهم."
+          description="بنعمل الأدوات اللي كنا هنحتاجها لو عندنا كافيه: كاشير سريع، ومنيو حلو، ونداء للطلبات، وكارت ولاء. وبنعمل كمان فيديو وموشن للبراندات، وأتمتة للشغل المتكرر. ولما تكلّمنا، هتكلّم اللي عمل الشغل بنفسه."
         />
 
         <ul className="mt-14 grid gap-5 md:grid-cols-3">

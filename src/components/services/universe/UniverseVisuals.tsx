@@ -20,26 +20,37 @@ const flowNodes = [
   { x: 252, y: 88, r: 22, label: "AI" },
   { x: 352, y: 88, r: 15, label: "SEND" },
 ];
-const flowEdges = [
-  "M46 88 C 95 88, 100 40, 150 40",
-  "M46 88 C 95 88, 100 136, 150 136",
-  "M150 40 C 200 40, 205 88, 252 88",
-  "M150 136 C 200 136, 205 88, 252 88",
-  "M252 88 L 352 88",
-];
+const flowEdges = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4]];
 
+/** The same flow drawn twice: compact for a narrow stage, stretched for a full-width card. CSS shows one of them. */
 export function FlowStage({ t }: StageProps) {
-  const active = t % flowNodes.length;
   return (
-    <svg viewBox="0 0 400 176" preserveAspectRatio="xMidYMid meet" className="absolute inset-0 h-full w-full">
+    <>
+      <FlowGraph t={t} width={400} id="uf" className="@2xl:hidden" />
+      <FlowGraph t={t} width={780} id="ufw" className="hidden @2xl:block" />
+    </>
+  );
+}
+
+function FlowGraph({ t, width, id, className }: StageProps & { width: number; id: string; className: string }) {
+  const active = t % flowNodes.length;
+  const nodes = flowNodes.map((n) => ({ ...n, x: (n.x * width) / 400 }));
+  const edges = flowEdges.map(([from, to]) => {
+    const a = nodes[from];
+    const b = nodes[to];
+    const mid = (a.x + b.x) / 2;
+    return `M${a.x} ${a.y} C ${mid} ${a.y}, ${mid} ${b.y}, ${b.x} ${b.y}`;
+  });
+  return (
+    <svg viewBox={`0 0 ${width} 176`} preserveAspectRatio="xMidYMid meet" className={`absolute inset-0 h-full w-full ${className}`}>
       <defs>
-        <linearGradient id="uf-chrome" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={`${id}-chrome`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#F4F6FA" />
           <stop offset="0.45" stopColor="#8a93a3" />
           <stop offset="0.6" stopColor="#C8CDD4" />
           <stop offset="1" stopColor="#66C7FF" />
         </linearGradient>
-        <radialGradient id="uf-glow">
+        <radialGradient id={`${id}-glow`}>
           <stop offset="0" stopColor="#36DFFF" stopOpacity="0.55" />
           <stop offset="1" stopColor="#36DFFF" stopOpacity="0" />
         </radialGradient>
@@ -47,15 +58,15 @@ export function FlowStage({ t }: StageProps) {
 
       {/* faint grid */}
       <g stroke="rgb(255 255 255 / 0.04)">
-        {Array.from({ length: 9 }, (_, i) => (
+        {Array.from({ length: width / 50 + 1 }, (_, i) => (
           <line key={`v${i}`} x1={i * 50} y1="0" x2={i * 50} y2="176" />
         ))}
         {Array.from({ length: 4 }, (_, i) => (
-          <line key={`h${i}`} x1="0" y1={i * 50 + 13} x2="400" y2={i * 50 + 13} />
+          <line key={`h${i}`} x1="0" y1={i * 50 + 13} x2={width} y2={i * 50 + 13} />
         ))}
       </g>
 
-      {flowEdges.map((d, i) => (
+      {edges.map((d, i) => (
         <g key={d}>
           <path d={d} fill="none" stroke="rgb(200 205 212 / 0.18)" strokeWidth="1.5" />
           {/* data particles: short dashes travelling along each wire */}
@@ -71,12 +82,12 @@ export function FlowStage({ t }: StageProps) {
         </g>
       ))}
 
-      {flowNodes.map((n, i) => {
+      {nodes.map((n, i) => {
         const on = i === active;
         return (
           <g key={n.label} className={`uf-node ${on ? "is-on" : ""}`}>
-            <circle cx={n.x} cy={n.y} r={n.r * 2.2} fill="url(#uf-glow)" className="uf-halo" />
-            <circle cx={n.x} cy={n.y} r={n.r} fill={i === 3 ? "url(#uf-chrome)" : "#111c33"} stroke={on ? "#36DFFF" : "rgb(200 205 212 / 0.45)"} strokeWidth="1.5" />
+            <circle cx={n.x} cy={n.y} r={n.r * 2.2} fill={`url(#${id}-glow)`} className="uf-halo" />
+            <circle cx={n.x} cy={n.y} r={n.r} fill={i === 3 ? `url(#${id}-chrome)` : "#111c33"} stroke={on ? "#36DFFF" : "rgb(200 205 212 / 0.45)"} strokeWidth="1.5" />
             {i === 3 ? (
               <text x={n.x} y={n.y + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill="#07090F" style={{ fontFamily: "var(--font-latin)" }}>
                 AI

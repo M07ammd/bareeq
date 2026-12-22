@@ -14,7 +14,7 @@ export const siteConfig = {
   nameAr: "بريق",
   tagline: "Systems & Creative Studio",
   description:
-    "بنعمل أدوات بتسهّل يومك في الكافيه والمطعم، ومحتوى يخلّي براندك يتشاف، وأتمتة تريّح فريقك.",
+    "بنعمل أدوات تسهّل يومك في الكافيه أو المطعم، ومحتوى يخلّي براندك يتشاف، وأتمتة تريّح فريقك.",
 
   /** Production domain, e.g. "https://bareeq.example". Enables canonical URLs + sitemap. */
   siteUrl: null as string | null,

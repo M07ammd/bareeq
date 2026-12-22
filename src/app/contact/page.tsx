@@ -6,7 +6,7 @@ import { ChromeSparkle } from "@/components/ui/ChromeSparkle";
 import { SocialRow, WhatsAppIcon, whatsappHref } from "@/components/ui/SocialIcons";
 
 export const metadata = buildMetadata({
-  title: "تواصل معنا | ابدأ مشروعك مع BAREEQ",
+  title: "كلّمنا | ابدأ مشروعك مع BAREEQ",
   description: "احكيلنا عن مشروعك ونرد عليك. أدوات للكافيهات والمطاعم، فيديو وموشن، وأتمتة.",
   path: "/contact",
 });
@@ -28,7 +28,7 @@ export default function ContactPage() {
             <span className="chrome-text">يلا نبدأ.</span>
           </h1>
           <p className="mt-5 max-w-md text-lg leading-[1.9] text-text-muted">
-            احكيلنا شغلك إيه ومحتاج إيه، وهنرد عليك بنفسنا.
+            قولنا شغلك إيه ومحتاج إيه، وهنرد عليك بنفسنا.
           </p>
 
           <div className="mt-10 space-y-3 text-text-muted">

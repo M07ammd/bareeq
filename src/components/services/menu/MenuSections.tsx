@@ -31,8 +31,8 @@ export function MenuTrail() {
 
 /* ---------------------------------------------------------------- A. overview ----------------------------- */
 
-const paper = ["بيتطبع من جديد مع كل تغيير في السعر", "صور قليلة أو مفيش خالص", "العميل يستنى حد ياخد طلبه"];
-const digital = ["بلوجو مطعمك وألوانه وخطوطه", "صورة ووصف وسعر لكل صنف", "طلب من الترابيزة، حسب تشغيلك"];
+const paper = ["بيتطبع من جديد كل ما سعر يتغير", "صور قليلة أو مفيش خالص", "الزبون يستنى حد ياخد طلبه"];
+const digital = ["بلوجو مطعمك وألوانه وخطوطه", "صورة ووصف وسعر لكل صنف", "طلب من الترابيزة، حسب نظام مطعمك"];
 
 export function MenuOverview({ service }: { service: Service }) {
   const { whatIs } = service;
@@ -108,7 +108,7 @@ export function MenuFeatures({ service }: { service: Service }) {
           id="features-title"
           label="Features"
           title="كل اللي منيو مطعمك محتاجه"
-          description="من أول الـ QR على الترابيزة لحد آخر خطوة في الطلب."
+          description="من الـ QR على الترابيزة لحد آخر خطوة في الطلب."
         />
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
           {service.features.map((f, i) => {
@@ -150,7 +150,7 @@ export function MenuBenefits({ service }: { service: Service }) {
   return (
     <section aria-labelledby="benefits-title" className="section">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading id="benefits-title" label="Benefits" title="إيه اللي هيتغير في تجربة مطعمك؟" />
+        <SectionHeading id="benefits-title" label="Benefits" title="إيه اللي هيتغير في مطعمك؟" />
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {service.benefits.map((b, i) => {
             const Icon = benefitIcons[i] ?? Sparkles;
@@ -169,7 +169,7 @@ export function MenuBenefits({ service }: { service: Service }) {
           })}
         </ul>
         <p className="mt-8 text-sm text-text-faint">
-          النتائج الفعلية بتختلف من مطعم لآخر، ومش بنقدّم أرقام أو وعود غير مضمونة.
+          النتيجة بتختلف من مطعم للتاني، وإحنا ما بنوعدش بأرقام مش متأكدين منها.
         </p>
       </div>
     </section>
@@ -187,8 +187,8 @@ export function MenuCustomization() {
         <SectionHeading
           id="custom-title"
           label="Customization"
-          title="منيو معمول على شخصية براندك."
-          description="نفس الخدمة، بشخصيات مختلفة تمامًا. BAREEQ بتصمم التجربة على هوية كل مطعم: ألوانه، خطوطه، وطريقة عرض أكله."
+          title="منيو بشخصية براندك."
+          description="نفس الخدمة، بس كل مطعم ليه شكله: ألوانه، وخطوطه، والطريقة اللي بيعرض بيها أكله."
           align="center"
         />
 
@@ -212,7 +212,7 @@ export function MenuCustomization() {
         </ul>
         </Reveal>
         <p aria-hidden className="label text-center !text-ice md:hidden">← Swipe →</p>
-        <p className="mt-2 text-center text-sm text-text-faint">أمثلة توضيحية لمطاعم افتراضية.</p>
+        <p className="mt-2 text-center text-sm text-text-faint">المطاعم دي مش حقيقية، دي أمثلة بس.</p>
 
         <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {customizationPoints.map((p, i) => {

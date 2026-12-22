@@ -19,14 +19,14 @@ export const reels: Record<string, Reel> = {
     poster: "/videos/services/ai-automation-poster.webp",
     cover: "/images/services/ai-automation-cover.webp",
     title: "بترد على نفس السؤال ميت مرة في اليوم؟",
-    body: "شوف Flow وهو بيرد على عملائك في ثانية، حتى وانت نايم، والحالات المهمة بس هي اللي توصل لفريقك.",
+    body: "شوف Flow وهو بيرد على زباينك في ثانية، حتى وانت نايم، والمهم بس هو اللي يوصل لفريقك.",
   },
   nedaa: {
     src: "/videos/services/nedaa.mp4",
     poster: "/videos/services/nedaa-poster.webp",
     cover: "/images/services/nedaa-cover.webp",
     title: "لسه واقف قدّام الكاشير مستني؟",
-    body: "مع نداء، رقم طلبك يبقى له لازمة: الزبون يتابع طلبه من موبايله ويتبلّغ أول ما يجهز.",
+    body: "مع Nedaa الزبون يتابع طلبه من موبايله، ويتبلّغ أول ما يجهز.",
   },
   loyalty: {
     src: "/videos/services/loyalty.mp4",

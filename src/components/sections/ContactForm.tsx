@@ -23,11 +23,11 @@ function validate(v: Values): Errors {
   if (v.name.trim().length < 2) e.name = "اكتب اسمك.";
   if (!v.email.trim()) e.email = "محتاجين إيميلك عشان نرد عليك.";
   else if (!emailRe.test(v.email.trim()))
-    e.email = "الإيميل ده شكله ناقص حاجة، زي name@example.com.";
+    e.email = "الإيميل ده ناقصه حاجة. اكتبه كده: name@example.com.";
   if (v.business.trim().length < 2) e.business = "اكتب اسم المكان أو البراند.";
   if (!v.service) e.service = "اختار الخدمة.";
   if (v.message.trim().length < 10)
-    e.message = "احكيلنا شوية أكتر (١٠ حروف على الأقل).";
+    e.message = "احكيلنا أكتر شوية (١٠ حروف على الأقل).";
   return e;
 }
 
@@ -309,7 +309,7 @@ ${values.message}`;
           {status === "sending" ? "ثانية واحدة..." : "ابعت على واتساب"}
         </Button>
         <span className="text-xs text-text-faint">
-          هيفتحلك واتساب والرسالة مكتوبة، وانت بس تدوس إرسال.
+          هنفتحلك واتساب والرسالة مكتوبة، وانت بس تدوس إرسال.
         </span>
       </div>
     </form>

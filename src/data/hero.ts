@@ -2,11 +2,13 @@
  * Hero copy (Arabic first). Edit freely.
  */
 export const heroCopy = {
-  label: "بريق، استوديو أدوات ومحتوى",
-  /** desktop shows two lines; phones break the second line once more */
-  headline: ["بنسهّل شغلك،", "وبنخلّي براندك", "يتشاف."],
+  label: "استوديو بريق للحلول التقنية",
+  /** two lines; on phones a line breaks between its parts */
+  headline: [["مش بنواكب", "المستقبل،"], ["إحنا بنصمّمه."]],
   description:
-    "كاشير ومنيو ونداء وولاء للكافيهات والمطاعم، وفيديو وموشن لبراندك، وأتمتة تريّح فريقك. كله من مكان واحد، ومعاك فريق بيرد عليك.",
+    "بريق وكالة بتعمل سيستمات للكافيهات والمطاعم، وفيديو وموشن للبراندات، وأتمتة بالذكاء الاصطناعي.",
+  /** the faint Latin line under the buttons */
+  tags: "CREATIVE · AI",
   primary: { label: "شوف خدماتنا", href: "#services" },
   secondary: { label: "كلّمنا", href: "/contact" },
 } as const;
