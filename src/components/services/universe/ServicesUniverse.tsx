@@ -16,20 +16,20 @@ type Tile = {
   Stage: ComponentType<StageProps>;
   /** subtle per-service light, all from the same blue/chrome family */
   accent: string;
-  /** grid placement: 1 col on phones, 2 from 560px, 3 on desktop (two zig-zag rows, a row of three, then Flow full width) */
+  /** grid placement: 1 col on phones, 2 equal ones from 560px, 3 on desktop (two zig-zag rows, a row of three, then Flow full width) */
   span: string;
 };
 
 /** display order 01 → 08 (the services data uses the same order for the footer and sitemap) */
 const tiles: Tile[] = [
-  { slug: "nedaa", group: "Hospitality", Stage: NedaaStage, accent: "22 119 255", span: "min-[560px]:col-span-2" },
+  { slug: "nedaa", group: "Hospitality", Stage: NedaaStage, accent: "22 119 255", span: "lg:col-span-2" },
   { slug: "loyalty", group: "Hospitality", Stage: LoyaltyStage, accent: "142 162 255", span: "" },
   { slug: "menu", group: "Hospitality", Stage: MenuStage, accent: "102 199 255", span: "" },
-  { slug: "cashier", group: "Hospitality", Stage: CashierStage, accent: "54 223 255", span: "min-[560px]:col-span-2" },
+  { slug: "cashier", group: "Hospitality", Stage: CashierStage, accent: "54 223 255", span: "lg:col-span-2" },
   { slug: "ai-video-ads", group: "Creative", Stage: FilmStage, accent: "200 205 212", span: "" },
   { slug: "ai-motion-graphics", group: "Creative", Stage: MotionStage, accent: "123 140 255", span: "" },
-  { slug: "shopify-store", group: "E-commerce", Stage: StoreStage, accent: "70 170 255", span: "min-[560px]:col-span-2 lg:col-span-1" },
-  { slug: "ai-automation", group: "Automation", Stage: FlowStage, accent: "54 223 255", span: "min-[560px]:col-span-2 lg:col-span-3" },
+  { slug: "shopify-store", group: "E-commerce", Stage: StoreStage, accent: "70 170 255", span: "" },
+  { slug: "ai-automation", group: "Automation", Stage: FlowStage, accent: "54 223 255", span: "lg:col-span-3" },
 ];
 
 const TICK_MS = 750;

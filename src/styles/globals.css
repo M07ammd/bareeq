@@ -58,6 +58,13 @@ html {
   background: var(--color-void);
   color-scheme: dark;
 }
+/* large monitors: everything is sized in rem, so the whole layout grows together instead of sitting small in the middle */
+@media (min-width: 1800px) {
+  html { font-size: 112.5%; }
+}
+@media (min-width: 2400px) {
+  html { font-size: 137.5%; }
+}
 
 body {
   background: transparent;
@@ -464,7 +471,28 @@ label {
 /* a section: transparent so the beam runs behind it, with HUD crosshairs at its corners */
 .section {
   position: relative;
-  padding-block: clamp(5.5rem, 12vh, 9rem);
+  padding-block: 4.25rem;
+}
+/* a page's opening section under the fixed nav (the home hero is a full screen of its own) */
+.page-hero {
+  padding-block: 7.5rem 4.25rem;
+}
+@media (min-width: 768px) {
+  .section { padding-block: clamp(4.75rem, 10vh, 6.5rem); }
+  .page-hero { padding-block: 9rem 5rem; }
+}
+/* desktop: short sections share one height and centre their content; longer ones grow with it */
+@media (min-width: 1024px) {
+  .section,
+  .page-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: min(80svh, 52rem);
+  }
+  .page-hero { min-height: min(100svh, 56rem); }
+  .section > .mx-auto,
+  .page-hero > .mx-auto { width: 100%; }
 }
 .hud-frame {
   position: absolute;

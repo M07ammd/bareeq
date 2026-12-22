@@ -62,13 +62,13 @@ export function ServicePricing({ service }: { service: Service }) {
           })}
         </div>
 
-        <ul className="mt-12 grid gap-6 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           {service.plans.map((plan) => {
             const price = plan.custom ? null : plan.price[period];
             return (
-              <li key={plan.id} className="list-none">
+              <li key={plan.id} className="list-none md:last:odd:col-span-2 lg:last:odd:col-span-1">
                 <article
-                  className={`win lift relative flex h-full flex-col p-8 ${
+                  className={`win lift relative flex h-full flex-col p-6 lg:p-8 ${
                     plan.highlighted ? "shadow-[0_0_0_1px_rgb(102_199_255/0.55),0_30px_80px_-30px_rgb(22_119_255/0.8)]" : ""
                   }`}
                 >
@@ -78,12 +78,12 @@ export function ServicePricing({ service }: { service: Service }) {
                   </p>
 
                   <p
-                    className="mt-6 min-h-[3.5rem] font-display text-lg font-bold text-ice"
+                    className="mt-4 lg:mt-6 lg:min-h-[3.5rem] font-display text-lg font-bold text-ice"
                   >
                     {price ?? CONTACT_FOR_PRICING}
                   </p>
 
-                  <ul className="mt-6 flex-1 space-y-3">
+                  <ul className="mt-4 flex-1 space-y-2.5 lg:mt-6 lg:space-y-3">
                     {plan.features.map((f) => (
                       <li key={f} className="flex gap-3">
                         <span aria-hidden className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-ice shadow-[0_0_8px_rgb(102_199_255)]" />
@@ -95,7 +95,7 @@ export function ServicePricing({ service }: { service: Service }) {
                   <Button
                     href={plan.custom ? `/contact?service=${service.slug}&plan=custom` : subscribeHref(plan.id)}
                     variant={plan.highlighted ? "chrome" : "glass"}
-                    className="mt-8 w-full"
+                    className="mt-6 w-full lg:mt-8"
                   >
                     {plan.custom ? "كلّمنا نظبطها" : siteConfig.paymentProvider ? "اشترك الآن" : "عايز الباقة دي"}
                   </Button>
