@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/data/site-config";
 
-export const SHARE_IMAGE = { url: "/brand/share.jpg", width: 1200, height: 630, alt: "BAREEQ" };
+export const SHARE_IMAGE = { url: "/brand/share-card.jpg", width: 1200, height: 630, alt: "BAREEQ" };
 
 /** Builds consistent page metadata. Canonical is only emitted when a production domain is configured. */
 export function buildMetadata(opts: {
