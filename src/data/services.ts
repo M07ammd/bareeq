@@ -32,7 +32,10 @@ export type Service = {
   icon: IconKey;
   /** card + hero photo (Unsplash CDN). Swap for brand work any time. */
   image: { src: string; alt: string };
+  /** the browser tab and Google: short, the brand is added after it */
   seoTitle: string;
+  /** the bold line of a shared link */
+  shareTitle: string;
   seoDescription: string;
   /** optional privacy note shown prominently (used by location-based marketing) */
   notice?: string;
@@ -149,7 +152,8 @@ export const services: Service[] = [
     },
     icon: "queue",
     image: { src: unsplash("photo-1766072972117-f3b61a0ccd54"), alt: "كود QR على ترابيزة في كافيه" },
-    seoTitle: "Nedaa | تنبيه الزبون لما طلبه يجهز للكافيهات والمطاعم | BAREEQ",
+    seoTitle: "Nedaa لنداء الطلبات",
+    shareTitle: "نداء: طلبك جاهز؟ موبايلك هيقولّك",
     seoDescription:
       "Nedaa للكافيهات والمطاعم: الزبون يمسح الـ QR ويتابع طلبه من موبايله من غير أبليكيشن، وتليفونه يرنّ أول ما الطلب يجهز.",
   },
@@ -214,7 +218,8 @@ export const services: Service[] = [
     },
     icon: "card",
     image: { src: unsplash("photo-1726056652605-c4cf751ec0df"), alt: "إيد ماسكة موبايل" },
-    seoTitle: "Loyalty | كروت أختام رقمية في محفظة الموبايل | BAREEQ",
+    seoTitle: "Loyalty لكروت الولاء",
+    shareTitle: "ولاء: كل زيارة بتقرّب الهدية",
     seoDescription:
       "Loyalty كروت أختام رقمية للكافيهات والمطاعم على Apple Wallet و Google Wallet، والمكافأة تتفتح لوحدها لما الأختام تكمل.",
   },
@@ -282,7 +287,8 @@ export const services: Service[] = [
     ],
     icon: "menu",
     image: { src: unsplash("photo-1607013251379-e6eecfffe234"), alt: "برجر بالجبنة على سطح داكن" },
-    seoTitle: "Menu | المنيو الرقمي والطلب من الترابيزة للمطاعم والكافيهات | BAREEQ",
+    seoTitle: "Menu المنيو الرقمي",
+    shareTitle: "Menu: المنيو بتاعك على موبايل زبونك",
     seoDescription:
       "منيو رقمي بشكل مطعمك: الزبون يمسح الـ QR، يشوف الأصناف بالصور والأسعار، يختار الإضافات، ويطلب من الترابيزة.",
   },
@@ -344,7 +350,8 @@ export const services: Service[] = [
     ],
     icon: "pos",
     image: { src: unsplash("photo-1556742393-d75f468bfcb0"), alt: "باريستا بيستخدم تابلت الكاشير على كاونتر خشب" },
-    seoTitle: "Cashier | سيستم كاشير للكافيهات والمطاعم في مصر | BAREEQ",
+    seoTitle: "Cashier سيستم كاشير",
+    shareTitle: "Cashier: كاشير سريع، وشغّال من غير نت",
     seoDescription:
       "سيستم كاشير عربي للكافيهات والمطاعم: سريع على التاتش، شغّال من غير نت، ورديات ودرج وصلاحيات، وتنبيهات وملخص يومي لصاحب المحل على الواتساب.",
   },
@@ -402,7 +409,8 @@ export const services: Service[] = [
     ],
     icon: "film",
     image: { src: unsplash("photo-1612548403247-aa2873e9422d"), alt: "كاميرا تصوير احترافية على حامل" },
-    seoTitle: "Film | إعلانات فيديو للمنتجات | BAREEQ",
+    seoTitle: "Film لإعلانات الفيديو",
+    shareTitle: "Film: إعلان سينمائي لمنتجك",
     seoDescription:
       "إعلانات فيديو ومشاهد للمنتجات بشكل سينمائي، من الفكرة والسكريبت لحد النسخة النهائية الجاهزة للسوشيال.",
   },
@@ -460,7 +468,8 @@ export const services: Service[] = [
     ],
     icon: "motion",
     image: { src: "/images/services/ai-motion-graphics.jpg", alt: "شكل ثلاثي الأبعاد متموج بلمعة معدنية على خلفية داكنة" },
-    seoTitle: "Motion | موشن جرافيك وأنيميشن | BAREEQ",
+    seoTitle: "Motion للموشن جرافيك",
+    shareTitle: "Motion: خلّي براندك يتحرك",
     seoDescription:
       "موشن جرافيك وأنيميشن لوجو ومحتوى متحرك للسوشيال ميديا بهوية براندك.",
   },
@@ -520,7 +529,8 @@ export const services: Service[] = [
     ],
     icon: "store",
     image: { src: unsplash("photo-1601972599720-36938d4ecd31"), alt: "إيد ماسكة موبايل عليه متجر إلكتروني" },
-    seoTitle: "Store | تصميم وبناء متاجر Shopify | BAREEQ",
+    seoTitle: "Store لمتاجر Shopify",
+    shareTitle: "Store: متجرك جاهز يبيع",
     seoDescription:
       "نبني متجرك على Shopify بشكل براندك، مع المنتجات والدفع والشحن، ونسلّمهولك وندرّبك تديره بنفسك.",
   },
@@ -577,7 +587,8 @@ export const services: Service[] = [
     ],
     icon: "flow",
     image: { src: unsplash("photo-1680783954745-3249be59e527"), alt: "إيد روبوت وإيد إنسان بيقربوا من بعض" },
-    seoTitle: "Flow | أتمتة الشغل وشات بوت للبيزنس | BAREEQ",
+    seoTitle: "Flow لأتمتة الشغل",
+    shareTitle: "Flow: سيب الشغل المتكرر علينا",
     seoDescription:
       "أتمتة للمهام المتكررة وشات بوت يرد على زباينك، معمولين على مقاس شغلك عشان فريقك يتفرغ للي يفرق.",
   },
