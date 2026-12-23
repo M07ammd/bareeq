@@ -4,7 +4,8 @@ import { ProcessSection } from "@/components/sections/ProcessSection";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 
 export const metadata = buildMetadata({
-  title: "مين إحنا | BAREEQ",
+  title: "مين إحنا",
+  shareTitle: "مين بريق؟",
   description:
     "بريق فريق صغير بيعمل أدوات للكافيهات والمطاعم، وفيديو وموشن للبراندات، وأتمتة للشغل المتكرر.",
   path: "/about",

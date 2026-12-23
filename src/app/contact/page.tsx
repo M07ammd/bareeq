@@ -6,7 +6,8 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { SocialRow, WhatsAppIcon, whatsappHref } from "@/components/ui/SocialIcons";
 
 export const metadata = buildMetadata({
-  title: "كلّمنا | ابدأ مشروعك مع BAREEQ",
+  title: "كلّمنا",
+  shareTitle: "احكيلنا عن مشروعك",
   description: "احكيلنا عن مشروعك ونرد عليك. أدوات للكافيهات والمطاعم، فيديو وموشن، وأتمتة.",
   path: "/contact",
 });

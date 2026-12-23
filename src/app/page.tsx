@@ -8,9 +8,9 @@ import { ContactCTA } from "@/components/sections/ContactCTA";
 import { Scene } from "@/components/animations/Scene";
 
 export const metadata = buildMetadata({
-  title: "BAREEQ | كاشير ومنيو ونداء وولاء للكافيهات، وفيديو وموشن وأتمتة",
+  shareTitle: "بريق: شغل أذكى، وزباين أكتر رضا",
   description:
-    "بريق بيعمل أدوات للكافيهات والمطاعم (كاشير، منيو رقمي، نداء للطلبات، كارت ولاء)، وإعلانات فيديو وموشن جرافيك، وأتمتة للشغل المتكرر.",
+    "كاشير ومنيو رقمي ونداء للطلبات وكارت ولاء للكافيهات والمطاعم. ومعاهم فيديو وموشن لبراندك، وأتمتة تشيل عنك الشغل المتكرر.",
   path: "/",
 });
 

@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!service) return {};
   return buildMetadata({
     title: service.seoTitle,
+    shareTitle: service.shareTitle,
     description: service.seoDescription,
     path: `/services/${service.slug}`,
   });
