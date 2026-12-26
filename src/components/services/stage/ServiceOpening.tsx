@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Button } from "@/components/ui/Button";
 import type { Service } from "@/data/services";
+import { siteConfig } from "@/data/site-config";
 import { ArcLine, Star } from "./Arc";
 import { SoloStage } from "./SoloStage";
 import { away, items } from "./items";
@@ -13,6 +14,8 @@ import { away, items } from "./items";
 export function ServiceOpening({ service }: { service: Service }) {
   const now = items.findIndex(({ slug }) => slug === service.slug);
   const { id, name, em } = items[now];
+  const appUrl = siteConfig.apps[service.slug];
+  const video = service.app?.demoYoutubeId;
   const [price, period] = service.plans[0]?.price.monthly?.split(" / ") ?? [];
 
   return (
@@ -32,8 +35,8 @@ export function ServiceOpening({ service }: { service: Service }) {
         <p>{service.tagline}</p>
         <div className="solo-act">
           <Button href="#plans">شوف الباقات</Button>
-          <Button href="/contact" variant="glass">
-            كلّمنا
+          <Button href={video ? "#demo" : "/contact"} variant="glass">
+            {video ? "شوف الفيديو" : "كلّمنا"}
           </Button>
           {price && (
             <span className="solo-price">
@@ -42,6 +45,11 @@ export function ServiceOpening({ service }: { service: Service }) {
             </span>
           )}
         </div>
+        {appUrl && (
+          <a href={`${appUrl}/login`} target="_blank" rel="noopener noreferrer" className="solo-login">
+            مشترك معانا؟ <b>ادخل لوحة التحكم</b>
+          </a>
+        )}
       </div>
 
       <nav aria-label="باقي الخدمات" className="svc-names">
