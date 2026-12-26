@@ -2,7 +2,7 @@
  * The Creative Lab films on the home page: BAREEQ's own concept pieces (not client work, and labelled so).
  *
  * Files live in /public/showcase: `<id>.mp4` (720p), `<id>-sm.mp4` (480p, phones) and `<id>.webp` (cover).
- * Nothing but the covers is downloaded until the visitor presses play.
+ * The first film is downloaded when the visitor comes near the section, the others when they are pressed.
  */
 export type ShowcaseItem = {
   id: string;

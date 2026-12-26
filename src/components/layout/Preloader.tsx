@@ -31,7 +31,7 @@ export function Preloader() {
         <div className="preloader-beam" />
         <div className="preloader-mark">
           {/* eslint-disable-next-line @next/next/no-img-element -- must paint before React loads */}
-          <img src="/brand/logo-b.webp" alt="" width={900} height={693} className="preloader-logo" fetchPriority="high" />
+          <img src="/brand/logo-b-small.webp" alt="" width={360} height={277} className="preloader-logo" fetchPriority="high" />
           {/* the glint: a bar of light, clipped to the logo's own shape */}
           <span className="preloader-glint" />
         </div>
