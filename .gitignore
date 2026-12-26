@@ -52,6 +52,8 @@ yarn-error.log*
 !public/videos/services/*.mp4
 # ...and the Creative Lab films on the home page (src/data/showcase.ts)
 !public/showcase/*.mp4
+# ...and the films on the service pages (src/data/work.ts)
+!public/work/*.mp4
 Reference/
 Assets/
 
