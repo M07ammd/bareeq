@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { Bolts, LIGHT, cable } from "./electric";
 import { readMark } from "../mark";
 import { rest } from "../rest";
+import { crisp, sharpness } from "../sharp";
 import { stations, type Kit, type Move } from "./stations";
 
 const FILES = "/hero/core/";
@@ -96,7 +97,6 @@ type Options = {
  * down its cables to the six things Bareeq makes, which come on one after another.
  */
 export async function createCore({ canvas, stage, still, onPick, onReady }: Options): Promise<Core> {
-  const small = window.innerWidth < 768;
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -112,14 +112,15 @@ export async function createCore({ canvas, stage, still, onPick, onReady }: Opti
     });
     const map = new THREE.Texture();
     map.colorSpace = THREE.SRGBColorSpace;
-    map.anisotropy = 4;
+    map.anisotropy = 16;
     waiting.push(done);
     maps.push(map);
     return map;
   };
-  const films = loader.loadAsync(`${FILES}films.webp`);
+  const films = loader.loadAsync(`${FILES}films-2.webp`);
   const [mark, filmSheet] = await Promise.all([readMark(), films]);
   filmSheet.colorSpace = THREE.SRGBColorSpace;
+  filmSheet.anisotropy = 16;
 
   const scene = new THREE.Scene();
   const world = new THREE.Group();
@@ -199,7 +200,7 @@ export async function createCore({ canvas, stage, still, onPick, onReady }: Opti
   const starSmall = mark.star.clone();
   starSmall.computeBoundingBox();
   starSmall.scale(...(Array(3).fill(1 / (starSmall.boundingBox!.max.x - starSmall.boundingBox!.min.x)) as [number, number, number]));
-  const station = ({ id, build, at: [x, z], way, pad }: (typeof stations)[number], i: number) => {
+  const station = ({ id, build, at: [x, z], way, pad, big }: (typeof stations)[number], i: number) => {
     const metals: THREE.MeshStandardMaterial[] = [];
     const lights: { material: THREE.MeshBasicMaterial; color: THREE.Color }[] = [];
     const kit: Kit = {
@@ -210,16 +211,20 @@ export async function createCore({ canvas, stage, still, onPick, onReady }: Opti
         metals.push(m);
         return m;
       },
-      lit: (map, color = "#ffffff") => {
+      lit: (map, color = "#ffffff", power = 1) => {
         const material = new THREE.MeshBasicMaterial({ map, color: "#000000", toneMapped: false });
-        lights.push({ material, color: new THREE.Color(color) });
+        if (map) crisp(material);
+        lights.push({ material, color: new THREE.Color(color).multiplyScalar(power) });
         return material;
       },
     };
     const group = new THREE.Group();
     group.position.set(x, 0, z);
     group.rotation.y = -x * 0.055;
-    const move: Move = build(kit, group);
+    const thing = new THREE.Group();
+    thing.scale.setScalar(big);
+    group.add(thing);
+    const move: Move = build(kit, thing);
     const plate = new THREE.Mesh(new THREE.CylinderGeometry(pad, pad + 0.05, 0.06, 6).rotateY(Math.PI / 6).scale(1, 1, 0.8), kit.metal("#2a3b5e", 0.3));
     plate.position.y = 0.02;
     group.add(plate);
@@ -252,6 +257,7 @@ export async function createCore({ canvas, stage, still, onPick, onReady }: Opti
   const onStar = () => star.position.clone();
 
   /* where it is on the page */
+  const sharp = sharpness(() => layout());
   const place = { w: 1, h: 1, x: 0, y: 0 };
   const layout = () => {
     const c = canvas.getBoundingClientRect();
@@ -262,7 +268,7 @@ export async function createCore({ canvas, stage, still, onPick, onReady }: Opti
     camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(c.height / perUnit / 2 / FAR));
     camera.aspect = c.width / c.height;
     camera.setViewOffset(c.width, c.height, c.width / 2 - (s.left - c.left + s.width / 2), c.height / 2 - (s.top - c.top + s.height / 2), c.width, c.height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.75 : 1.5));
+    renderer.setPixelRatio(sharp.ratio(c.width, c.height));
     renderer.setSize(c.width, c.height, false);
   };
 
@@ -412,14 +418,16 @@ export async function createCore({ canvas, stage, still, onPick, onReady }: Opti
   let shown = true;
   const tick = (now: number) => {
     raf = requestAnimationFrame(tick);
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const ms = now - last;
     last = now;
-    frame(dt);
+    sharp.frame(ms);
+    frame(Math.min(0.05, ms / 1000));
   };
   const wake = () => {
     cancelAnimationFrame(raf);
     if (still || !shown || document.hidden) return;
     last = performance.now();
+    sharp.wake();
     raf = requestAnimationFrame(tick);
   };
   const watch = new IntersectionObserver(([entry]) => {

@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { LIGHT } from "@/components/hero/core/electric";
+import { sharpness } from "@/components/hero/sharp";
 import { NOT_REFLECTED, createKit } from "./kit";
 import { models, type ModelId, type Move } from "./models";
 
@@ -96,8 +97,7 @@ export async function createShow({ canvas, first, still, onSwipe, onReady }: Opt
   };
 
   /* where it is on the page. The numbers match .svc-stage in globals.css. */
-  /** Goes down in steps on a graphics card that cannot keep up. */
-  let quality = 1;
+  const sharp = sharpness(() => layout());
   const place = { w: 1, h: 1, unit: 1, edge: 12 };
   const layout = () => {
     const [w, h] = [canvas.clientWidth, canvas.clientHeight];
@@ -109,7 +109,7 @@ export async function createShow({ canvas, first, still, onSwipe, onReady }: Opt
     camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(h / unit / 2 / FAR));
     camera.aspect = w / h;
     camera.setViewOffset(w, h, 0, h / 2 - floor, w, h);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, wide ? 1.5 : 2) * quality);
+    renderer.setPixelRatio(sharp.ratio(w, h));
     renderer.setSize(w, h, false);
   };
 
@@ -213,27 +213,18 @@ export async function createShow({ canvas, first, still, onSwipe, onReady }: Opt
   let raf = 0;
   let last = 0;
   let shown = false;
-  let sum = 0;
-  let count = 0;
   const tick = (now: number) => {
     raf = requestAnimationFrame(tick);
     const ms = now - last;
     last = now;
-    // two seconds of slow frames, and it is drawn with fewer pixels
-    if (ms < 120 && ++count) sum += ms;
-    if (sum > 2000) {
-      if (sum / count > 20 && quality > 0.7) {
-        quality -= 0.12;
-        layout();
-      }
-      sum = count = 0;
-    }
+    sharp.frame(ms);
     frame(Math.min(0.05, ms / 1000));
   };
   const wake = () => {
     cancelAnimationFrame(raf);
     if (still || !shown || document.hidden) return;
     last = performance.now();
+    sharp.wake();
     raf = requestAnimationFrame(tick);
   };
   const watch = new IntersectionObserver(([entry]) => {

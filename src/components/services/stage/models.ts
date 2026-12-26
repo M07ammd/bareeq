@@ -12,7 +12,7 @@ const soft = (t: number) => THREE.MathUtils.smoothstep(t, 0, 1);
 /** Nedaa: the order is ready, so the bell shakes, the phone rings and the number is on the TV. */
 const nedaa: Build = async (kit, g) => {
   const { put, chrome, dark } = kit;
-  const [tvMap, phoneMap] = await Promise.all([kit.picture("nedaa-tv"), kit.picture("nedaa-ready")]);
+  const [tvMap, phoneMap] = await Promise.all([kit.picture("nedaa-tv"), kit.picture("nedaa-ready-2")]);
   const tv = kit.device(tvMap, 4.7, 2.68, { d: 0.14, r: 0.1, rim: 0.06, power: 0.8 });
   tv.position.set(-1.15, 2.35, -1.5);
   tv.rotation.y = 0.3;
@@ -59,7 +59,7 @@ const nedaa: Build = async (kit, g) => {
 /** Loyalty: ten stamps round the card on the phone, and the seven the customer has are lit. */
 const loyalty: Build = async (kit, g) => {
   const { put, chrome, mark } = kit;
-  const phone = kit.device(await kit.picture("loyalty-phone"), 2.05, 3.85, { power: 0.92 });
+  const phone = kit.device(await kit.picture("loyalty-phone-2"), 2.05, 3.85, { power: 0.92 });
   phone.position.set(0.1, 2.12, 0.2);
   phone.rotation.set(-0.04, 0.32, -0.05);
   g.add(phone);
@@ -122,7 +122,7 @@ const cashier: Build = async (kit, g) => {
   const { put, chrome, dark, black } = kit;
   const logo = new Image();
   logo.src = "/brand/logo-b-small.webp";
-  const [screen] = await Promise.all([kit.picture("cashier"), logo.decode()]);
+  const [screen] = await Promise.all([kit.picture("cashier-2"), logo.decode()]);
   const till = kit.device(screen, 4.75, 3.6, { d: 0.17, r: 0.12, rim: 0.09, power: 1.12 });
   till.position.set(-0.45, 2.45, 0.1);
   till.rotation.set(-0.12, 0.26, 0);

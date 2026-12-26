@@ -7,7 +7,7 @@ export type Kit = {
   /** Shiny metal; its reflections come up with the station's power. */
   metal: (color: string, roughness: number, metalness?: number) => THREE.MeshStandardMaterial;
   /** A picture that lights up with the station's power. */
-  lit: (map: THREE.Texture | null, color?: string) => THREE.MeshBasicMaterial;
+  lit: (map: THREE.Texture | null, color?: string, power?: number) => THREE.MeshBasicMaterial;
   texture: (name: string) => THREE.Texture;
   star: THREE.BufferGeometry;
 };
@@ -56,7 +56,7 @@ const cashier: Builder = (kit, group) => {
   top.rotation.x = -0.24;
   put(top, box(1.92, 1.47, 0.1, 0.05), kit.metal("#c8cdd4", 0.15));
   put(top, face(1.86, 1.41, 0.07), kit.metal("#05070c", 0.2), 0, 0, 0.0515);
-  put(top, face(1.78, 1.33, 0.04), kit.lit(kit.texture("cashier")), 0, 0, 0.056);
+  put(top, face(1.78, 1.33, 0.04), kit.lit(kit.texture("cashier-2"), "#ffffff", 1.2), 0, 0, 0.056);
   group.add(top);
   // the receipt printer, with a receipt that comes out when the power does
   put(group, box(0.5, 0.36, 0.5, 0.07), dark, 1.2, 0.2, 0.3);
@@ -68,7 +68,7 @@ const cashier: Builder = (kit, group) => {
 };
 
 const menu: Builder = (kit, group) => {
-  const p = phone(kit, "menu", 2.15);
+  const p = phone(kit, "menu-2", 2.15);
   p.position.set(0, 1.18, 0);
   p.rotation.x = -0.12;
   group.add(p);
@@ -77,7 +77,7 @@ const menu: Builder = (kit, group) => {
 };
 
 const nedaa: Builder = (kit, group) => {
-  const p = phone(kit, "nedaa", 1.75);
+  const p = phone(kit, "nedaa-2", 1.75);
   p.position.set(0, 1.0, 0);
   p.rotation.x = -0.14;
   group.add(p);
@@ -163,12 +163,12 @@ const chat: Builder = (kit, group) => {
   };
 };
 
-/** Where each station stands on the board (x to the right, z towards the visitor) and the way its cable takes. */
-export const stations: { id: string; build: Builder; at: [number, number]; way: [number, number][]; pad: number }[] = [
-  { id: "cashier", build: cashier, at: [-1.95, 2.55], way: [[-0.75, 0.55], [-1.1, 1.0], [-1.7, 1.5], [-1.95, 2.0]], pad: 1.05 },
-  { id: "menu", build: menu, at: [3.05, -1.75], way: [[0.95, -0.2], [1.7, -0.45], [2.5, -0.95], [3.0, -1.35]], pad: 0.8 },
-  { id: "nedaa", build: nedaa, at: [2.05, 2.55], way: [[0.75, 0.55], [1.1, 1.0], [1.75, 1.5], [2.05, 2.05]], pad: 0.8 },
-  { id: "loyalty", build: loyalty, at: [4.35, 0.75], way: [[1.0, 0.2], [1.9, 0.35], [2.8, 0.7], [3.6, 0.75]], pad: 0.9 },
-  { id: "film", build: film, at: [-3.0, -1.95], way: [[-0.95, -0.2], [-1.7, -0.45], [-2.5, -0.95], [-2.9, -1.4]], pad: 1.1 },
-  { id: "chat", build: chat, at: [-4.35, 0.75], way: [[-1.0, 0.2], [-1.9, 0.35], [-2.8, 0.7], [-3.6, 0.75]], pad: 0.9 },
+/** Where each station stands on the board (x to the right, z towards the visitor), the way its cable takes, and how much larger it stands than it was drawn. */
+export const stations: { id: string; build: Builder; at: [number, number]; way: [number, number][]; pad: number; big: number }[] = [
+  { id: "cashier", build: cashier, at: [-2.05, 2.5], way: [[-0.75, 0.55], [-1.1, 1.0], [-1.75, 1.5], [-2.05, 1.95]], pad: 1.05, big: 1.24 },
+  { id: "menu", build: menu, at: [3.35, -2.1], way: [[0.95, -0.2], [1.7, -0.45], [2.6, -1.1], [3.25, -1.7]], pad: 0.8, big: 1.24 },
+  { id: "nedaa", build: nedaa, at: [1.95, 2.6], way: [[0.75, 0.55], [1.1, 1.0], [1.7, 1.5], [1.95, 2.1]], pad: 0.8, big: 1.26 },
+  { id: "loyalty", build: loyalty, at: [4.35, 1.0], way: [[1.0, 0.2], [1.9, 0.4], [2.8, 0.85], [3.6, 1.0]], pad: 0.9, big: 1 },
+  { id: "film", build: film, at: [-3.5, -2.0], way: [[-0.95, -0.2], [-1.7, -0.45], [-2.7, -1.0], [-3.35, -1.5]], pad: 1.1, big: 1.1 },
+  { id: "chat", build: chat, at: [-4.35, 0.75], way: [[-1.0, 0.2], [-1.9, 0.35], [-2.8, 0.7], [-3.6, 0.75]], pad: 0.9, big: 1 },
 ];

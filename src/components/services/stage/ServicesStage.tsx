@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { useReducedMotion } from "motion/react";
 import { getService } from "@/data/services";
 import type { ModelId } from "./models";
@@ -32,16 +32,22 @@ const EVERY = 4;
 const PICKED = 9;
 const FIRST = items.findIndex(({ id }) => id === "cashier");
 
-const Star = () => (
-  <svg aria-hidden viewBox="0 0 24 24" className="svc-star">
+const HALF = items.length / 2;
+const round = (i: number) => ((i % items.length) + items.length) % items.length;
+/** How many names lie between this one and the chosen one, the short way round: -4 to 3, and more is further left. */
+const away = (i: number, turn: number) => round(i - turn + HALF) - HALF;
+
+const Star = ({ className = "svc-star" }) => (
+  <svg aria-hidden viewBox="0 0 24 24" className={className}>
     <path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0z" />
   </svg>
 );
 
 /**
  * The home page's services: one stage, one service on it at a time. Pressing a name, or pushing the scene aside,
- * brings the next one, and it also changes by itself every few seconds. The filling button is that clock: it stops
- * while the text is pointed at, something is focused or the scene is held (globals.css). three.js loads after the opening scene has played, or as soon as the stage is on screen.
+ * brings the next one, and it also changes by itself every few seconds. The names stand on an arc of light that turns
+ * until the chosen one is under the star. The light running from the star to the next name is the clock: it stops
+ * while the text or a name is pointed at, something is focused or the scene is held (globals.css). three.js loads after the opening scene has played, or as soon as the stage is on screen.
  * Without WebGL each service is a picture, and with reduced motion nothing slides or moves.
  */
 export function ServicesStage() {
@@ -49,18 +55,23 @@ export function ServicesStage() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const show = useRef<Show | null>(null);
   const now = useRef(FIRST);
-  const [active, setActive] = useState(FIRST);
+  /** How far the arc has turned, and how far it had before. It only grows or shrinks, so it never runs back the long way. */
+  const [[turn, was], setTurn] = useState([FIRST, FIRST]);
+  const active = round(turn);
+  const names = useRef<HTMLDivElement>(null);
+  const finger = useRef({ from: 0, by: 0, down: false });
   const [touched, setTouched] = useState(false);
   const [seen, setSeen] = useState(false);
   const [state, setState] = useState<"waiting" | "ready" | "picture">("waiting");
 
   /** `way` is the side the new one comes from. The names run right to left, so a later one comes from the left. */
   const go = useCallback((i: number, way?: number, byItself = false) => {
-    const next = (i + items.length) % items.length;
+    const next = round(i);
     if (next === now.current) return;
-    show.current?.pick(items[next].id, way ?? (next > now.current ? -1 : 1));
+    const by = away(next, now.current);
+    show.current?.pick(items[next].id, way ?? (by > 0 ? -1 : 1));
     now.current = next;
-    setActive(next);
+    setTurn(([at]) => [at + by, at]);
     setTouched(!byItself);
   }, []);
 
@@ -114,6 +125,20 @@ export function ServicesStage() {
       show.current = null;
     };
   }, [reduced, go]);
+
+  /* the arc follows a finger, and a clear push turns it by one name */
+  const hold = (e: PointerEvent) => Object.assign(finger.current, { from: e.clientX, by: 0, down: true });
+  const pull = (e: PointerEvent) => {
+    if (!finger.current.down || e.pointerType === "mouse") return;
+    finger.current.by = e.clientX - finger.current.from;
+    names.current?.style.setProperty("--pull", `${finger.current.by * 0.7}px`);
+  };
+  const drop = (e: PointerEvent) => {
+    const { by, down } = finger.current;
+    finger.current.down = false;
+    names.current?.style.removeProperty("--pull");
+    if (down && e.type === "pointerup" && Math.abs(by) > 36) go(now.current + Math.sign(by));
+  };
 
   return (
     <div
@@ -169,12 +194,55 @@ export function ServicesStage() {
         })}
       </div>
 
-      <div role="group" aria-label="خدمات بريق" className="svc-names">
-        {items.map(({ id, short }, i) => (
-          <button key={id} type="button" aria-pressed={i === active} onClick={() => go(i)} className="svc-pick">
-            {short}
-          </button>
-        ))}
+      <div
+        ref={names}
+        role="group"
+        aria-label="خدمات بريق"
+        className="svc-names"
+        onPointerDown={hold}
+        onPointerMove={pull}
+        onPointerUp={drop}
+        onPointerCancel={drop}
+        onPointerLeave={drop}
+      >
+        {/* one unit wide is one name further, one unit high is one --drop */}
+        <svg aria-hidden viewBox="0 0 9 20.25" preserveAspectRatio="none" className="svc-line">
+          <linearGradient id="svc-light">
+            <stop offset="0.02" stopColor="#66c7ff" stopOpacity="0" />
+            <stop offset="0.3" stopColor="#66c7ff" stopOpacity="0.5" />
+            <stop offset="0.5" stopColor="#dff3ff" stopOpacity="0.85" />
+            <stop offset="0.7" stopColor="#66c7ff" stopOpacity="0.5" />
+            <stop offset="0.98" stopColor="#66c7ff" stopOpacity="0" />
+          </linearGradient>
+          <path d="M0 20.25Q4.5 -20.25 9 20.25" stroke="url(#svc-light)" />
+        </svg>
+        <svg key={`run-${turn}`} aria-hidden viewBox="0 0 1 1" preserveAspectRatio="none" className="svc-run">
+          <path d="M1 0Q.5 0 0 1" />
+        </svg>
+        <Star key={turn} className="svc-hub" />
+        {items.map(({ id, short }, i) => {
+          const k = away(i, turn);
+          return (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={i === active}
+              data-far={Math.abs(k)}
+              // it left the arc at one end and comes back at the other: no flying across
+              data-round={k - away(i, was) !== was - turn || undefined}
+              style={{ "--k": k } as CSSProperties}
+              onClick={() => go(i)}
+              onFocus={(e) => {
+                // on a phone only three names show: a keyboard that reaches another one brings it in
+                const { left, right } = e.currentTarget.getBoundingClientRect();
+                if ((left < 0 || right > window.innerWidth) && e.currentTarget.matches(":focus-visible")) go(i);
+              }}
+              className="svc-pick"
+            >
+              <span>{short}</span>
+            </button>
+          );
+        })}
       </div>
       <p aria-live="polite" className="sr-only">
         {touched ? `${items[active].name}: ${getService(items[active].slug)?.short}` : ""}

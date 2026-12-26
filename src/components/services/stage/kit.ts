@@ -3,6 +3,7 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 import { LIGHT } from "@/components/hero/core/electric";
 import { readMark } from "@/components/hero/mark";
 import { rest } from "@/components/hero/rest";
+import { crisp } from "@/components/hero/sharp";
 
 /* The tools every service on the stage is built with: chrome, gloss, devices with their real screens, light. */
 
@@ -141,7 +142,7 @@ export async function createKit(renderer: THREE.WebGLRenderer) {
   const picture = async (name: string) => {
     const map = await loader.loadAsync(`${FILES}${name}.webp`);
     map.colorSpace = THREE.SRGBColorSpace;
-    map.anisotropy = 8;
+    map.anisotropy = 16;
     renderer.initTexture(map);
     return map;
   };
@@ -161,7 +162,7 @@ export async function createKit(renderer: THREE.WebGLRenderer) {
       if (a < b) uv.setY(i, 1 - ((1 - uv.getY(i)) * a) / b);
       else uv.setX(i, 0.5 + ((uv.getX(i) - 0.5) * b) / a);
     }
-    put(g, screen, lit(map, power), 0, 0, z + 0.006);
+    put(g, screen, crisp(lit(map, power)), 0, 0, z + 0.006);
     put(g, face(sw, sh, corner), light("#ffffff", 1, sheen), 0, 0, z + 0.01).layers.set(NOT_REFLECTED);
     return g;
   };
