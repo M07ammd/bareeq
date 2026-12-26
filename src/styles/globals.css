@@ -1323,6 +1323,7 @@ body:has(.ribbon-layer) .win { background: linear-gradient(180deg, rgb(14 23 42 
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  text-shadow: none;
 }
 /* clip: the canvas is a little wider than the list, and on some screens wider than the page */
 .tale { position: relative; overflow-x: clip; padding: 5.5rem 1.25rem 4rem; }
@@ -1454,6 +1455,125 @@ body:has(.ribbon-layer) .win { background: linear-gradient(180deg, rgb(14 23 42 
 .work-credits a { text-decoration: underline; text-decoration-color: rgb(147 161 181 / 0.4); text-underline-offset: 0.25em; }
 .work-credits a:hover { color: #dff3ff; }
 @media (min-width: 768px) { .work-credits { margin-top: 3rem; } }
+
+/* the page about us (sections/about/): the logo's star in two halves, that meet as the page scrolls. Everything on the page stands on one line down its middle: the cut of the star */
+.halves, .deal, .meet { --u: 0.94rem; text-align: center; }
+.halves { position: relative; height: 230svh; }
+.halves-view { position: sticky; top: 0; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 1fr); justify-content: center; column-gap: 1.25rem; height: 100svh; min-height: 40rem; padding: 6.4rem 1.25rem 5.6rem; overflow: clip; }
+.halves-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.7s; pointer-events: none; }
+.halves-view canvas[data-ready] { opacity: 1; }
+.halves-head { position: relative; z-index: 1; grid-column: 1 / -1; display: grid; justify-items: center; transition: opacity 0.5s, transform 0.7s var(--ease-out-expo); }
+.halves-head h1 { margin-top: 0.4rem; font-size: clamp(2.05rem, 10vw, 3.6rem); font-weight: 800; line-height: 1.4; text-wrap: balance; }
+.halves-spot { position: relative; grid-column: 1 / -1; margin-block: 1rem 1.4rem; }
+/* no WebGL: a picture of the open star, and of the joined one */
+.halves-spot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity 0.6s; }
+.halves-spot img + img, .halves[data-met] .halves-spot img:first-child { opacity: 0; }
+.halves[data-met] .halves-spot img + img { opacity: 1; }
+.half { position: relative; z-index: 1; transition: opacity 0.45s, transform 0.7s var(--ease-out-expo); }
+.half h2 { white-space: nowrap; font-size: clamp(1rem, 5.6vw, 2rem); font-weight: 800; line-height: 1.5; color: #f4f6fa; }
+.half p { margin-top: 0.2rem; font-size: 1rem; line-height: 1.7; color: #b9c5d6; text-wrap: balance; }
+.half ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.1rem 0.9rem; max-width: 11.5rem; margin: 0.5rem auto 0; }
+.half a { display: inline-block; padding-block: 0.3rem; font-size: 0.95rem; font-weight: 700; color: #9fdcff; text-decoration: underline; text-decoration-color: rgb(102 199 255 / 0.35); text-underline-offset: 0.35em; transition: color 0.2s, text-decoration-color 0.2s; }
+.half a:hover { color: #fff; text-decoration-color: currentColor; }
+.halves-end { position: absolute; z-index: 1; inset-inline: 1.25rem; bottom: 6.6rem; display: grid; justify-items: center; opacity: 0; transform: translateY(1.4rem); transition: opacity 0.4s, transform 0.7s var(--ease-out-expo); pointer-events: none; }
+.halves-end h2 { font-size: clamp(1.75rem, 8.4vw, 3.2rem); font-weight: 800; line-height: 1.4; text-wrap: balance; }
+.halves-end p { max-width: 36rem; margin-top: 0.5rem; font-size: 1.05rem; line-height: 1.8; color: #b9c5d6; text-wrap: balance; }
+.halves[data-met] :is(.halves-head, .half) { opacity: 0; transform: translateY(-1.2rem); visibility: hidden; transition: opacity 0.3s, transform 0.5s, visibility 0s 0.3s; }
+.halves[data-met] .halves-spot { position: absolute; grid-area: auto; inset: 13% 0 41%; margin: 0; }
+.halves[data-met] .halves-end { opacity: 1; transform: none; transition-delay: 0.15s; }
+.deal { padding: 5rem 1.25rem 4rem; }
+.deal > h2 { font-size: 1.2rem; font-weight: 700; color: #9fdcff; }
+.deal li { position: relative; padding-block: 1.8rem; }
+.deal li + li::before { content: ""; position: absolute; top: 0; left: 50%; width: min(26rem, 80%); height: 1px; transform: translateX(-50%); background: linear-gradient(to left, transparent, rgb(159 220 255 / 0.55), transparent); }
+.deal h3 { font-size: clamp(1.7rem, 8.2vw, 3rem); font-weight: 800; line-height: 1.45; text-wrap: balance; }
+.deal p { margin-top: 0.3rem; font-size: 1.08rem; line-height: 1.8; color: #b9c5d6; text-wrap: balance; }
+.meet { padding: 6rem 1.25rem 7rem; }
+.meet h2 { font: 800 clamp(2.3rem, 11vw, 3.8rem) / 1.35 var(--font-display); }
+.meet h2 span { display: inline-block; padding-top: 0.15em; }
+.meet .lead { max-width: 32rem; margin: 0.8rem auto 2rem; }
+/* between a phone and a laptop: the two texts keep near the star */
+@media (min-width: 640px) { .halves-view { grid-template-columns: repeat(2, minmax(0, 20rem)); } .half ul { max-width: none; } .halves-end span { display: block; } }
+@media (min-width: 1000px) and (orientation: landscape) {
+  .halves, .deal, .meet { --u: clamp(13px, min(0.94vw, 1.78svh), 44px); }
+  /* each text stands beside its own half, level with its point */
+  .halves-view { grid-template: auto minmax(0, 1fr) / minmax(0, 25fr) minmax(0, 44fr) minmax(0, 25fr); column-gap: 0; align-items: center; padding: calc(7.6 * var(--u)) max(2.5rem, calc(50vw - 49 * var(--u))) calc(3.4 * var(--u)); }
+  .halves-head h1 { font-size: min(5 * var(--u), 4.8vw); }
+  .halves-spot { grid-area: 2 / 2; align-self: stretch; margin-block: calc(1.8 * var(--u)) 0; }
+  .half { margin-top: calc(1.8 * var(--u)); }
+  .half[data-side="counts"] { grid-area: 2 / 1; }
+  .half[data-side="dreams"] { grid-area: 2 / 3; }
+  .half h2 { font-size: min(3.1 * var(--u), 3.3vw); }
+  .half p { font-size: calc(1.45 * var(--u)); }
+  .half ul { gap: calc(0.1 * var(--u)) calc(1.5 * var(--u)); align-content: start; max-width: calc(13.5 * var(--u)); min-height: calc(6.2 * var(--u)); margin-top: calc(0.8 * var(--u)); }
+  .half a { font-size: calc(1.3 * var(--u)); }
+  .halves-end { inset-inline: 0; bottom: calc(3 * var(--u)); }
+  .halves-end h2 { font-size: calc(4.4 * var(--u)); }
+  .halves-end p { max-width: calc(60 * var(--u)); font-size: calc(1.5 * var(--u)); line-height: 1.75; }
+  .halves[data-met] .halves-spot { inset: calc(6.6 * var(--u)) 0 calc(18 * var(--u)); }
+  .deal { padding: calc(8 * var(--u)) 0 calc(5 * var(--u)); }
+  .deal > h2 { margin-bottom: calc(1 * var(--u)); font-size: calc(1.7 * var(--u)); }
+  .deal li { padding-block: calc(2.6 * var(--u)); }
+  .deal h3 { font-size: calc(4.4 * var(--u)); }
+  .deal p { margin-top: calc(0.4 * var(--u)); font-size: calc(1.55 * var(--u)); }
+  .meet { padding-block: calc(11 * var(--u)) calc(12 * var(--u)); }
+  .meet h2 { font-size: calc(6.4 * var(--u)); }
+}
+
+/* the contact page (sections/contact/): one side is the title over two bubbles, the other is the form on its own plate */
+.talk { --u: 0.94rem; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 6.2rem 1.25rem 6.5rem; }
+.talk-head { display: grid; justify-items: center; text-align: center; }
+.talk-head h1 { margin-top: 0.2rem; font-size: clamp(2.4rem, 13vw, 4.4rem); font-weight: 800; line-height: 1.35; }
+.talk-head > p:last-child { font-size: 1.05rem; line-height: 1.7; color: #b9c5d6; }
+.talk-scene { position: relative; width: min(15rem, 62vw); margin-top: 0.6rem; aspect-ratio: 8.8 / 7.6; }
+.talk-scene :is(canvas, img) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.talk-scene canvas { opacity: 0; transition: opacity 0.7s; }
+.talk-scene[data-state="ready"] canvas { opacity: 1; }
+.talk-form { width: 100%; max-width: 42rem; margin-top: 1.2rem; padding: 1.5rem 1.2rem 1.4rem; border: 1px solid transparent; border-radius: 1.6rem; background: linear-gradient(rgb(9 16 33 / 0.86), rgb(7 12 25 / 0.9)) padding-box, linear-gradient(200deg, rgb(190 230 255 / 0.65), rgb(102 199 255 / 0.12) 38%, rgb(102 199 255 / 0.08) 62%, rgb(60 140 255 / 0.5)) border-box; box-shadow: 0 2.5rem 5rem -2.5rem rgb(0 0 0 / 0.9), 0 0 4rem -1.5rem rgb(22 119 255 / 0.45); }
+.talk-wait { min-height: 34rem; }
+.talk-form form { display: grid; gap: 1.1rem; }
+.ask label { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.45rem; font: 700 1.02rem / 1.6 var(--font-display); color: #f4f6fa; }
+/* the light of an answer, the same as its dot in the blue bubble */
+.ask label::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #17357c; box-shadow: inset 0 0 0 1px rgb(159 220 255 / 0.35); transition: background 0.3s, box-shadow 0.3s; }
+.ask[data-done] label::before { background: #fff; box-shadow: 0 0 0.7rem 0.1rem #66c7ff; }
+.ask :is(input, select, textarea) { display: block; width: 100%; min-width: 0; min-height: 3.2rem; padding: 0.65rem 1rem; border: 1px solid rgb(159 200 255 / 0.2); border-radius: 0.95rem; outline: 0; background-color: rgb(3 7 17 / 0.72); font: 500 1.05rem / 1.7 var(--font-body); color: #fff; transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s; }
+.ask :is(input, textarea)::placeholder, .ask select[data-empty] { color: #8594ad; opacity: 1; }
+.ask input[dir="ltr"] { text-align: right; }
+.ask select { padding-inline-end: 2.7rem; appearance: none; text-overflow: ellipsis; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239fdcff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-position: left 0.9rem center; background-size: 1.2rem; background-repeat: no-repeat; cursor: pointer; }
+.ask option { background: #0b1220; color: #fff; }
+.ask textarea { resize: vertical; }
+.ask :is(input, select, textarea):hover { border-color: rgb(159 220 255 / 0.45); }
+.ask :is(input, select, textarea):focus { border-color: #66c7ff; background-color: rgb(6 14 34 / 0.9); box-shadow: 0 0 0 4px rgb(102 199 255 / 0.16), 0 0 1.6rem -0.4rem rgb(22 119 255 / 0.9); }
+.ask[data-wrong] :is(input, select, textarea) { border-color: var(--color-error); }
+.ask > p { margin-top: 0.4rem; font-size: 0.95rem; font-weight: 600; color: var(--color-error); }
+.talk-plan { font-size: 1rem; font-weight: 600; color: #9fdcff; }
+.talk-act { display: grid; gap: 0.7rem; margin-top: 0.3rem; text-align: center; }
+.talk-act .btn { width: 100%; }
+.talk-act p { font-size: 0.92rem; line-height: 1.7; color: #a9b6c9; }
+.talk-sent { padding-block: 2.2rem; text-align: center; outline: 0; }
+.talk-sent h2 { font-size: clamp(1.9rem, 8.5vw, 3rem); font-weight: 800; line-height: 1.45; }
+.talk-sent > p { max-width: 28rem; margin: 0.5rem auto 0; font-size: 1.08rem; line-height: 1.8; color: #b9c5d6; text-wrap: balance; }
+.talk-sent .talk-act { max-width: 20rem; margin: 1.6rem auto 0; }
+.talk-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.7rem 1.1rem; margin-top: 2rem; color: #b9c5d6; }
+@media (min-width: 640px) {
+  .talk-form { padding: 2rem; }
+  .talk-form form { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 1.3rem; }
+  .talk-form form > :is([data-for="message"], .talk-plan, .talk-act) { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) and (orientation: landscape) {
+  /* the first side keeps its place when the form grows: only the last row stretches */
+  .talk { --u: clamp(13px, min(0.94vw, 1.78svh), 44px); grid-template: "head form" auto "scene form" auto "more form" 1fr / minmax(0, 1fr) minmax(0, 1.22fr); column-gap: calc(5 * var(--u)); align-items: start; max-width: calc(88 * var(--u) + 5rem); min-height: 100svh; margin-inline: auto; padding: max(calc(7.6 * var(--u)), calc(50svh - 20 * var(--u))) 2.5rem calc(7 * var(--u)); }
+  .talk-head { grid-area: head; }
+  .talk-head h1 { font-size: calc(5.8 * var(--u)); line-height: 1.3; }
+  .talk-head > p:last-child { font-size: calc(1.5 * var(--u)); }
+  .talk-scene { grid-area: scene; width: calc(30 * var(--u)); max-width: 100%; margin-top: calc(1 * var(--u)); }
+  .talk-more { grid-area: more; margin-top: calc(1.2 * var(--u)); }
+  .talk-form { grid-area: form; max-width: none; margin: 0; padding: calc(2.6 * var(--u)); border-radius: calc(2.2 * var(--u)); }
+  .talk-wait { min-height: calc(38 * var(--u)); }
+  .talk-form form { gap: calc(1.6 * var(--u)) calc(1.8 * var(--u)); }
+  .ask label { margin-bottom: calc(0.5 * var(--u)); font-size: calc(1.3 * var(--u)); }
+  .ask :is(input, select, textarea) { min-height: calc(4.2 * var(--u)); padding: calc(0.8 * var(--u)) calc(1.3 * var(--u)); border-radius: calc(1.15 * var(--u)); font-size: calc(1.28 * var(--u)); }
+  .ask select { padding-inline-end: calc(3.4 * var(--u)); }
+}
 
 /* a service page's opening (services/stage/ServiceOpening.tsx): the services stage with one service on it for good */
 /* clip: the stand-in picture is wider than some screens */

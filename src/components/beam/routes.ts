@@ -101,3 +101,51 @@ export function serviceRoute(): Route {
       : [O(0.05, -0.08, 46, 1.2), O(0.0, 0.1, 46, 1.2), O(0.1, 0.36, 48, 1.1), O(0.5, 0.49, 48, 1), O(0.93, 0.53, 46, 0.85), O(1.08, 0.68, 40, 0.75), O(1.07, 0.95, 40, 0.65), ...down(1.07, 0.015, 40, 0.6), P(1.3, cta.bottom + 420, 40, 0.6)],
   };
 }
+
+/** The way through the page about us: behind the star while its halves meet, then down beside the promises to the last question. */
+export function aboutRoute(): Route {
+  const W = document.documentElement.clientWidth;
+  const vh = window.innerHeight;
+  const [star, deal, meet] = [at(".halves"), at(".deal"), at(".meet")];
+  if (!star || !deal || !meet) throw new Error("the ribbon has no star, no promises or no end");
+  const wide = W >= 1000 && W > vh;
+  const k = wide ? parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 : Math.min(1, 0.55 + W / 1800);
+  const P = (x: number, y: number, w: number, light: number): Dot => [x * W, y, w * k, light];
+  const S = (x: number, y: number, w: number, light: number) => P(x, star.top + (star.bottom - star.top) * y, w, light);
+  const D = (x: number, y: number, w: number, light: number) => P(x, deal.top + (deal.bottom - deal.top) * y, w, light);
+  const pools: Route["pools"] = [
+    [W / 2, star.top + vh * 0.55, Math.max(W * 0.46, 380), 0.36],
+    [W / 2, star.bottom - vh * 0.45, Math.max(W * 0.46, 380), 0.36],
+    [W * 0.3, deal.mid, Math.max(W * 0.5, 420), 0.2],
+    [W / 2, meet.mid, Math.max(W * 0.5, 420), 0.3],
+  ];
+  return {
+    zoom: k,
+    pools,
+    points: wide
+      ? [S(0.95, -0.1, 62, 1.1), S(0.945, 0.03, 62, 1.1), S(0.87, 0.115, 64, 1), S(0.6, 0.185, 72, 0.95), S(0.4, 0.3, 74, 0.95), S(0.29, 0.41, 74, 1), S(0.09, 0.52, 74, 1), S(0.03, 0.68, 74, 0.95), S(0.055, 0.84, 74, 0.95), S(0.02, 0.97, 72, 0.9), D(0.03, 0.3, 70, 0.9), D(0.05, 0.62, 66, 0.9), D(0.16, 0.9, 58, 0.9), P(0.45, meet.top + 40, 44, 0.9), P(0.78, meet.top + 60, 48, 0.9), P(0.96, meet.mid - 60, 54, 0.9), P(1.1, meet.bottom, 60, 0.8)]
+      : [S(-0.04, -0.06, 46, 1.1), S(-0.02, 0.06, 46, 1.1), S(0.16, 0.145, 46, 0.95), S(0.5, 0.2, 46, 0.95), S(0.86, 0.255, 46, 0.9), S(1.1, 0.35, 44, 0.85), S(1.12, 0.6, 44, 0.8), S(1.1, 0.86, 44, 0.8), P(0.8, deal.top - 30, 34, 0.85), P(0.25, deal.top + 14, 34, 0.85), D(-0.05, 0.2, 42, 0.8), D(-0.06, 0.75, 44, 0.8), P(0.3, meet.top - 10, 32, 0.85), P(0.85, meet.top + 40, 34, 0.85), P(1.12, meet.mid, 40, 0.8)],
+  };
+}
+
+/** The way through the contact page: in from the side, behind the two bubbles, then under the form and out. */
+export function contactRoute(): Route {
+  const W = document.documentElement.clientWidth;
+  const vh = window.innerHeight;
+  const [talk, scene, form] = [at(".talk"), at(".talk-scene"), at(".talk-form")];
+  if (!talk || !scene || !form) throw new Error("the ribbon has no bubbles or no form");
+  const wide = W >= 1000 && W > vh;
+  const k = wide ? parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 : Math.min(1, 0.55 + W / 1800);
+  const P = (x: number, y: number, w: number, light: number): Dot => [x * W, y, w * k, light];
+  const end = talk.bottom;
+  return {
+    zoom: k,
+    pools: [
+      [W * (wide ? 0.73 : 0.5), scene.mid, Math.max(W * 0.36, 300), 0.36],
+      [W * (wide ? 0.3 : 0.5), form.mid, Math.max(W * 0.42, 380), 0.24],
+    ],
+    points: wide
+      ? [P(1.03, -70, 60, 1.1), P(1.0, 60, 64, 1.1), P(0.965, scene.top - 40, 68, 1), P(0.87, scene.mid - 60, 74, 1), P(0.72, scene.mid + 50, 76, 0.95), P(0.57, scene.bottom - 20, 72, 0.95), P(0.42, end - 90, 64, 0.95), P(0.2, end - 40, 58, 0.9), P(-0.08, end - 110, 60, 0.85)]
+      : [P(-0.06, -50, 42, 1.1), P(-0.04, scene.top - 90, 42, 1.1), P(0.12, scene.top + 10, 44, 0.95), P(0.5, scene.mid + 10, 44, 0.95), P(0.88, scene.bottom - 50, 44, 0.9), P(1.2, form.top + 90, 42, 0.85), P(1.3, form.mid, 42, 0.8), P(1.14, form.bottom - 40, 42, 0.8), P(0.78, end - 70, 38, 0.9), P(0.3, end - 20, 38, 0.9), P(-0.12, end - 70, 42, 0.8)],
+  };
+}

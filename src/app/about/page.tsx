@@ -1,22 +1,22 @@
 import { buildMetadata } from "@/lib/metadata";
-import { AboutSection } from "@/components/sections/AboutSection";
-import { ProcessSection } from "@/components/sections/ProcessSection";
-import { ContactCTA } from "@/components/sections/ContactCTA";
+import { DealSection } from "@/components/sections/about/DealSection";
+import { HalvesSection } from "@/components/sections/about/HalvesSection";
+import { MeetSection } from "@/components/sections/about/MeetSection";
 
 export const metadata = buildMetadata({
   title: "مين إحنا",
-  shareTitle: "مين بريق؟",
+  shareTitle: "بريق: إحنا اللي ورا اللمعة",
   description:
-    "بريق فريق صغير بيعمل أدوات للكافيهات والمطاعم، وفيديو وموشن للبراندات، وأتمتة للشغل المتكرر.",
+    "بريق نص بيحسبها ونص بيحلم بيها: أدوات تمشّي الكافيهات والمطاعم، وفيديو وموشن للبراندات، وأتمتة للشغل المتكرر.",
   path: "/about",
 });
 
 export default function AboutPage() {
   return (
     <>
-      <AboutSection asPage />
-      <ProcessSection />
-      <ContactCTA />
+      <HalvesSection />
+      <DealSection />
+      <MeetSection />
     </>
   );
 }
