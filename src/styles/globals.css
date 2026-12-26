@@ -1346,6 +1346,17 @@ body:has(.ribbon-layer) .win { background: linear-gradient(180deg, rgb(14 23 42 
 .spark-one { display: flex; align-items: center; justify-content: space-between; }
 .spark-spot { flex: none; order: 1; width: var(--spot); aspect-ratio: 74 / 66; margin-inline-end: -1.25rem; }
 .spark-spot img { width: 107.7%; max-width: none; margin: 1.8% -3.85% 0; }
+/* a picture stands in until the model is there */
+.spark-spot img, .solo .svc-picture { transition: opacity 0.6s; animation: stand-in 0.5s both; }
+.spark canvas[data-ready] ~ ul .spark-spot img, .solo .svc-canvas[data-ready] ~ .svc-picture { animation: none; opacity: 0; }
+/* its dark floor fades out, so no edge shows */
+.spark-spot img, .solo .svc-picture {
+  -webkit-mask: linear-gradient(#000 74%, transparent 94%), linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(#000 74%, transparent 94%), linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-composite: intersect;
+}
+@keyframes stand-in { from { opacity: 0; } }
 .spark-text { position: relative; flex: 1; min-width: 0; }
 .spark-text h3 { font-size: clamp(1.32rem, 5.75vw, 2.1rem); font-weight: 800; line-height: 1.5; text-wrap: nowrap; }
 .spark-text p { margin-top: 0.15rem; font-size: 0.98rem; line-height: 1.7; color: #b9c5d6; }
@@ -1460,7 +1471,7 @@ body:has(.ribbon-layer) .win { background: linear-gradient(180deg, rgb(14 23 42 
     mask: linear-gradient(#000 88%, transparent), linear-gradient(90deg, #000 86%, transparent);
     mask-composite: intersect;
   }
-  .solo .svc-picture { left: 35%; }
+  .solo .svc-picture { left: 35%; height: 105cqh; bottom: -2cqh; }
   .solo .svc-text { width: calc(31 * var(--u)); bottom: calc(13.4 * var(--u)); }
   .solo .svc-name { font-size: calc(3.4 * var(--u)); }
   .solo .svc-name .svc-star { width: calc(2.2 * var(--u)); height: calc(2.2 * var(--u)); }
