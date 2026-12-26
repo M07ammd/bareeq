@@ -989,31 +989,62 @@ body:has(.ribbon-layer) .win { background: linear-gradient(180deg, rgb(14 23 42 
 .svc-text > p { margin: 0.1rem 0 0.9rem; line-height: 1.7; color: #c3ccd9; }
 .svc-star { flex: none; width: 1.5rem; height: 1.5rem; fill: #dff3ff; filter: drop-shadow(0 0.1rem 0.6rem var(--color-ice)); }
 .svc-points { display: none; }
-.svc-names { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; margin-top: 1.25rem; }
-.svc-pick {
-  min-height: 2.75rem;
-  border: 1px solid rgb(143 163 191 / 0.3);
-  border-radius: 999px;
-  background: rgb(11 18 32 / 0.85);
-  color: #c8d1de;
-  font-family: var(--font-display);
-  font-size: clamp(0.82rem, 3.7vw, 1rem);
-  font-weight: 700;
-  cursor: pointer;
+/* the names, on an arc of light. --k is how many names away from the chosen one a name is (ServicesStage.tsx), --step
+   how far apart they stand in hundredths of the width, and --drop how fast the arc falls: --k times --k times --drop. */
+.svc-names {
+  --step: 32;
+  --drop: 0.55rem;
+  --tilt: 6deg;
+  --top: 1.4rem;
+  --size: 1.9rem;
+  --star: 2.3rem;
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  transition: color 0.2s, border-color 0.2s, background 0.3s, box-shadow 0.3s, scale 0.15s;
+  height: 6.2rem;
+  margin: 1.1rem -1.25rem 0;
+  container-type: inline-size;
+  overflow-x: clip;
+  touch-action: pan-y;
+  user-select: none;
 }
-/* the clock: the button fills from the right, and when it is full the next service comes */
-.svc-pick::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(102 199 255 / 0.3); transform: scaleX(0); transform-origin: right; }
-.svc[data-live] .svc-pick[aria-pressed="true"]::before { animation: svc-clock var(--wait) linear forwards; }
-.svc:is(:has(.svc-one[data-on] .svc-text:hover), :has(:focus-visible), :has(.svc-canvas[data-held])) .svc-pick::before { animation-play-state: paused !important; }
-@keyframes svc-clock { to { transform: scaleX(1); } }
-.svc-pick:hover { border-color: var(--color-ice); color: #fff; }
-.svc-pick:active { scale: 0.96; }
-.svc-pick:focus-visible { outline: 2px solid var(--color-ice); outline-offset: 3px; border-radius: 999px; }
-.svc-pick[aria-pressed="true"] { background: #1456c8; border-color: var(--color-ice); color: #fff; box-shadow: 0 0.4rem 1.4rem -0.3rem var(--color-electric); }
+.svc-line, .svc-run { position: absolute; top: var(--top); overflow: visible; fill: none; stroke-width: 2px; pointer-events: none; }
+.svc-line path, .svc-run path { vector-effect: non-scaling-stroke; }
+.svc-line { left: 50%; width: calc(9cqw * var(--step)); max-width: none; height: calc(20.25 * var(--drop)); transform: translateX(-50%); }
+/* the clock: light runs from the star to the next name, and when it gets there that name comes */
+.svc-run { right: 50%; width: calc(1cqw * var(--step)); height: var(--drop); stroke: #fff; stroke-width: 3px; stroke-linecap: round; filter: drop-shadow(0 0 0.3rem var(--color-ice)); clip-path: inset(-1rem 0 -1rem 100%); }
+.svc[data-live] .svc-run { animation: svc-clock var(--wait) linear forwards; }
+.svc:is(:has(.svc-one[data-on] .svc-text:hover), :has(:focus-visible), :has(.svc-canvas[data-held])) .svc-run { animation-play-state: paused; }
+/* and while the mouse is on a name, or the name would slide away from under it */
+@media (hover: hover) { .svc:has(.svc-pick:hover) .svc-run { animation-play-state: paused; } }
+@keyframes svc-clock { to { clip-path: inset(-1rem 0 -1rem -0.2rem); } }
+.svc-hub { position: absolute; z-index: 2; top: calc(var(--top) - var(--star) / 2); left: calc(50% - var(--star) / 2); width: var(--star); height: var(--star); fill: #fff; filter: drop-shadow(0 0 0.45rem var(--color-ice)) drop-shadow(0 0 1.1rem var(--color-electric)); pointer-events: none; animation: svc-hit 0.7s var(--ease-out-expo); }
+@keyframes svc-hit { from { transform: scale(0.35) rotate(-45deg); } }
+.svc-pick {
+  position: absolute;
+  top: calc(var(--top) + 0.45rem);
+  left: 50%;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.4rem;
+  color: #c8d6e8;
+  font: 700 var(--size) / 1.4 var(--font-display);
+  white-space: nowrap;
+  cursor: pointer;
+  translate: calc(-50% - 1cqw * var(--step) * var(--k) + var(--pull, 0px)) calc(var(--k) * var(--k) * var(--drop));
+  rotate: calc(var(--k) * -1 * var(--tilt));
+  transition: translate 0.8s var(--ease-out-expo), rotate 0.8s var(--ease-out-expo), opacity 0.5s, color 0.3s;
+}
+.svc-pick span { display: block; scale: 0.62; transition: scale 0.8s var(--ease-out-expo), text-shadow 0.5s; }
+.svc-pick[data-far="1"] { opacity: 0.85; }
+.svc-pick[data-far="2"] { opacity: 0.68; }
+.svc-pick[data-far="3"] { opacity: 0.5; }
+.svc-pick[data-far="4"] { opacity: 0.34; }
+.svc-pick[data-round] { transition: none; animation: svc-come 0.6s; }
+@keyframes svc-come { from { opacity: 0; } }
+.svc-pick:hover { opacity: 1; color: #fff; }
+.svc-pick:active span { scale: 0.58; }
+.svc-pick:focus-visible { opacity: 1; outline: 2px solid var(--color-ice); outline-offset: 2px; border-radius: 0.8rem; }
+.svc-pick[aria-pressed="true"] { z-index: 1; color: #fff; }
+.svc-pick[aria-pressed="true"] span { scale: 1; text-shadow: 0 0 1.1rem rgb(22 119 255 / 0.9); }
 
 @media (min-width: 1000px) and (orientation: landscape) {
   /* one measure for everything on the stage: it grows with the window, both ways */
@@ -1033,8 +1064,8 @@ body:has(.ribbon-layer) .win { background: linear-gradient(180deg, rgb(14 23 42 
   .svc-points { position: absolute; left: var(--left); bottom: calc(8.9 * var(--u)); width: calc(16 * var(--u)); display: grid; gap: calc(1.15 * var(--u)); }
   .svc-points li { display: flex; align-items: center; gap: calc(0.8 * var(--u)); font: 700 calc(1.28 * var(--u)) / 1.5 var(--font-display); color: #dbe4ef; }
   .svc-points .svc-star { width: calc(1.05 * var(--u)); height: calc(1.05 * var(--u)); }
-  .svc-names { position: absolute; z-index: 2; left: var(--left); right: var(--right); bottom: calc(2.3 * var(--u)); margin: 0; grid-template-columns: repeat(8, 1fr); gap: calc(0.7 * var(--u)); }
-  .svc-pick { min-height: max(2.75rem, calc(3.2 * var(--u))); font-size: calc(1.1 * var(--u)); }
+  .svc-names { --step: 10.4; --drop: calc(0.28 * var(--u)); --tilt: 3.4deg; --top: calc(1.5 * var(--u)); --size: calc(2.3 * var(--u)); --star: calc(2.9 * var(--u)); position: absolute; z-index: 2; inset-inline: 0; bottom: calc(1.2 * var(--u)); height: calc(8.9 * var(--u)); margin: 0; }
+  .svc-pick { top: calc(2 * var(--u)); min-height: max(2.75rem, calc(3.2 * var(--u))); }
 }
 
 /* =====================================================================================================
