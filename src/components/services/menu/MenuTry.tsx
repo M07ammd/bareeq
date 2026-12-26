@@ -3,16 +3,17 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { QrCode, ShoppingBag } from "lucide-react";
+import { Reveal } from "@/components/animations/Reveal";
 import { Button } from "@/components/ui/Button";
 import { ChromeSparkle } from "@/components/ui/ChromeSparkle";
-import { SectionLabel } from "@/components/ui/SectionLabel";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { egp, menuItems, type MenuItem } from "@/data/menu";
 import { BrowseScreen, PhoneFrame } from "./MenuPhone";
 
 type Line = { item: MenuItem; qty: number };
 
-/** Opening of /services/menu: Arabic headline, and a phone you can actually browse and fill a cart on. */
-export function MenuHero() {
+/** A phone to browse the menu on and fill a cart, right after the opening of /services/menu. */
+export function MenuTry() {
   const reduced = useReducedMotion();
   const [category, setCategory] = useState("burgers");
   const [lines, setLines] = useState<Line[]>([{ item: menuItems[0], qty: 1 }]);
@@ -47,44 +48,28 @@ export function MenuHero() {
   };
 
   return (
-    <section aria-labelledby="service-title" className="grain relative isolate page-hero overflow-hidden">
-      <div aria-hidden className="hud-frame" />
-      <div className="relative z-[2] mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 md:grid-cols-[1.1fr_0.9fr]">
+    <section id="try" aria-labelledby="try-title" className="section scroll-mt-4 overflow-x-clip">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 md:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <SectionLabel id="menu" className="hero-fade">
-            المنيو الرقمي والطلب من الترابيزة
-          </SectionLabel>
-          <h1 id="service-title" className="title-hero mt-4">
-            <span className="block overflow-hidden pb-1">
-              <span className="hero-rise chrome-text block">منيو براندك..</span>
-            </span>
-            <span className="block overflow-hidden pb-2">
-              <span className="hero-rise ice-text block" style={{ animationDelay: "0.12s" }}>
-                والطلب أسهل.
-              </span>
-            </span>
-          </h1>
-          <p className="hero-fade lead mt-5 max-w-xl" style={{ animationDelay: "0.3s" }}>
-            منيو مطعمك على موبايل الزبون، بشكلك وألوانك. يتفرج على الأكل، يختار الإضافات، ويطلب وهو قاعد مكانه.
-          </p>
-          <div className="hero-fade mt-8 flex flex-wrap gap-3" style={{ animationDelay: "0.42s" }}>
+          <SectionHeading
+            id="try-title"
+            label="جرّبه بنفسك"
+            title="امسك المنيو بإيدك."
+            description="غيّر القسم وضيف أصناف للسلة، زي ما زبونك هيعمل وهو قاعد على الترابيزة."
+          />
+          <Reveal delay={0.3} className="mt-8">
             <Button href="/contact?service=menu" size="lg">
               عايز منيو لبراندك
             </Button>
-            <Button href="#experience" size="lg" variant="glass">
-              شوف بيشتغل إزاي
-            </Button>
-          </div>
-          <p className="hero-fade mt-6 text-sm text-text-faint" style={{ animationDelay: "0.5s" }}>
-            جرّبه بنفسك: غيّر القسم وضيف أصناف للسلة.
-          </p>
+          </Reveal>
         </div>
 
         {/* the phone, live */}
         <div className="relative mx-auto w-full max-w-[22rem]" onPointerMove={onMove} onPointerLeave={onLeave} style={{ perspective: 1200 }}>
           <motion.div
             initial={{ opacity: 0, y: 60, rotate: -4 }}
-            animate={{ opacity: 1, y: 0, rotate: 0 }}
+            whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ type: "spring", stiffness: 60, damping: 16, delay: 0.2 }}
           >
             <motion.div style={reduced ? undefined : { rotateX: rotX, rotateY: rotY, transformStyle: "preserve-3d" }}>
