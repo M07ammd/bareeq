@@ -27,5 +27,5 @@ export const round = (i: number) => ((i % items.length) + items.length) % items.
 export const away = (i: number, turn: number) => round(i - turn + HALF) - HALF;
 
 /** The services whose page opens with the stage (ServiceOpening). The others still have the older opening. */
-const staged = ["cashier"];
+const staged = ["cashier", "nedaa"];
 export const opensOnStage = (slug: string) => staged.includes(slug);

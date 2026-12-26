@@ -1439,7 +1439,8 @@ body:has(.ribbon-layer) .win { background: linear-gradient(180deg, rgb(14 23 42 
 }
 
 /* a service page's opening (services/stage/ServiceOpening.tsx): the services stage with one service on it for good */
-.solo { padding-top: 5.4rem; }
+/* clip: the stand-in picture is wider than some screens */
+.solo { padding-top: 5.4rem; overflow-x: clip; }
 .solo .svc-stage { margin-top: 0; }
 .solo .svc-word { animation: solo-word 1.1s var(--ease-out-expo) both; }
 @keyframes solo-word { from { opacity: 0; transform: translateY(0.35em) scale(0.94); } }
@@ -1449,14 +1450,18 @@ body:has(.ribbon-layer) .win { background: linear-gradient(180deg, rgb(14 23 42 
 .solo-act .btn-glass { display: none; }
 .solo-price { font-size: 0.95rem; color: #b9c5d6; white-space: nowrap; }
 .solo-price b { font: 800 1.15rem / 1.4 var(--font-display); color: #fff; }
+.solo-login { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; margin-top: 0.3rem; font-size: 0.95rem; color: #b9c5d6; }
+.solo-login b { font-weight: 600; color: #dff3ff; text-decoration: underline; text-decoration-color: rgb(102 199 255 / 0.55); text-underline-offset: 0.35em; }
+.solo-login:hover b { text-decoration-color: currentColor; }
 .solo .svc-names { margin-top: 1.6rem; }
 .solo a.svc-pick { display: grid; place-items: center; }
 @media not all and (min-width: 1000px) and (orientation: landscape) {
   /* the name stands clear above the service */
   .solo .svc-stage { margin-bottom: 2.6rem; }
   .solo .svc-canvas, .solo .svc-picture { translate: 0 2.6rem; }
-  /* the picture is wider than a phone */
-  .solo { overflow-x: clip; }
+  /* one line more under the buttons: the stage gives its room */
+  .solo:has(.solo-login) .svc-stage { height: min(86vw, 55svh); }
+  .solo:has(.solo-login) .svc-names { margin-top: 0.3rem; }
   /* only three names fit, so a keyboard skips the ones that nobody sees */
   .solo .svc-pick:is([data-far="2"], [data-far="3"], [data-far="4"]) { visibility: hidden; }
 }
@@ -1475,9 +1480,11 @@ body:has(.ribbon-layer) .win { background: linear-gradient(180deg, rgb(14 23 42 
   .solo .svc-text { width: calc(31 * var(--u)); bottom: calc(13.4 * var(--u)); }
   .solo .svc-name { font-size: calc(3.4 * var(--u)); }
   .solo .svc-name .svc-star { width: calc(2.2 * var(--u)); height: calc(2.2 * var(--u)); }
-  .solo .svc-text > p { font-size: calc(1.55 * var(--u)); }
+  .solo .svc-text > p { max-width: calc(28 * var(--u)); font-size: calc(1.55 * var(--u)); text-wrap: balance; }
   .solo-act .btn-glass { display: inline-flex; }
   .solo-price { width: 100%; margin-top: calc(0.5 * var(--u)); font-size: calc(1.25 * var(--u)); }
   .solo-price b { font-size: calc(1.65 * var(--u)); }
+  .solo:has(.solo-login) .svc-text { bottom: calc(11.2 * var(--u)); }
+  .solo-login { margin-top: calc(0.2 * var(--u)); font-size: calc(1.15 * var(--u)); }
   .solo .svc-names { margin: 0; }
 }
