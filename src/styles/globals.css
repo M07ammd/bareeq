@@ -975,6 +975,7 @@ body:has(.ribbon-layer) .win { background: linear-gradient(180deg, rgb(14 23 42 
   transform: translateY(0.35em) scale(0.94);
   transition: opacity 0.25s, transform 0.25s;
 }
+.svc-word[data-low] { padding-bottom: 0.25em; background-image: linear-gradient(180deg, #f4f9ff 4%, #9fc8ee 28%, #2f73c4 56%, rgb(47 115 196 / 0.55) 82%, rgb(22 80 170 / 0.2) 100%); }
 .svc-word[data-on] { opacity: 1; transform: none; transition: opacity 0.5s 0.12s, transform 0.8s 0.12s var(--ease-out-expo); }
 /* all eight texts share one place, so the names under them never jump */
 .svc-texts { display: grid; }
@@ -1438,16 +1439,33 @@ body:has(.ribbon-layer) .win { background: linear-gradient(180deg, rgb(14 23 42 
   }
 }
 
+/* the films on a service page (services/ServiceWork.tsx): three in a row, a strip to swipe on phones */
+.work-films { display: flex; gap: 1.1rem; margin: 2.5rem -1.25rem 0; padding: 0 1.25rem 3rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; }
+.work-films li { flex: 0 0 min(70vw, 17rem); scroll-snap-align: start; }
+.work-films h3 { margin-top: 1.2rem; font: 800 1.15rem / 1.5 var(--font-display); color: #f4f6fa; }
+.work-films p { margin-top: 0.2rem; font-size: 0.95rem; color: #b9c5d6; }
+@media (min-width: 768px) {
+  .work-films { display: grid; grid-template-columns: repeat(3, minmax(0, 18rem)); justify-content: space-between; gap: 2rem; margin: 3.5rem 0 0; padding: 0; overflow: visible; }
+  .work-films li:nth-child(2) { margin-top: 3.5rem; }
+}
+/* names of the people whose work is in a film */
+.work-credits { margin-top: 0.5rem; font-size: 0.8rem; line-height: 1.9; color: #93a1b5; }
+.work-credits span { display: block; }
+.work-credits a { text-decoration: underline; text-decoration-color: rgb(147 161 181 / 0.4); text-underline-offset: 0.25em; }
+.work-credits a:hover { color: #dff3ff; }
+@media (min-width: 768px) { .work-credits { margin-top: 3rem; } }
+
 /* a service page's opening (services/stage/ServiceOpening.tsx): the services stage with one service on it for good */
 /* clip: the stand-in picture is wider than some screens */
 .solo { padding-top: 5.4rem; overflow-x: clip; }
 .solo .svc-stage { margin-top: 0; }
 .solo .svc-word { animation: solo-word 1.1s var(--ease-out-expo) both; }
 @keyframes solo-word { from { opacity: 0; transform: translateY(0.35em) scale(0.94); } }
-.solo .svc-name { font-size: 2.05rem; }
+.solo .svc-name { font-size: calc(2.05rem * var(--fit)); }
 .solo .svc-text > p { font-size: 1.12rem; color: #dbe5f1; }
 .solo-act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem; }
-.solo-act .btn-glass { display: none; }
+/* a phone has room for the second button only where no price stands */
+.solo-act:has(.solo-price) .btn-glass { display: none; }
 .solo-price { font-size: 0.95rem; color: #b9c5d6; white-space: nowrap; }
 .solo-price b { font: 800 1.15rem / 1.4 var(--font-display); color: #fff; }
 .solo-login { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; margin-top: 0.3rem; font-size: 0.95rem; color: #b9c5d6; }
@@ -1478,10 +1496,10 @@ body:has(.ribbon-layer) .win { background: linear-gradient(180deg, rgb(14 23 42 
   }
   .solo .svc-picture { left: 35%; height: 105cqh; bottom: -2cqh; }
   .solo .svc-text { width: calc(31 * var(--u)); bottom: calc(13.4 * var(--u)); }
-  .solo .svc-name { font-size: calc(3.4 * var(--u)); }
+  .solo .svc-name { font-size: calc(3.4 * var(--u) * var(--fit)); }
   .solo .svc-name .svc-star { width: calc(2.2 * var(--u)); height: calc(2.2 * var(--u)); }
   .solo .svc-text > p { max-width: calc(28 * var(--u)); font-size: calc(1.55 * var(--u)); text-wrap: balance; }
-  .solo-act .btn-glass { display: inline-flex; }
+  .solo-act:has(.solo-price) .btn-glass { display: inline-flex; }
   .solo-price { width: 100%; margin-top: calc(0.5 * var(--u)); font-size: calc(1.25 * var(--u)); }
   .solo-price b { font-size: calc(1.65 * var(--u)); }
   .solo:has(.solo-login) .svc-text { bottom: calc(11.2 * var(--u)); }

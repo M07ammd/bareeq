@@ -5,7 +5,10 @@ import type { Service } from "@/data/services";
 import { siteConfig } from "@/data/site-config";
 import { ArcLine, Star } from "./Arc";
 import { SoloStage } from "./SoloStage";
-import { away, items } from "./items";
+import { away, hangs, items } from "./items";
+
+/** Letters that a title takes at its full size. A longer one is made smaller, so that it stays on one line. */
+const LONG = 15;
 
 /**
  * A service page's opening: its name as wide as the screen, the service itself in front of it, one line and the price it
@@ -13,30 +16,29 @@ import { away, items } from "./items";
  */
 export function ServiceOpening({ service }: { service: Service }) {
   const now = items.findIndex(({ slug }) => slug === service.slug);
-  const { id, name, em } = items[now];
+  const { id, name, em, more = { href: "/contact", label: "كلّمنا" } } = items[now];
   const appUrl = siteConfig.apps[service.slug];
-  const video = service.app?.demoYoutubeId;
   const [price, period] = service.plans[0]?.price.monthly?.split(" / ") ?? [];
 
   return (
     <section aria-labelledby="service-title" className="svc solo">
       <div className="svc-stage">
-        <span aria-hidden data-on className="svc-word" style={{ "--em": em } as CSSProperties}>
+        <span aria-hidden data-on data-low={hangs(service.nameEn)} className="svc-word" style={{ "--em": em } as CSSProperties}>
           {service.nameEn}
         </span>
         <SoloStage id={id} />
       </div>
 
       <div className="svc-text">
-        <h1 id="service-title" className="svc-name">
+        <h1 id="service-title" className="svc-name" style={{ "--fit": Math.min(1, LONG / name.length) } as CSSProperties}>
           <span className="chrome-text">{name}</span>
           <Star />
         </h1>
         <p>{service.tagline}</p>
         <div className="solo-act">
           <Button href="#plans">شوف الباقات</Button>
-          <Button href={video ? "#demo" : "/contact"} variant="glass">
-            {video ? "شوف الفيديو" : "كلّمنا"}
+          <Button href={more.href} variant="glass">
+            {more.label}
           </Button>
           {price && (
             <span className="solo-price">

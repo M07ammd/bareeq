@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Poin
 import { useReducedMotion } from "motion/react";
 import { getService } from "@/data/services";
 import { ArcLine, Star } from "./Arc";
-import { away, items, round } from "./items";
+import { away, hangs, items, round } from "./items";
 import type { Show } from "./scene";
 
 /** Seconds before the next service comes by itself, and how long one stays that the visitor picked. */
@@ -124,7 +124,7 @@ export function ServicesStage() {
 
       <div className="svc-stage">
         {items.map(({ id, slug, em }, i) => (
-          <span key={id} aria-hidden data-on={i === active || undefined} className="svc-word" style={{ "--em": em } as CSSProperties}>
+          <span key={id} aria-hidden data-on={i === active || undefined} data-low={hangs(getService(slug)?.nameEn)} className="svc-word" style={{ "--em": em } as CSSProperties}>
             {getService(slug)?.nameEn}
           </span>
         ))}
