@@ -9,8 +9,9 @@ const SLOW = 24;
  * How many pixels a 3D scene is drawn with. It is more than the screen has, so edges and small writing come out smooth.
  * When frames are slow it gives some of the extra ones up in steps, but only while that really makes them faster: often
  * the page or the computer is busy with something else, and then a rougher picture would help nobody.
+ * `finest` is the most pixels it draws for one of the screen's.
  */
-export function sharpness(changed: () => void) {
+export function sharpness(changed: () => void, finest = 1.7) {
   let extra = 1;
   let sum = 0;
   let count = 0;
@@ -27,7 +28,7 @@ export function sharpness(changed: () => void) {
     ratio(w: number, h: number) {
       const own = window.devicePixelRatio || 1;
       const least = own < 1.5 ? own * 1.2 : 1.75;
-      const best = Math.min(Math.min(own, 2) * 1.7, 2.4, Math.sqrt(MOST / (w * h)));
+      const best = Math.min(Math.min(own, 2) * finest, 2.4, Math.sqrt(MOST / (w * h)));
       return least + Math.max(0, best - least) * extra;
     },
     /** The scene starts moving again: what the page did meanwhile says nothing about the graphics card. */

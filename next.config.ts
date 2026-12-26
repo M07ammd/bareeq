@@ -41,7 +41,7 @@ const nextConfig: NextConfig = {
   // films, covers and the 3D scenes' files rarely change: let browsers keep them for a week (a replaced one needs a new
   // file name to show at once)
   async headers() {
-    const kept = ["/showcase/:file*", "/videos/:file*", "/brand/:file*", "/hero/:file*", "/services-stage/:file*"].map((source) => ({
+    const kept = ["/showcase/:file*", "/videos/:file*", "/brand/:file*", "/hero/:file*", "/services-stage/:file*", "/spark/:file*"].map((source) => ({
       source,
       headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
     }));

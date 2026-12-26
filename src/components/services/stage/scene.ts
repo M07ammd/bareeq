@@ -23,13 +23,17 @@ type Options = {
   /** Nothing moves: each service is drawn once. */
   still: boolean;
   /** The visitor pushed the scene aside: 1 to the right, -1 to the left. */
-  onSwipe: (way: number) => void;
+  onSwipe?: (way: number) => void;
+  /** Only the first service will ever be on the stage: the others are not made. */
+  alone?: boolean;
+  /** Where the service stands on a wide stage: how big one unit is, how far down the floor is and how far in it stands. */
+  wideAt?: (w: number, h: number) => { unit: number; floor: number; x: number };
   onReady: () => void;
 };
 type Actor = { group: THREE.Group; move: Move; x: number; v: number; want: number; t: number };
 
 /** The services stage: one service at a time on a dark mirror floor. The next one slides in and pushes it out. */
-export async function createShow({ canvas, first, still, onSwipe, onReady }: Options): Promise<Show> {
+export async function createShow({ canvas, first, still, onSwipe, alone, wideAt, onReady }: Options): Promise<Show> {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
@@ -97,18 +101,20 @@ export async function createShow({ canvas, first, still, onSwipe, onReady }: Opt
   };
 
   /* where it is on the page. The numbers match .svc-stage in globals.css. */
+  const gl = renderer.getContext();
   const sharp = sharpness(() => layout());
   const place = { w: 1, h: 1, unit: 1, edge: 12 };
   const layout = () => {
     const [w, h] = [canvas.clientWidth, canvas.clientHeight];
     if (!w || !h) return;
     const wide = getComputedStyle(canvas).getPropertyValue("--wide").trim() === "1";
-    const unit = wide ? Math.min((w * 0.42) / 7.4, h * 0.11) : Math.min(w / 7.3, h / 7.17);
-    const floor = h * (wide ? 0.835 : 0.76);
+    const { unit, floor, x } = !wide
+      ? { unit: Math.min(w / 7.3, h / 7.17), floor: h * 0.76, x: w / 2 }
+      : (wideAt?.(w, h) ?? { unit: Math.min((w * 0.42) / 7.4, h * 0.11), floor: h * 0.835, x: w / 2 });
     Object.assign(place, { w, h, unit, edge: w / unit / 2 + 4.8 });
     camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(h / unit / 2 / FAR));
     camera.aspect = w / h;
-    camera.setViewOffset(w, h, 0, h / 2 - floor, w, h);
+    camera.setViewOffset(w, h, w / 2 - x, h / 2 - floor, w, h);
     renderer.setPixelRatio(sharp.ratio(w, h));
     renderer.setSize(w, h, false);
   };
@@ -154,13 +160,16 @@ export async function createShow({ canvas, first, still, onSwipe, onReady }: Opt
     camera.position.set(0, FAR * Math.sin(pitch), FAR * Math.cos(pitch));
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
+    // the reflection gets the far half of the depth and the rest the near one: clearing it in between is slow
+    gl.depthRange(0, 1);
     renderer.clear();
+    gl.depthRange(0.5, 1);
     // first the reflection: the same scene upside down, then the floor and the scene itself over it
     ground.visible = false;
     camera.layers.set(0);
     world.scale.y = -1;
     renderer.render(scene, camera);
-    renderer.clearDepth();
+    gl.depthRange(0, 0.5);
     ground.visible = true;
     camera.layers.enable(NOT_REFLECTED);
     world.scale.y = 1;
@@ -204,7 +213,7 @@ export async function createShow({ canvas, first, still, onSwipe, onReady }: Opt
     if (a) a.v = (drag.speed * 1000) / place.unit;
     // far enough, or fast enough
     const go = drag.by + drag.speed * 160;
-    if (e.type === "pointerup" && Math.abs(go) > Math.min(90, place.w * 0.16)) onSwipe(Math.sign(go));
+    if (e.type === "pointerup" && Math.abs(go) > Math.min(90, place.w * 0.16)) onSwipe?.(Math.sign(go));
   };
   window.addEventListener("pointerup", release, on);
   window.addEventListener("pointercancel", release, on);
@@ -272,7 +281,7 @@ export async function createShow({ canvas, first, still, onSwipe, onReady }: Opt
   // the others get ready one by one once the stage is seen, with a pause after each so the page never stops for them
   let called = false;
   const callOthers = async () => {
-    if (called) return;
+    if (called || alone) return;
     called = true;
     for (const id of Object.keys(models) as ModelId[]) {
       if (gone) return;

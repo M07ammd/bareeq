@@ -4,44 +4,14 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { useReducedMotion } from "motion/react";
 import { getService } from "@/data/services";
-import type { ModelId } from "./models";
+import { ArcLine, Star } from "./Arc";
+import { away, items, round } from "./items";
 import type { Show } from "./scene";
 
-type Item = {
-  id: ModelId;
-  slug: string;
-  name: string;
-  /** the short name on its button */
-  short: string;
-  /** how wide its English name is in Michroma, in em: the big word is fitted to the stage with it */
-  em: number;
-};
-
-const items: Item[] = [
-  { id: "nedaa", slug: "nedaa", name: "نداء الزبون", short: "النداء", em: 4.08 },
-  { id: "loyalty", slug: "loyalty", name: "كارت الأختام الرقمي", short: "الولاء", em: 4.56 },
-  { id: "menu", slug: "menu", name: "المنيو الرقمي", short: "المنيو", em: 3.58 },
-  { id: "cashier", slug: "cashier", name: "سيستم الكاشير", short: "الكاشير", em: 4.59 },
-  { id: "film", slug: "ai-video-ads", name: "إعلانات الفيديو", short: "الفيديو", em: 2.44 },
-  { id: "motion", slug: "ai-motion-graphics", name: "موشن جرافيك", short: "الموشن", em: 4.4 },
-  { id: "store", slug: "shopify-store", name: "متاجر Shopify", short: "المتجر", em: 3.53 },
-  { id: "flow", slug: "ai-automation", name: "الأتمتة والشات بوت", short: "الأتمتة", em: 2.86 },
-];
 /** Seconds before the next service comes by itself, and how long one stays that the visitor picked. */
 const EVERY = 4;
 const PICKED = 9;
 const FIRST = items.findIndex(({ id }) => id === "cashier");
-
-const HALF = items.length / 2;
-const round = (i: number) => ((i % items.length) + items.length) % items.length;
-/** How many names lie between this one and the chosen one, the short way round: -4 to 3, and more is further left. */
-const away = (i: number, turn: number) => round(i - turn + HALF) - HALF;
-
-const Star = ({ className = "svc-star" }) => (
-  <svg aria-hidden viewBox="0 0 24 24" className={className}>
-    <path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12C7 11 11 7 12 0z" />
-  </svg>
-);
 
 /**
  * The home page's services: one stage, one service on it at a time. Pressing a name, or pushing the scene aside,
@@ -205,17 +175,7 @@ export function ServicesStage() {
         onPointerCancel={drop}
         onPointerLeave={drop}
       >
-        {/* one unit wide is one name further, one unit high is one --drop */}
-        <svg aria-hidden viewBox="0 0 9 20.25" preserveAspectRatio="none" className="svc-line">
-          <linearGradient id="svc-light">
-            <stop offset="0.02" stopColor="#66c7ff" stopOpacity="0" />
-            <stop offset="0.3" stopColor="#66c7ff" stopOpacity="0.5" />
-            <stop offset="0.5" stopColor="#dff3ff" stopOpacity="0.85" />
-            <stop offset="0.7" stopColor="#66c7ff" stopOpacity="0.5" />
-            <stop offset="0.98" stopColor="#66c7ff" stopOpacity="0" />
-          </linearGradient>
-          <path d="M0 20.25Q4.5 -20.25 9 20.25" stroke="url(#svc-light)" />
-        </svg>
+        <ArcLine />
         <svg key={`run-${turn}`} aria-hidden viewBox="0 0 1 1" preserveAspectRatio="none" className="svc-run">
           <path d="M1 0Q.5 0 0 1" />
         </svg>
