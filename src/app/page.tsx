@@ -2,8 +2,8 @@ import { buildMetadata } from "@/lib/metadata";
 import { HeroSection } from "@/components/sections/hero/HeroSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { CreativeShowcase } from "@/components/sections/CreativeShowcase";
-import { AboutSection } from "@/components/sections/AboutSection";
-import { ProcessSection } from "@/components/sections/ProcessSection";
+import { SparkSection } from "@/components/sections/spark/SparkSection";
+import { StepsSection } from "@/components/sections/steps/StepsSection";
 import { EndStar } from "@/components/sections/EndStar";
 import { Scene } from "@/components/animations/Scene";
 
@@ -26,12 +26,10 @@ export default function HomePage() {
         <CreativeShowcase />
       </Scene>
       <Scene>
-        <AboutSection />
+        <SparkSection />
       </Scene>
-      <Scene>
-        <ProcessSection />
-      </Scene>
-      {/* not in a Scene: the ribbon ends exactly at its star */}
+      {/* not in a Scene: the ribbon runs into its light, and out of it into the star */}
+      <StepsSection />
       <EndStar />
     </>
   );

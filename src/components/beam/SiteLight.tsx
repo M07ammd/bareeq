@@ -1,10 +1,15 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { opensOnStage } from "@/components/services/stage/items";
 import { FiberBeam } from "./FiberBeam";
 import { RibbonBeam } from "./RibbonBeam";
+import { homeRoute, serviceRoute } from "./routes";
 
-/** The light behind every page: the ribbon that runs through the home page, and the fixed beam on the others. */
+/** The light behind every page: a ribbon that runs through the page where a route is laid for it, and the fixed beam on the others. */
 export function SiteLight() {
-  return usePathname() === "/" ? <RibbonBeam /> : <FiberBeam />;
+  const path = usePathname();
+  if (path === "/") return <RibbonBeam key={path} route={homeRoute} />;
+  if (opensOnStage(path.replace("/services/", ""))) return <RibbonBeam key={path} route={serviceRoute} />;
+  return <FiberBeam />;
 }

@@ -1,6 +1,8 @@
 import type { Service } from "@/data/services";
 import { ContactCTA } from "@/components/sections/ContactCTA";
 import { ServiceHero } from "./ServiceHero";
+import { ServiceOpening } from "./stage/ServiceOpening";
+import { opensOnStage } from "./stage/items";
 import {
   ServiceBenefits,
   ServiceFAQ,
@@ -18,7 +20,7 @@ export function ServicePageTemplate({ service }: { service: Service }) {
   const appUrl = service.app ? siteConfig.apps[service.app.kind] : null;
   return (
     <>
-      <ServiceHero service={service} />
+      {opensOnStage(service.slug) ? <ServiceOpening service={service} /> : <ServiceHero service={service} />}
       <ServiceWhatIs service={service} />
       <ServiceReel service={service} />
       <ServiceProduct service={service} />
