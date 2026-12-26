@@ -7,7 +7,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Providers } from "@/components/animations/Providers";
 import { ScrollProgress } from "@/components/animations/ScrollProgress";
-import { FiberBeam } from "@/components/beam/FiberBeam";
+import { SiteLight } from "@/components/beam/SiteLight";
 import { PointerLight } from "@/components/animations/PointerLight";
 import { Preloader } from "@/components/layout/Preloader";
 import { OfflineNotice } from "@/components/layout/OfflineNotice";
@@ -46,8 +46,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <a href="#main" className="skip-link">
             تخطّي إلى المحتوى
           </a>
-          {/* the ice-blue fiber beam: fixed behind every page */}
-          <FiberBeam />
+          {/* the ice-blue light behind every page */}
+          <SiteLight />
           <PointerLight />
           <ScrollProgress />
           <Navbar />

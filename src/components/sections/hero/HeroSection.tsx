@@ -1,20 +1,16 @@
 "use client";
 
 import { Fragment, useRef } from "react";
-import dynamic from "next/dynamic";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { heroCopy } from "@/data/hero";
 import { Button } from "@/components/ui/Button";
 import { Magnetic } from "@/components/animations/Magnetic";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-
-// the 3D mark loads after the page (three.js is not part of the first load)
-const ParticleB = dynamic(() => import("@/components/hero/ParticleB").then((m) => m.ParticleB), { ssr: false });
+import { HeroCore } from "@/components/hero/core/HeroCore";
 
 /**
- * Opening screen: the copy on the reading side, the logo's B rebuilt from points of light on the beam's side
- * (ParticleB), and the ice-blue fiber beam (site background) running behind both. On scroll the copy fades and
- * lifts while the B scatters outward.
+ * Opening screen: the copy on the reading side, and on the other a 3D board where the logo's star and B switch on
+ * everything Bareeq makes (HeroCore). On scroll the copy fades and lifts while the camera goes up over the board.
  */
 export function HeroSection() {
   const ref = useRef<HTMLElement>(null);
@@ -26,17 +22,16 @@ export function HeroSection() {
   return (
     <section ref={ref} aria-labelledby="hero-title" className="grain relative isolate min-h-[100svh] overflow-hidden">
       <div aria-hidden className="hud-frame" />
-      <ParticleB reduced={reduced} />
 
-      {/* phones: copy first, the B under the actions; portrait tablets: the B crowns the top, copy below; landscape: side by side */}
-      <div className="relative mx-auto grid min-h-[100svh] max-w-6xl items-center px-5 pb-12 pt-24 sm:px-8 md:pt-28 sm:portrait:items-end sm:portrait:pb-14 sm:portrait:pt-[44svh] max-sm:items-start max-sm:pt-28 max-sm:pb-[36svh]">
+      {/* phones and upright tablets: copy first, the board under it; wide screens: side by side */}
+      <div className="core-grid mx-auto max-w-6xl px-5 sm:px-8">
         {/* copy: the reading side (right in RTL) */}
-        <motion.div style={{ opacity: fade, y: reduced ? 0 : textY }} className="relative z-[2] max-w-[46rem]">
+        <motion.div style={{ opacity: fade, y: reduced ? 0 : textY }} className="core-copy pointer-events-auto relative max-w-[46rem]">
           <SectionLabel id="hero" className="hero-fade">
             {heroCopy.label}
           </SectionLabel>
 
-          <h1 id="hero-title" className="title-hero mt-4 flex flex-col portrait:[filter:drop-shadow(0_0_3px_rgb(7_9_15/0.9))_drop-shadow(0_2px_14px_rgb(7_9_15/0.9))]">
+          <h1 id="hero-title" className="title-opening mt-4 flex flex-col">
             {heroCopy.headline.map((parts, i) => (
               <span key={parts[0]} className="-my-[0.3em] block overflow-hidden py-[0.3em]">
                 <span className="hero-rise block" style={{ animationDelay: `${0.15 + i * 0.12}s` }}>
@@ -64,28 +59,10 @@ export function HeroSection() {
               {heroCopy.secondary.label}
             </Button>
           </div>
-
-          <div aria-hidden className="hero-fade mt-10 hidden items-center gap-4 md:flex" style={{ animationDelay: "0.9s" }}>
-            <span className="barcode" />
-            <span className="label">{heroCopy.tags}</span>
-          </div>
         </motion.div>
 
+        <HeroCore reduced={reduced} />
       </div>
-
-      {/* scroll cue */}
-      <a
-        href={heroCopy.primary.href}
-        aria-hidden
-        tabIndex={-1}
-        className="hero-fade absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 md:flex portrait:!hidden"
-        style={{ animationDelay: "1.1s" }}
-      >
-        <span className="label">SCROLL</span>
-        <span className="relative block h-10 w-px overflow-hidden bg-chrome/25">
-          <span className="scroll-cue absolute inset-x-0 top-0 h-4 bg-gradient-to-b from-transparent via-ice to-transparent" />
-        </span>
-      </a>
     </section>
   );
 }

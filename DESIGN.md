@@ -39,13 +39,22 @@ Hero `clamp(3rem, 9vw, 9.6rem)` · section titles `2.1rem → 3.4rem` · body `1
 
 ## 3. The beam (`components/beam/FiberBeam.tsx`, `fiberShader.ts`)
 
-- One fixed WebGL canvas behind every page (plain WebGL, no three.js): ~48 hair-thin strands (26 on phones)
+The home page has its own light, the ribbon (below). Every other page has the beam; `beam/SiteLight.tsx` picks.
+
+- One fixed WebGL canvas behind the page (plain WebGL, no three.js): ~48 hair-thin strands (26 on phones)
   weaving around a sweeping S-shaped centre line, a soft electric glow, a platinum core and drifting sparks.
 - It drifts at a third of the scroll speed and leans slightly toward the cursor. Brightest in the opening
   screen (where it holds the left half, away from the Arabic text), calmer behind reading content, lifting
   again at the end of the page.
 - Renders below native resolution and steps down on slow frames; pauses in hidden tabs; reduced motion shows
   a still frame; no WebGL shows a CSS version (`.beam-fallback`).
+
+### The ribbon (home page: `beam/ribbon.ts`, `beam/RibbonBeam.tsx`)
+
+- Strands of light that run down the whole page and end in the big star before the footer. `RibbonBeam` lays the
+  route over the real places of the sections: few, wide bends, and it only ever goes down.
+- What is ahead of the visitor is faint; the light follows the scroll, and the star lights up when it arrives. On the
+  opening screen it is already lit. `FAINT` and `FULL` in `ribbon.ts` set how bright it is: keep it easy on the eyes.
 
 ## 4. Components (all in `globals.css`, inside `@layer components` so Tailwind utilities can override them)
 
@@ -61,7 +70,11 @@ Hero `clamp(3rem, 9vw, 9.6rem)` · section titles `2.1rem → 3.4rem` · body `1
 ## 5. Layout and motion
 
 - Sections: `.section` (vertical rhythm `clamp(5.5rem, 12vh, 9rem)`), content max 72–80rem, RTL first.
-- The services are a "service explorer" window: list grouped by category + detail pane (no 3D on the home
-  page, which keeps its first load around 175 kB).
+- **Opening (`hero/core/`):** the logo's star and B switch on a board with the things Bareeq makes. three.js loads when
+  the page is quiet, so the words never wait for it. Without WebGL it is a picture; with reduced motion it stands still.
+- **Services (`services/stage/`):** one service at a time on a dark mirror floor. It changes by itself every 4 seconds
+  (9 after the visitor picks one), and stops while the text is pointed at, off screen and under reduced motion.
+- **Keep it quick:** heavy work is cut into steps with `rest()` between them (`hero/rest.ts`), and nothing is drawn off
+  screen. The logo's shape is packed: run `scripts/art/mark.py`, then `scripts/art/pack-mark.py`.
 - Motion: CSS entrance for the hero (plays before hydration); headings rise word by word (visibility is
   watched on the whole heading); a light sweep on buttons; reduced motion respected everywhere.

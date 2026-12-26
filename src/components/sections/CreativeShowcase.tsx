@@ -1,65 +1,82 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
-import { Play } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
-import { showcaseItems, type ShowcaseItem } from "@/data/showcase";
-
-/** The film itself. Mounted only after a click, so the browser allows sound and nothing loads before that. */
-function Film({ item }: { item: ShowcaseItem }) {
-  const ref = useRef<HTMLVideoElement>(null);
-
-  // pause when it leaves the screen
-  useEffect(() => {
-    const video = ref.current;
-    if (!video) return;
-    let seen = false; // on phones it may start below the fold and scroll in
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) seen = true;
-        else if (seen) video.pause();
-      },
-      { threshold: 0.2 },
-    );
-    io.observe(video);
-    return () => io.disconnect();
-  }, []);
-
-  return (
-    <video
-      ref={ref}
-      className="absolute inset-0 h-full w-full bg-void object-contain"
-      poster={`/showcase/${item.id}.webp`}
-      aria-label={`فيديو ${item.title}`}
-      controls
-      autoPlay
-      playsInline
-    >
-      <source src={`/showcase/${item.id}-sm.mp4`} type="video/mp4" media="(max-width: 767px)" />
-      <source src={`/showcase/${item.id}.mp4`} type="video/mp4" />
-    </video>
-  );
-}
+import { showcaseItems } from "@/data/showcase";
 
 /**
- * Creative Lab: one film large with its details, the other three below. Pressing one of the three brings it up
- * and plays it. Until then the section is four small covers: no video is requested.
+ * Creative Lab: one film large with its details, the other three below. The large one plays by itself, without
+ * sound, while it is on screen. Pressing one of the three brings it up. A visitor who asked for less motion or less
+ * data gets the cover and presses play.
  */
 export function CreativeShowcase() {
   const [activeId, setActiveId] = useState(showcaseItems[0].id);
+  const [near, setNear] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
   const stage = useRef<HTMLDivElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  /** the visitor's own word on playing: it wins over the film starting by itself */
+  const wish = useRef<"play" | "pause" | null>(null);
+  const seen = useRef(false);
   const active = showcaseItems.find((i) => i.id === activeId) ?? showcaseItems[0];
   const others = showcaseItems.filter((i) => i.id !== active.id);
 
+  const start = useCallback(() => {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (!seen.current || wish.current === "pause" || (calm && wish.current !== "play")) return;
+    video.current?.play().catch(() => {}); // the browser may refuse: the cover and the button stay
+  }, []);
+
+  useEffect(() => {
+    const box = stage.current;
+    if (!box) return;
+    // the file is asked for a screen early, so the film is moving by the time it is seen
+    const early = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: "100% 0px" });
+    const here = new IntersectionObserver(
+      ([entry]) => {
+        seen.current = entry.isIntersecting;
+        if (entry.isIntersecting) start();
+        else video.current?.pause();
+      },
+      { threshold: 0.4 },
+    );
+    early.observe(box);
+    here.observe(box);
+    return () => {
+      early.disconnect();
+      here.disconnect();
+    };
+  }, [start]);
+
+  // a new film, or the first one arriving
+  useEffect(() => {
+    if (near) start();
+  }, [near, activeId, start]);
+
   const open = (id: string) => {
+    wish.current = "play";
     setActiveId(id);
-    setPlaying(true);
     // the pressed cover leaves the row: hand focus to the player, and bring it into view if it is off screen
     stage.current?.focus({ preventScroll: true });
     stage.current?.scrollIntoView({ block: "nearest" });
+  };
+  const toggle = () => {
+    wish.current = playing ? "pause" : "play";
+    if (playing) video.current?.pause();
+    else video.current?.play().catch(() => {});
+  };
+  const toggleSound = () => {
+    setMuted(!muted);
+    if (!video.current) return;
+    video.current.muted = !muted;
+    if (muted) {
+      wish.current = "play";
+      video.current.play().catch(() => {});
+    }
   };
 
   return (
@@ -72,7 +89,7 @@ export function CreativeShowcase() {
           description="فيديوهات عملناها بنفسنا على منتجات تعرفها، عشان تشوف شغلنا قبل ما نتكلم."
         />
 
-        <div className="win mt-12 overflow-hidden">
+        <div id="showcase" className="win mt-12 overflow-hidden">
           <div className="win-bar" aria-hidden>
             <span className="label truncate">CREATIVE LAB / CONCEPT</span>
             <span className="win-dots">
@@ -89,24 +106,33 @@ export function CreativeShowcase() {
               aria-label={active.title}
               className="relative aspect-video scroll-mt-28 self-center overflow-hidden bg-void outline-none"
             >
-              {playing ? (
-                <Film key={active.id} item={active} />
-              ) : (
-                <button type="button" onClick={() => open(active.id)} className="group absolute inset-0" aria-label={`شغّل فيديو ${active.title}`}>
-                  <Image
-                    src={`/showcase/${active.id}.webp`}
-                    alt={active.coverAlt}
-                    fill
-                    sizes="(min-width:1024px) 52vw, 100vw"
-                    className="object-cover"
-                  />
-                  <span className="absolute inset-0 grid place-items-center">
-                    <span className="icon-disc h-20 w-20 transition-transform duration-300 group-hover:scale-110 group-focus-visible:scale-110">
-                      <Play aria-hidden className="h-8 w-8 translate-x-0.5" />
-                    </span>
-                  </span>
-                </button>
+              <Image src={`/showcase/${active.id}.webp`} alt={active.coverAlt} fill sizes="(min-width:1024px) 52vw, 100vw" className="object-cover" />
+              {near && (
+                <video
+                  key={active.id}
+                  ref={video}
+                  className="absolute inset-0 h-full w-full object-cover"
+                  aria-label={`فيديو ${active.title}`}
+                  muted={muted}
+                  loop
+                  playsInline
+                  preload="auto"
+                  poster={`/showcase/${active.id}.webp`}
+                  onPlay={() => setPlaying(true)}
+                  onPause={() => setPlaying(false)}
+                >
+                  <source src={`/showcase/${active.id}-sm.mp4`} type="video/mp4" media="(max-width: 767px)" />
+                  <source src={`/showcase/${active.id}.mp4`} type="video/mp4" />
+                </video>
               )}
+              <div className="absolute bottom-3 end-3 flex gap-2 md:bottom-4 md:end-4">
+                <button type="button" onClick={toggleSound} aria-label={muted ? "افتح الصوت" : "اقفل الصوت"} className="chrome-disc h-11 w-11 cursor-pointer md:h-12 md:w-12">
+                  {muted ? <VolumeX aria-hidden className="h-5 w-5" /> : <Volume2 aria-hidden className="h-5 w-5" />}
+                </button>
+                <button type="button" onClick={toggle} aria-label={playing ? "وقّف الفيديو" : "شغّل الفيديو"} className="chrome-disc h-11 w-11 cursor-pointer md:h-12 md:w-12">
+                  {playing ? <Pause aria-hidden className="h-5 w-5 fill-current" /> : <Play aria-hidden className="h-5 w-5 translate-x-px fill-current" />}
+                </button>
+              </div>
             </div>
 
             <div aria-live="polite" className="flex flex-col p-6 md:p-8">

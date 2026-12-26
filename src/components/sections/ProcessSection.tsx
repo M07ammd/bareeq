@@ -22,7 +22,7 @@ export function ProcessSection() {
           description="تلات خطوات، ومن غير مفاجآت."
         />
 
-        <ol className="relative mt-12 grid gap-12 md:grid-cols-3 md:gap-8">
+        <ol id="process-steps" className="relative mt-12 grid gap-12 md:grid-cols-3 md:gap-8">
           <span aria-hidden className="process-line" />
           {processSteps.map((s, i) => (
             <Reveal as="li" key={s.n} delay={i * 0.12} className="relative list-none ps-20 md:ps-0">

@@ -4,7 +4,7 @@ import { ServicesSection } from "@/components/sections/ServicesSection";
 import { CreativeShowcase } from "@/components/sections/CreativeShowcase";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
-import { ContactCTA } from "@/components/sections/ContactCTA";
+import { EndStar } from "@/components/sections/EndStar";
 import { Scene } from "@/components/animations/Scene";
 
 export const metadata = buildMetadata({
@@ -31,9 +31,8 @@ export default function HomePage() {
       <Scene>
         <ProcessSection />
       </Scene>
-      <Scene>
-        <ContactCTA />
-      </Scene>
+      {/* not in a Scene: the ribbon ends exactly at its star */}
+      <EndStar />
     </>
   );
 }

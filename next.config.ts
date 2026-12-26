@@ -9,9 +9,10 @@ const nextConfig: NextConfig = {
   },
   // three ships ESM that must be transpiled for the App Router bundler
   transpilePackages: ["three"],
-  // films and covers rarely change: let browsers keep them for a week (a replaced film needs a new file name to show at once)
+  // films, covers and the 3D scenes' files rarely change: let browsers keep them for a week (a replaced one needs a new
+  // file name to show at once)
   async headers() {
-    return ["/showcase/:file*", "/videos/:file*", "/brand/:file*"].map((source) => ({
+    return ["/showcase/:file*", "/videos/:file*", "/brand/:file*", "/hero/:file*", "/services-stage/:file*"].map((source) => ({
       source,
       headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=86400" }],
     }));
